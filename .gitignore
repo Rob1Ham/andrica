@@ -1,0 +1,8 @@
+/.lake/
+/external/
+/VonKoch/.build/
+/research/last_audit.txt
+__pycache__/
+*.pyc
+.DS_Store
+
