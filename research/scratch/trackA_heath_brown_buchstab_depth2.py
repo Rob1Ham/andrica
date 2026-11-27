@@ -404,7 +404,7 @@ def compute_asymptotic_integrals():
 
 
 def main():
-    primes, spf, max_pf, omega_mult, pi, mu = build_tables(10_010_000)
+    primes, is_prime, spf_small, max_pf_cap, pi, mu = build_tables(10_010_000)
 
     # =========================================================================
     # MODULE 1: EXACT SLIDING-WINDOW SCAN ACROSS ALL 664,579 PRIMES <= 10^7
@@ -459,45 +459,40 @@ def main():
         thresh = s + 1
 
         # Theorem T_A5_1 check: for all p >= 3, U // d - p // d >= 2 for all 1 <= d <= s + 1.
-        # Since U - p = H >= 2*s + 1, for d <= s we automatically have U//d - p//d >= H//d >= 2;
-        # check d = s and d = s + 1 explicitly at EVERY single prime!
         if p >= 3:
             if (U // s - p // s) < 2 or (U // (s + 1) - p // (s + 1)) < 2:
                 violations_mult2 += 1
 
         # Theorem T_A5_2 check on {s*(s+1), (s+1)^2}:
-        # Since every OTHER smooth m in I_n already has Omega >= 3 by T52.1, any Omega < 3 smooth m in I_n
-        # MUST lie in {s*(s+1), (s+1)^2}! Check their Omega values directly at EVERY prime >= 7!
         if p >= 7:
             exc = 0
             m1 = s * (s + 1)
-            if p < m1 <= U and max_pf[m1] <= thresh and omega_mult[m1] < 3:
+            if p < m1 <= U and max_pf_cap[m1] <= thresh and omega_with_mult(m1, spf_small) < 3:
                 exc += 1
             m2 = (s + 1) * (s + 1)
-            if p < m2 <= U and max_pf[m2] <= thresh and omega_mult[m2] < 3:
+            if p < m2 <= U and max_pf_cap[m2] <= thresh and omega_with_mult(m2, spf_small) < 3:
                 exc += 1
             if exc > 1:
                 violations_omega_ge7 += 1
-            if spf[s + 1] != (s + 1) and exc > 0:
+            if not is_prime[s + 1] and exc > 0:
                 violations_omega_comp_s1 += 1
 
-        # Update sliding window for smooth_cnt = #{m in (p, U] : max_pf[m] <= s + 1}
+        # Update sliding window for smooth_cnt = #{m in (p, U] : max_pf_cap[m] <= s + 1}
         if s != cur_s:
             cur_s = s
             win_L = p
             win_R = U
             sc = 0
             for m in range(p + 1, U + 1):
-                if max_pf[m] <= thresh:
+                if max_pf_cap[m] <= thresh:
                     sc += 1
             win_smooth = sc
         else:
-            # Advance win_R up to U, then advance win_L up to p
             for m in range(win_R + 1, U + 1):
-                if max_pf[m] <= thresh:
+                if max_pf_cap[m] <= thresh:
                     win_smooth += 1
             for m in range(win_L + 1, p + 1):
-                if max_pf[m] <= thresh:
+                if max_pf_cap[m] <= thresh:
                     win_smooth -= 1
             win_L = p
             win_R = U
@@ -521,7 +516,6 @@ def main():
             if dpi < min_dpi_4m[0]:
                 min_dpi_4m = (dpi, p, H)
 
-            # Detrend locally by subtracting 1/log(p), rho(2), log(2) to measure true fluctuation absorption!
             fluct_dpi = d_r - (1.0 / math.log(p))
             fluct_s = s_r - (RHO_2 - 0.5 / math.log(p))
             fluct_c = c_r - (math.log(2.0) - 0.5 / math.log(p))
@@ -543,7 +537,6 @@ def main():
     print(f"  Max |S_n| / H           : {max_smooth_ratio_4m[0]:.6f} at p={max_smooth_ratio_4m[1]} (Dickman rho(2) = {RHO_2:.6f})")
     print(f"  Max |C_n| / H           : {max_cof_ratio_4m[0]:.6f} at p={max_cof_ratio_4m[1]} (log(2)        = {math.log(2.0):.6f})")
 
-    # Regression slope d(|C|/H)/d(dpi/H) and d(|S|/H)/d(dpi/H) (note sum of slopes = -1 identically!)
     mean_d = sum_dpi_h / n_4m_10m
     mean_s = sum_s_h / n_4m_10m
     mean_c = sum_c_h / n_4m_10m
@@ -558,16 +551,18 @@ def main():
     )
     print("  (Shows ~100% of prime-count fluctuations are absorbed by C_n semiprimes/cofactors, ~0% by S_n!)")
 
-    # Verify T_A5_3 (Upper-Half Divisor Rigidity) & T_A5_4 (Prefix-Buchstab Divisor-Switched Bijection)
-    # across all record-gap primes + 500 evenly spaced primes across [2, 10^7] + worst [4M, 10M] prime!
+    # Verify T_A5_3 (ZERO-exception all-n Upper-Half Divisor Dichotomy & Merged Sum Identity!)
+    # and T_A5_4 (Prefix-Buchstab Divisor-Switched Bijection) across 536 primes including p = 2!
     test_primes = sorted(
         set(
-            [7, 23, 113, 1327, 31397, 370261, 492113, 1357201, 2010733, 4652353, max_comp_ratio_4m[1], min_dpi_4m[1], 9999991]
+            [2, 3, 5, 7, 23, 113, 1327, 31397, 370261, 492113, 1357201, 2010733, 4652353, max_comp_ratio_4m[1], min_dpi_4m[1], 9999991]
             + [p for (p, _, _) in record_primes]
             + [primes[i] for i in range(1, n_total, 1300)]
         )
     )
+    viol_t1_full = 0
     viol_t3 = 0
+    viol_t3_id = 0
     viol_t4 = 0
     for p in test_primes:
         s = math.isqrt(p)
@@ -576,68 +571,83 @@ def main():
         d1 = (s + 1) // 2
         exc_set = {s * (s + 1), (s + 1) * (s + 1)}
 
-        # Check T_A5_1 exhaustively for ALL 1 <= d <= s + 1
-        for d in range(1, s + 2):
-            if (U // d) - (p // d) < 2:
-                viol_t3 += 1000
+        # Check T_A5_1 exhaustively for ALL 1 <= d <= s + 1 whenever p >= 3
+        if p >= 3:
+            for d in range(1, s + 2):
+                if (U // d) - (p // d) < 2:
+                    viol_t1_full += 1
 
-        # Check T_A5_3: for every d in (d1, s+1] and k in (p//d, U//d], m = d*k not in exc_set => k prime OR m smooth
+        # Check ZERO-EXCEPTION T_A5_3 for ALL n >= 0 (including p = 2, 3, 5, ... and {s*(s+1), (s+1)^2}):
+        # For every d in (d1, s+1] and k in (p//d, U//d], (k.Prime and k > s+1) XOR (m in andricaSmoothSet n)!
+        rhs_mult_sum = 0
         for d in range(d1 + 1, s + 2):
+            rhs_mult_sum += (U // d) - (p // d)
             for k in range(p // d + 1, U // d + 1):
                 m = d * k
-                if m not in exc_set:
-                    is_k_prime = (k >= 2 and spf[k] == k and k > s + 1)
-                    is_m_smooth = (max_pf[m] <= s + 1)
-                    if not (is_k_prime ^ is_m_smooth):
-                        viol_t3 += 1
+                is_k_large_prime = bool(is_prime[k]) and (k > s + 1)
+                is_m_smooth = (max_pf_cap[m] <= s + 1)
+                if not (is_k_large_prime ^ is_m_smooth):
+                    viol_t3 += 1
 
-        # Check T_A5_4: Exact Prefix-Buchstab bijection between (I_n \ P(I_n) \ exc_set) and Active(J_r)
-        lhs_comp = 0
-        mapped_pairs = set()
+        # Verify exact all-n merged identity:
+        # sum_{d in (d1, s+1]} c_d(n) + sum_{m in S_n} #{d in (d1, s+1] : d | m} == sum_{d in (d1, s+1]} (U//d - p//d)
+        c_hi_sum = sum(pi[U // d] - pi[max(s + 1, p // d)] for d in range(d1 + 1, s + 2))
+        s_hi_inc_sum = 0
         for m in range(p + 1, U + 1):
-            if spf[m] == m or m in exc_set:
-                continue
-            lhs_comp += 1
-            if max_pf[m] > s + 1:
-                q = max_pf[m]
-                r = m // q
-                pair = (r, q)
-            else:
-                q_desc = factor_list_desc(m, spf)
-                prod = 1
-                t_idx = 0
-                for idx_q, qf in enumerate(q_desc):
-                    prod *= qf
-                    if prod > s + 1:
-                        t_idx = idx_q
-                        break
-                k = prod
-                r = m // k
-                # Verify 2 <= r <= s+1, k > s+1 >= k // spf[k], and max_pf[r] <= spf[k]!
-                if not (2 <= r <= s + 1 and k > s + 1 >= (k // spf[k]) and max_pf[r] <= spf[k]):
-                    viol_t4 += 1
-                pair = (r, k)
-            if pair in mapped_pairs:
-                viol_t4 += 1
-            mapped_pairs.add(pair)
+            if max_pf_cap[m] <= s + 1:
+                s_hi_inc_sum += sum(1 for d in get_divisors(m, spf_small) if d1 < d <= s + 1)
+        if c_hi_sum + s_hi_inc_sum != rhs_mult_sum:
+            viol_t3_id += 1
 
-        # Count Active(J_r) directly from the predicate on (r, k)
-        rhs_active = 0
-        for r in range(2, s + 2):
-            lo_k = max(s + 1, p // r)
-            hi_k = U // r
-            p_plus_r = max_pf[r]
-            for k in range(lo_k + 1, hi_k + 1):
-                if (r * k) in exc_set:
+        # Check T_A5_4: Exact Prefix-Buchstab bijection between (I_n \ P(I_n) \ exc_set) and Active(J_r) for p >= 3
+        if p >= 3:
+            lhs_comp = 0
+            mapped_pairs = set()
+            for m in range(p + 1, U + 1):
+                if is_prime[m] or m in exc_set:
                     continue
-                if spf[k] == k:
-                    rhs_active += 1
-                elif max_pf[k] <= s + 1 and (k // spf[k]) <= s + 1 and p_plus_r <= spf[k]:
-                    rhs_active += 1
-        if lhs_comp != rhs_active:
-            viol_t4 += 1
+                lhs_comp += 1
+                if max_pf_cap[m] > s + 1:
+                    q = max_fac(m, spf_small)
+                    r = m // q
+                    pair = (r, q)
+                else:
+                    q_desc = factor_list_desc(m, spf_small)
+                    prod = 1
+                    for qf in q_desc:
+                        prod *= qf
+                        if prod > s + 1:
+                            break
+                    k = prod
+                    r = m // k
+                    mf_k = min_fac(k, spf_small)
+                    if not (2 <= r <= s + 1 and k > s + 1 >= (k // mf_k) and max_pf_cap[r] <= mf_k):
+                        viol_t4 += 1
+                    pair = (r, k)
+                if pair in mapped_pairs:
+                    viol_t4 += 1
+                mapped_pairs.add(pair)
 
-    print(f"  [T_A5_3] Upper-half divisor rigidity `d in ((s+1)//2, s+1]` violations across {len(test_primes)} primes: {viol_t3}")
+            rhs_active = 0
+            for r in range(2, s + 2):
+                lo_k = max(s + 1, p // r)
+                hi_k = U // r
+                p_plus_r = max_pf_cap[r]
+                for k in range(lo_k + 1, hi_k + 1):
+                    if (r * k) in exc_set:
+                        continue
+                    if is_prime[k]:
+                        rhs_active += 1
+                    else:
+                        mf_k = min_fac(k, spf_small)
+                        if max_pf_cap[k] <= s + 1 and (k // mf_k) <= s + 1 and p_plus_r <= mf_k:
+                            rhs_active += 1
+            if lhs_comp != rhs_active:
+                viol_t4 += 1
+
+    print(f"  [T_A5_1 full d-loop] Violations across {len(test_primes)-1} primes >= 3: {viol_t1_full}")
+    print(f"  [T_A5_3] Zero-exception all-n upper-half divisor XOR violations across {len(test_primes)} primes: {viol_t3}")
+    print(f"  [T_A5_3 merged identity] Exact upper-octave sum identity violations across {len(test_primes)} primes: {viol_t3_id}")
     print(f"  [T_A5_4] Exact Prefix-Buchstab Bijection `Smooth' uplus C_n <-> Active(J_r)` violations: {viol_t4}")
 
     # =========================================================================
@@ -650,35 +660,28 @@ def main():
     print("     into D_n = {2, ..., s+1}. Thus the composite subgraph (S_n uplus C_n, D_n, E_n) of size")
     print("     H - Delta_pi < H ALREADY satisfies deg_R(d) = M_d >= 2 AND Hall's Marriage Theorem on 100% of primes!")
 
-    # Verify explicit greedy/augmenting Hall matching from D_n = {2..s+1} into S_n uplus C_n AND measure
-    # upper-octave collision excess sum_{m in S_high} (w_1(m) - 1) across key primes!
     key_primes = [7, 23, 113, 1327, 31397, 370261, 492113, 1357201, 2010733, 4652353, max_comp_ratio_4m[1], 9999991]
-    print("\n   p_n      |   H  | |S_hi| | sum_{d>d1}|J_d| | w1_coll_save | CS_S_ub/H | T60.2_S_ub/H | True_|S|/H")
+    print("\n   p_n      |   H  | |S_hi| | sum_{d>d1} M_d  | w1_coll_save | Oct_Sub/H | T60.2_S_ub/H | True_|S|/H")
     print("-" * 98)
     for p in key_primes:
         s = math.isqrt(p)
         H = 1 + math.isqrt(4 * p)
         U = p + H
         d1 = (s + 1) // 2
-        exc_set = {s * (s + 1), (s + 1) * (s + 1)}
 
-        sum_Jd_hi = sum((U // d) - max(s + 1, p // d) for d in range(d1 + 1, s + 2))
+        sum_Md_hi = sum((U // d) - (p // d) for d in range(d1 + 1, s + 2))
         s_cnt = 0
         s_hi_cnt = 0
         w1_coll_save = 0
-        # Also compute Cauchy-Schwarz divisor upper/lower stats and T60.2 smooth factorial upper bound
         for m in range(p + 1, U + 1):
-            if max_pf[m] <= s + 1:
+            if max_pf_cap[m] <= s + 1:
                 s_cnt += 1
-                divs = get_divisors(m, spf)
-                d_hi = [d for d in divs if d1 < d <= s + 1 and (m // d) > s + 1]
+                divs = get_divisors(m, spf_small)
+                d_hi = [d for d in divs if d1 < d <= s + 1]
                 if max(d for d in divs if d <= s + 1) > d1:
                     s_hi_cnt += 1
-                if m not in exc_set and len(d_hi) >= 1:
                     w1_coll_save += len(d_hi) - 1
 
-        # Exact T60.2 factorial+binomial valuation upper bound on |S_n| under ¬AndricaAt n:
-        # |S_n| <= (V_{<=s+1}(n) - H * log 2) / log((p + 1) / 2)
         v_le_s1 = 0.0
         for q in primes:
             if q > s + 1:
@@ -690,30 +693,23 @@ def main():
                 qj *= q
         t60_ub = max(0.0, (v_le_s1 - H * math.log(2.0)) / math.log((p + 1) / 2.0)) if p >= 3 else H
 
-        # Prime-valuation second-moment / Kraft bound: sum_{m in S_n} (log m)^2 <= ... (cannot evaluate off-diag > H),
-        # whereas sum_{d=2}^{s+1} (U//d - p//d) = 0.5*sum_{m in I_n}(tau(m)-2) + ... gives a pure M_d bound on
-        # #{m in S_n : tau_{<=s+1}(m) >= 4} <= (1/3) * sum_{d=2}^{s+1} M_d ~ (1/6) H log p (diverges as log p).
-        # Meanwhile, upper-octave identity gives |S_hi| + C_hi = sum_{d>d1}|J_d| - w1_coll_save (+ exc)!
         c_hi = sum(pi[U // d] - pi[max(s + 1, p // d)] for d in range(d1 + 1, s + 2))
-        s_hi_ub_from_Jd = sum_Jd_hi - c_hi + 2
+        s_hi_ub_from_Md = sum_Md_hi - c_hi
         print(
-            f" {p:10d} | {H:4d} | {s_hi_cnt:6d} |   {sum_Jd_hi:6d} ({sum_Jd_hi/H:.3f}H)| "
-            f"  {w1_coll_save:5d} ({w1_coll_save/H:.3f}H)|  {s_hi_ub_from_Jd/H:7.4f}  |    {t60_ub/H:7.4f}   |   {s_cnt/H:7.4f}"
+            f" {p:10d} | {H:4d} | {s_hi_cnt:6d} |   {sum_Md_hi:6d} ({sum_Md_hi/H:.3f}H)| "
+            f"  {w1_coll_save:5d} ({w1_coll_save/H:.3f}H)|  {s_hi_ub_from_Md/H:7.4f}  |    {t60_ub/H:7.4f}   |   {s_cnt/H:7.4f}"
         )
 
-    # Exact Farkas / Mobius-reduced LP check on small/medium primes:
     print("\n[2C] Exact Farkas Dual & Mobius-Reduced LP Audit on Linear Divisor Sieves `F_f(m) = sum_{d|m, d<=s+1} f(d)`:")
     print("  By Weak Duality, on ANY interval I_n, y_c^* = c_c(n) >= 0 and z_m^* = 1_{m in S_n} >= 0 satisfy")
     print("  sum_{d|c} y_c^* + sum_{d|m} z_m^* = M_d IDENTICALLY for all 2 <= d <= s+1, with dual value H - Delta_pi!")
-    print("  Wait: If f(d) must hold for ALL (s+1)-smooth numbers a in [s^2+1, (s+2)^2-1] (without knowing S_n),")
-    print("  let's inspect R_mu and the positive-F_mu smooth obstructions (omega=5 & non-squarefree):")
     for p in [1327, 31397, 370261]:
         s = math.isqrt(p)
         H = 1 + math.isqrt(4 * p)
         U = p + H
         M_d = {d: (U // d) - (p // d) for d in range(1, s + 2)}
-        smooth_I = [m for m in range(p + 1, U + 1) if max_pf[m] <= s + 1]
-        R_mu, W_mu, pos_fmu = solve_dual_divisor_lp_exact(s, M_d, smooth_I, spf)
+        smooth_I = [m for m in range(p + 1, U + 1) if max_pf_cap[m] <= s + 1]
+        R_mu, W_mu, pos_fmu = solve_dual_divisor_lp_exact(s, M_d, smooth_I, spf_small)
         sum_pos_fmu = sum(fmu for (_, fmu, _) in pos_fmu)
         neg_W_cnt = sum(1 for c, w in W_mu.items() if w < 0)
         print(
@@ -735,7 +731,6 @@ def main():
     print(f"  3. Depth-1 T60.2 Smooth (0.50 H) + 2D Linear Sieve on C_n (2 * log 2 = 1.3863 H)     / H -> {0.5 + 2.0*math.log(2.0):.6f} (> 1.0 -> REFUTED)")
     print(f"  4. Upper-Octave Merge (log 2 = 0.6931 H) + S_low (0.045 H) + MV Sieve d<=(s+1)/2      / H -> {math.log(2.0) + 0.045 + 2.0*math.log(1.5):.6f} (> 1.0 -> REFUTED)")
 
-    # Test finite-p ratios B_n / H across sample of primes in [4*10^6, 10^7] + record-gap primes!
     sample_4m = sorted(
         set(
             [4_003_793, 4_652_353, max_comp_ratio_4m[1], min_dpi_4m[1], 7_000_003, 9_999_991]
@@ -747,7 +742,7 @@ def main():
     print("-" * 98)
 
     min_u1, min_u2, min_u3, min_u4 = 1e9, 1e9, 1e9, 1e9
-    for idx_s, p in enumerate(sample_4m):
+    for p in sample_4m:
         s = math.isqrt(p)
         H = 1 + math.isqrt(4 * p)
         U = p + H
@@ -756,7 +751,6 @@ def main():
         dpi = pi[U] - pi[p]
         true_comp_h = (H - dpi) / H
 
-        # Compute T60.2 smooth bound
         v_le_s1 = 0.0
         for q in primes:
             if q > s + 1:
@@ -772,55 +766,50 @@ def main():
         mv_all = sum(mv_sieve_upper(max(s + 1, p // d), U // d) for d in range(2, s + 2))
         u1 = (t60_ub + mv_all) / H
 
-        # U2: Exact merge on d > (s+1)//2 (|S_hi| + C_hi <= 2 + sum_{d>d1} |J_d|) + exact |S_low| + MV on d <= d1!
-        # (Even gifting the EXACT |S_low| count with zero relaxation!)
-        sum_Jd_hi = sum((U // d) - max(s + 1, p // d) for d in range(d1 + 1, s + 2))
+        # U2: Zero-exception T_A5_3 merge on d > (s+1)//2 (|S_hi| + C_hi <= sum_{d>d1} (U//d - p//d)) + exact |S_low| + MV on d <= d1!
+        sum_Md_hi = sum((U // d) - (p // d) for d in range(d1 + 1, s + 2))
         s_low_exact = 0
         for m in range(p + 1, U + 1):
-            if max_pf[m] <= s + 1:
-                divs = get_divisors(m, spf)
+            if max_pf_cap[m] <= s + 1:
+                divs = get_divisors(m, spf_small)
                 if max(d for d in divs if d <= s + 1) <= d1:
                     s_low_exact += 1
         mv_lo = sum(mv_sieve_upper(max(s + 1, p // d), U // d) for d in range(2, d1 + 1))
-        u2 = (2.0 + sum_Jd_hi + s_low_exact + mv_lo) / H
+        u2 = (sum_Md_hi + s_low_exact + mv_lo) / H
 
         # U3: Prefix-Buchstab Roughness Relaxation sum_{r=2}^{s+1} #{k in J_r : P^-(k) >= P^+(r)} / H
-        rough_cnt = 2
+        rough_cnt = 1
         for r in range(2, s + 2):
             lo_k = max(s + 1, p // r)
             hi_k = U // r
-            ppr = max_pf[r]
+            ppr = max_pf_cap[r]
             for k in range(lo_k + 1, hi_k + 1):
-                if spf[k] >= ppr:
+                if min_fac(k, spf_small) >= ppr:
                     rough_cnt += 1
         u3 = rough_cnt / H
 
-        # U4: Depth-2/3 Divisor-Switched Buchstab on Smooth (exact count of q1*q2 > s+1 merged with primes in J_r
-        # via wheel-30/roughness upper bound on J_r for r > d_cut, plus MV sieve on J_r for r <= d_cut + q1*q2 <= s+1)!
-        # Let's optimize d_cut over {s//8, s//4, s//2} so U4 gets its BEST possible value!
+        # U4: Depth-2/3 Divisor-Switched Buchstab on Smooth + optimal d_cut + MV/Wheel-30
         best_u4_p = 1e9
         s_q1q2_le_exact = 0
         for m in range(p + 1, U + 1):
-            if max_pf[m] <= s + 1:
-                qd = factor_list_desc(m, spf)
+            if max_pf_cap[m] <= s + 1:
+                qd = factor_list_desc(m, spf_small)
                 if len(qd) < 3 or qd[0] * qd[1] <= s + 1:
                     s_q1q2_le_exact += 1
         for d_cut in (max(2, s // 8), max(2, s // 4), max(2, s // 2)):
-            # For r > d_cut: primes + smooth semiprimes q1*q2 in J_r are BOTH coprime to primes < min(P^+(r), p^(1/6)) -> <= |J_r| (or wheel30 if P^+(r)>=7)
             hi_part = 0.0
             for r in range(d_cut + 1, s + 2):
                 a_r, b_r = max(s + 1, p // r), U // r
-                ppr = max_pf[r]
+                ppr = max_pf_cap[r]
                 if ppr > 5:
                     hi_part += wheel30_upper(a_r, b_r)
                 else:
                     hi_part += (b_r - a_r)
-            # For r <= d_cut: primes in J_r bounded by mv_sieve_upper + exact q1*q2 > s+1 smooths with r <= d_cut!
             lo_primes = sum(mv_sieve_upper(max(s + 1, p // r), U // r) for r in range(2, d_cut + 1))
             s_r_le_dcut = 0
             for m in range(p + 1, U + 1):
-                if max_pf[m] <= s + 1:
-                    qd = factor_list_desc(m, spf)
+                if max_pf_cap[m] <= s + 1:
+                    qd = factor_list_desc(m, spf_small)
                     if len(qd) >= 3 and qd[0] * qd[1] > s + 1 and (m // (qd[0] * qd[1])) <= d_cut:
                         s_r_le_dcut += 1
             cand = (s_q1q2_le_exact + s_r_le_dcut + lo_primes + hi_part) / H
@@ -865,16 +854,16 @@ def main():
             H = 1 + math.isqrt(4 * p)
             U = p + H
             R = max(2, int(p**theta))
-            lam, V_R, _ = compute_selberg_weights(R, mu, spf)
+            lam, V_R, _ = compute_selberg_weights(R, mu, spf_small)
 
             sum_W = 0.0
             S_W = 0.0
             for m in range(p + 1, U + 1):
-                divs = [d for d in get_divisors(m, spf) if d <= R and mu[d] != 0]
+                divs = [d for d in get_divisors(m, spf_small) if d <= R and mu[d] != 0]
                 sl = sum(lam[d] for d in divs)
                 wm = sl * sl
                 sum_W += wm
-                if max_pf[m] <= s + 1:
+                if max_pf_cap[m] <= s + 1:
                     S_W += wm
 
             C_W_true = 0.0
@@ -882,7 +871,7 @@ def main():
             for c in range(2, s + 2):
                 a_c, b_c = max(s + 1, p // c), U // c
                 if b_c > a_c:
-                    divs_c = [d for d in get_divisors(c, spf) if d <= R and mu[d] != 0]
+                    divs_c = [d for d in get_divisors(c, spf_small) if d <= R and mu[d] != 0]
                     sl_c = sum(lam[d] for d in divs_c)
                     wc = sl_c * sl_c
                     C_W_true += wc * (pi[b_c] - pi[a_c])
@@ -908,27 +897,17 @@ def main():
         s = math.isqrt(p)
         H = 1 + math.isqrt(4 * p)
         U = p + H
-        # Verify K = 3 at X = int((U / 2) ** (1/3)) -> check 2 * (X + 1)^3 > U!
         X3 = int((U // 2) ** (1.0 / 3.0))
         while 2 * ((X3 + 1) ** 3) <= U:
             X3 += 1
-        # Compute mu_{<=X3}, mu_{<=X3}^{*2}, mu_{<=X3}^{*3} on divisors of m in I_n!
-        # Since we only evaluate at m in (p, U], factor each m and compute convolutions on the divisor lattice of m!
         max_err_hb3 = 0.0
         sum_lam_true = 0.0
         j_terms = [0.0, 0.0, 0.0]
         for m in range(p + 1, U + 1):
-            divs = sorted(get_divisors(m, spf))
+            divs = sorted(get_divisors(m, spf_small))
             d_idx = {d: i for i, d in enumerate(divs)}
             nd = len(divs)
-            # mu_X on divs
-            m1 = [0.0] * nd
-            for i, d in enumerate(divs):
-                if d <= X3:
-                    # compute mu(d)
-                    md = mu[d] if d <= 20_000 else 0
-                    m1[i] = float(md)
-            # m2 = m1 * m1, m3 = m2 * m1 on divs
+            m1 = [float(mu[d]) if (d <= X3 and d <= 20_000) else 0.0 for d in divs]
             m2 = [0.0] * nd
             for i, d1 in enumerate(divs):
                 if m1[i] == 0.0:
@@ -949,7 +928,6 @@ def main():
                     prod = d1 * d2
                     if prod in d_idx:
                         m3[d_idx[prod]] += m2[i] * m1[j]
-            # log_0 = log(d), log_1 = (log * 1)(d), log_2 = (log * 1 * 1)(d)
             l0 = [math.log(d) for d in divs]
             l1 = [0.0] * nd
             for i, d1 in enumerate(divs):
@@ -968,7 +946,6 @@ def main():
                     if prod in d_idx:
                         l2[d_idx[prod]] += l1[i]
 
-            # Evaluate j=1,2,3 at m:
             t1 = sum(m1[i] * l0[d_idx[m // d]] for i, d in enumerate(divs) if m1[i] != 0.0)
             t2 = sum(m2[i] * l1[d_idx[m // d]] for i, d in enumerate(divs) if m2[i] != 0.0)
             t3 = sum(m3[i] * l2[d_idx[m // d]] for i, d in enumerate(divs) if m3[i] != 0.0)
@@ -977,8 +954,7 @@ def main():
             j_terms[1] += -3.0 * t2
             j_terms[2] += t3
 
-            # True von Mangoldt Lambda(m)
-            pf = spf[m]
+            pf = min_fac(m, spf_small)
             x = m
             while x % pf == 0:
                 x //= pf

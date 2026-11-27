@@ -100,7 +100,7 @@ private lemma abs_log_one_add_sub_le_sq {z : ℝ} (hz : |z| ≤ 1 / 2) :
     have h2 : HasDerivAt (fun x : ℝ ↦ Real.log (1 + x)) (1 / (1 + x)) x := by
       simpa using h1.log hx_pos.ne'
     have h3 : HasDerivAt (fun x : ℝ ↦ x ^ 2) (2 * x) x := by
-      simpa using (hasDerivAt_id x).pow 2
+      simpa using hasDerivAt_pow 2 x
     refine ((h2.sub (hasDerivAt_id x)).add h3).congr_deriv ?_
     field_simp [hx_pos.ne']
     ring
@@ -108,7 +108,8 @@ private lemma abs_log_one_add_sub_le_sq {z : ℝ} (hz : |z| ≤ 1 / 2) :
     have hf_nonneg : 0 ≤ f z := by
       rcases le_total 0 z with hz0 | hz0
       · have hmono : MonotoneOn f (Set.Icc (0 : ℝ) (1 / 2)) := by
-          refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 (1 / 2))
+          refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun x ↦ x * (2 * x + 1) / (1 + x))
+            (convex_Icc 0 (1 / 2))
             (hf_cont.mono (Set.Icc_subset_Icc_left (by norm_num))) ?_ ?_
           · intro x hx
             rw [interior_Icc] at hx
@@ -120,7 +121,8 @@ private lemma abs_log_one_add_sub_le_sq {z : ℝ} (hz : |z| ≤ 1 / 2) :
             positivity
         simpa [hf0] using hmono (by norm_num) ⟨hz0, hz_bounds.2⟩ hz0
       · have hanti : AntitoneOn f (Set.Icc (-(1 / 2 : ℝ)) 0) := by
-          refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc (-(1 / 2 : ℝ)) 0)
+          refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun x ↦ x * (2 * x + 1) / (1 + x))
+            (convex_Icc (-(1 / 2 : ℝ)) 0)
             (hf_cont.mono (Set.Icc_subset_Icc_right (by norm_num))) ?_ ?_
           · intro x hx
             rw [interior_Icc] at hx
@@ -252,19 +254,25 @@ theorem abs_fejerTentKernel_re_sub_bochnerFejerTrigTerm_le
         push_cast
         ring
       have hlin : HasDerivAt (fun u : ℝ ↦ c * ((u : ℂ) - ((h / 2 : ℝ) : ℂ))) c u := by
-        have h_ofReal : HasDerivAt (fun u : ℝ ↦ (u : ℂ)) (1 : ℂ) u := by
-          simpa using Complex.ofRealCLM.hasDerivAt (x := u)
+        have h_ofReal : HasDerivAt (fun u : ℝ ↦ (u : ℂ)) (1 : ℂ) u :=
+          (hasDerivAt_id u).ofReal_comp
         simpa using (h_ofReal.sub_const ((h / 2 : ℝ) : ℂ)).const_mul c
       have hexp : HasDerivAt g₁ (g₁ u * c) u := by
-        dsimp [g₁]
-        rw [harg]
-        simpa [g₁, harg] using hlin.cexp
+        have heq_fn : g₁ = fun u : ℝ ↦ Complex.exp (c * ((u : ℂ) - ((h / 2 : ℝ) : ℂ))) := by
+          ext v
+          dsimp [g₁]
+          congr 1
+          dsimp [c]
+          push_cast
+          ring
+        rw [heq_fn]
+        exact hlin.cexp
       simpa [mul_div_cancel_right₀ _ hc_ne] using hexp.div_const c
     have hg₁_cont : Continuous g₁ := by
       dsimp [g₁]
       refine Complex.continuous_exp.comp (continuous_const.mul (Complex.continuous_ofReal.comp ?_))
       exact (continuous_id.sub continuous_const).div_const y
-    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hg₁_cont.intervalIntegrable]
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv (hg₁_cont.intervalIntegrable 0 h)]
     have hg₁_h : g₁ h = (Real.cos θ : ℂ) + (Real.sin θ : ℂ) * Complex.I := by
       dsimp [g₁, θ]
       have harg : Complex.I * (t : ℂ) * (((h - h / 2) / y : ℝ) : ℂ) = (θ : ℂ) * Complex.I := by
@@ -274,12 +282,11 @@ theorem abs_fejerTentKernel_re_sub_bochnerFejerTrigTerm_le
       dsimp [g₁, θ]
       have harg : Complex.I * (t : ℂ) * (((0 - h / 2) / y : ℝ) : ℂ) = ((-θ : ℝ) : ℂ) * Complex.I := by
         dsimp [θ]; push_cast; ring
-      rw [harg, Complex.exp_ofReal_mul_I, Real.cos_neg, Real.sin_neg]
-      push_cast
+      rw [harg, Complex.exp_ofReal_mul_I, Real.cos_neg, Real.sin_neg, Complex.ofReal_neg]
       ring
     rw [← sub_div, hg₁_h, hg₁_0]
     dsimp [c, I₁]
-    push_cast
+    rw [Complex.ofReal_div, Complex.ofReal_mul, Complex.ofReal_mul, Complex.ofReal_ofNat]
     field_simp [Complex.I_ne_zero, ht, hy_pos.ne']
     ring
   let f₁ : ℝ → ℝ → ℂ := fun u v ↦ ((p + u + v : ℝ) : ℂ) ^ (s - 1)
@@ -311,7 +318,8 @@ theorem abs_fejerTentKernel_re_sub_bochnerFejerTrigTerm_le
       push_cast; ring
     have hI_sq : I₁ * I₁ = ((4 * y ^ 2 * (Real.sin θ / t) ^ 2 : ℝ) : ℂ) := by
       dsimp [I₁]
-      push_cast
+      rw [← Complex.ofReal_mul]
+      congr 1
       ring
     rw [hy_cpow, hI_sq]
     have hcomb :
@@ -319,19 +327,21 @@ theorem abs_fejerTentKernel_re_sub_bochnerFejerTrigTerm_le
             ((4 * y ^ 2 * (Real.sin θ / t) ^ 2 : ℝ) : ℂ) =
           ((y ^ (-(1 / 2 : ℝ)) * (4 * y ^ 2 * (Real.sin θ / t) ^ 2) : ℝ) : ℂ) *
             Complex.exp (((t * Real.log y : ℝ) : ℂ) * Complex.I) := by
-      push_cast; ring
+      rw [Complex.ofReal_mul (y ^ (-(1 / 2 : ℝ)))]
+      ring
     rw [hcomb, Complex.exp_ofReal_mul_I]
     have hre :
         (((y ^ (-(1 / 2 : ℝ)) * (4 * y ^ 2 * (Real.sin θ / t) ^ 2) : ℝ) : ℂ) *
             ((Real.cos (t * Real.log y) : ℂ) + (Real.sin (t * Real.log y) : ℂ) * Complex.I)).re =
           y ^ (-(1 / 2 : ℝ)) * (4 * y ^ 2 * (Real.sin θ / t) ^ 2) * Real.cos (t * Real.log y) := by
-      simp [Complex.mul_re]
+      simp only [Complex.mul_re, Complex.add_re, Complex.ofReal_re, Complex.ofReal_im,
+        Complex.I_re, Complex.I_im, mul_zero, zero_mul, sub_zero, add_zero]
     rw [hre]
     have hy_pow : y ^ (-(1 / 2 : ℝ)) * y ^ 2 = y ^ ((3 : ℝ) / 2) := by
       rw [← Real.rpow_natCast y 2, ← Real.rpow_add hy_pos]
       norm_num
     unfold bochnerFejerTrigTerm
-    rw [if_neg ht]
+    simp only [ht, ↓reduceIte]
     dsimp [y, θ] at hy_pow ⊢
     calc y ^ (-(1 / 2 : ℝ)) * (4 * y ^ 2 * (Real.sin θ / t) ^ 2) * Real.cos (t * Real.log y)
         = 4 * (y ^ (-(1 / 2 : ℝ)) * y ^ 2) * (Real.sin θ / t) ^ 2 * Real.cos (t * Real.log y) := by
@@ -345,6 +355,7 @@ theorem abs_fejerTentKernel_re_sub_bochnerFejerTrigTerm_le
     have heq_on : Set.EqOn (fun u : ℝ ↦ ∫ v : ℝ in (0 : ℝ)..h, f₁ u v)
         (fun u : ℝ ↦ (((p + u + h : ℝ) : ℂ) ^ s - ((p + u : ℝ) : ℂ) ^ s) / s) (Set.uIcc 0 h) := by
       intro u hu
+      dsimp only
       rw [Set.uIcc_of_le hh0.le] at hu
       have hxu : 0 < p + u := by linarith [hu.1]
       have hshift :
@@ -367,8 +378,9 @@ theorem abs_fejerTentKernel_re_sub_bochnerFejerTrigTerm_le
         · intro u hu
           rw [Set.uIcc_of_le hh0.le] at hu
           exact Complex.ofReal_mem_slitPlane.mpr (by linarith [hu.1])
-    exact hcont.intervalIntegrable.congr (fun u hu ↦ (heq_on (Set.Ioc_subset_Icc_self.trans
-      (Set.uIcc_of_le hh0.le).symm.subset hu)).symm)
+    exact hcont.intervalIntegrable.congr fun u hu ↦ by
+      rw [Set.uIoc_of_le hh0.le] at hu
+      exact (heq_on (by rw [Set.uIcc_of_le hh0.le]; exact Set.Ioc_subset_Icc_self hu)).symm
   have hf₂_outer_int :
       IntervalIntegrable (fun u : ℝ ↦ ∫ v : ℝ in (0 : ℝ)..h, f₂ u v) MeasureTheory.volume 0 h := by
     have hinner : (fun u : ℝ ↦ ∫ v : ℝ in (0 : ℝ)..h, f₂ u v) =
@@ -433,8 +445,7 @@ theorem abs_fejerTentKernel_re_sub_bochnerFejerTrigTerm_le
       ring
     have hf₁_eq : f₁ u v = (y : ℂ) ^ (s - 1) * ((1 + z : ℝ) : ℂ) ^ (s - 1) := by
       dsimp [f₁]
-      rw [hpuv_eq]
-      push_cast
+      rw [hpuv_eq, Complex.ofReal_mul]
       exact Complex.mul_cpow_ofReal_nonneg hy_pos.le h1z_pos.le (s - 1)
     have hf₂_eq_pt : f₂ u v = (y : ℂ) ^ (s - 1) * Complex.exp (((t * z : ℝ) : ℂ) * Complex.I) := by
       dsimp [f₂, g₁]
@@ -470,14 +481,15 @@ theorem abs_fejerTentKernel_re_sub_bochnerFejerTrigTerm_le
         ((1 + z : ℝ) : ℂ) ^ (s - 1) - E₂ =
           ((((1 + z) ^ (-(1 / 2 : ℝ)) - 1 : ℝ) : ℂ) * E₁) + (E₁ - E₂) := by
       rw [h1z_cpow]
-      dsimp [E₁]
-      push_cast
+      change (((1 + z) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) * E₁ - E₂ =
+        ((((1 + z) ^ (-(1 / 2 : ℝ)) - 1 : ℝ) : ℂ) * E₁) + (E₁ - E₂)
+      rw [Complex.ofReal_sub, Complex.ofReal_one]
       ring
     have hE_diff : ‖E₁ - E₂‖ ≤ |t| * z ^ 2 := by
       have hfac : E₁ - E₂ = E₂ * (Complex.exp (Complex.I * ((t * (Real.log (1 + z) - z) : ℝ) : ℂ)) - 1) := by
         dsimp [E₁, E₂]
         rw [mul_sub, mul_one, ← Complex.exp_add]
-        congr 1
+        congr 2
         push_cast
         ring
       rw [hfac, norm_mul, hE₂_norm, one_mul]
@@ -512,14 +524,23 @@ theorem abs_fejerTentKernel_re_sub_bochnerFejerTrigTerm_le
       _ = 2 * h * (y ^ (-(1 / 2 : ℝ)) * y⁻¹) + |t| * h ^ 2 * (y ^ (-(1 / 2 : ℝ)) * (y ^ 2)⁻¹) := by
           ring
       _ = 2 * h / (p + h) ^ ((3 : ℝ) / 2) + |t| * h ^ 2 / (p + h) ^ ((5 : ℝ) / 2) := by
-          rw [hy32, hy52, div_eq_mul_inv, div_eq_mul_inv]
+          rw [hy32, hy52]
+          simp only [← div_eq_mul_inv]
+          dsimp [y]
   have houter_bnd : ∀ u ∈ Set.uIoc (0 : ℝ) h,
       ‖∫ v : ℝ in (0 : ℝ)..h, (f₁ u v - f₂ u v)‖ ≤
         (2 * h / (p + h) ^ ((3 : ℝ) / 2) + |t| * h ^ 2 / (p + h) ^ ((5 : ℝ) / 2)) * h := by
     intro u hu
-    have hu' : u ∈ Set.uIcc (0 : ℝ) h := Set.Ioc_subset_Icc_self.trans (Set.uIcc_of_le hh0.le).symm.subset hu
-    have hle := intervalIntegral.norm_integral_le_of_norm_le_const (fun v hv ↦
-      hpt_norm u hu' v (Set.Ioc_subset_Icc_self.trans (Set.uIcc_of_le hh0.le).symm.subset hv))
+    rw [Set.uIoc_of_le hh0.le] at hu
+    have hu' : u ∈ Set.uIcc (0 : ℝ) h := by
+      rw [Set.uIcc_of_le hh0.le]
+      exact Set.Ioc_subset_Icc_self hu
+    have hle :
+        ‖∫ v : ℝ in (0 : ℝ)..h, (f₁ u v - f₂ u v)‖ ≤
+          (2 * h / (p + h) ^ ((3 : ℝ) / 2) + |t| * h ^ 2 / (p + h) ^ ((5 : ℝ) / 2)) * |h - 0| := by
+      refine intervalIntegral.norm_integral_le_of_norm_le_const fun v hv ↦ ?_
+      rw [Set.uIoc_of_le hh0.le] at hv
+      exact hpt_norm u hu' v (by rw [Set.uIcc_of_le hh0.le]; exact Set.Ioc_subset_Icc_self hv)
     simpa [abs_of_pos hh0] using hle
   have hfinal := intervalIntegral.norm_integral_le_of_norm_le_const houter_bnd
   rw [sub_zero, abs_of_pos hh0] at hfinal
@@ -637,7 +658,7 @@ theorem exists_bochner_fejer_trig_gateway_of_rh (hRH : RiemannHypothesis) :
       calc 2 * h ^ 3 / (p + h) ^ ((3 : ℝ) / 2)
           ≤ 2 * (8 * p ^ ((3 : ℝ) / 2)) / p ^ ((3 : ℝ) / 2) :=
             div_le_div₀ (by positivity) (by gcongr) (by positivity) hy32
-        _ = 16 := by field_simp [(Real.rpow_pos_of_pos hp_pos _).ne']
+        _ = 16 := by field_simp [(Real.rpow_pos_of_pos hp_pos _).ne']; ring
     have hterm2 : |ρ.im| * h ^ 4 / (p + h) ^ ((5 : ℝ) / 2) ≤ 16 * A * Real.log p := by
       have hy52 : p ^ ((5 : ℝ) / 2) ≤ (p + h) ^ ((5 : ℝ) / 2) :=
         Real.rpow_le_rpow hp_pos.le hy_ge (by norm_num)

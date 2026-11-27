@@ -29,9 +29,9 @@ Because a valid proof of `AndricaConjecture` exists, classical "barriers" are no
 
 ## 2. Parallelized 24-Hour Endgame Roadmap (Post-Wave 8)
 
-With Wave 8 (`T31`–`T34`) proved and promoted, we **no longer serialize Stage II behind Stage I**. Starting immediately in Wave 9, we run **Stage II computational endgame discovery (`research/scratch/`) concurrently with `T35`–`T36`**, optimizing strictly for **formalization compactness (`< 10k` LOC)**:
-- **Fastest Unconditional Route**: A GRH-free Prong 3 smooth-interval divisibility / LCM valuation contradiction (`→ T31`), bypassing the `v4.35.0` ↔ `v4.36.0` `grh-lean` toolchain gap altogether.
-- **Fastest Conditional-Then-Backport Route**: Closing `AndricaConjecture` under `[Fact DirichletLNonvanishingRightOfHalf]` via a compact Guinand–Weil sign-definite kernel (`→ T20h`) or bilinear GRH sieve (`→ T10`), then back-porting `Andrica`'s `~6k` LOC onto `grh-compact`'s `v4.35.0` toolchain (never forward-porting `76k` LOC of `grh-lean` to `v4.36.0`).
+With Wave 8 (`T31`–`T34`) proved and promoted, we **no longer serialize Stage II behind Stage I**. We run **Stage II computational endgame discovery (`research/scratch/`) concurrently with proof waves**, optimizing strictly for **mathematical truth and full kernel verification** under `[propext, Classical.choice, Quot.sound]` (with **no** `≤ 512 KiB`, single-file, or Mathlib-only restriction):
+- **Unconditional GRH-Free Route (Prong 3)**: A smooth-interval divisibility / Kummer / Buchstab / hyperbola / cofactor contradiction (`→ T31`, `T40`, `T45`, `T46`, `T49`, `T59`–`T61`, `Gateway 3P⁷`) closing `AndricaConjecture` directly.
+- **GRH-Backed Route (Prongs 1 & 2 via `external/grh-lean`)**: Closing `AndricaConjecture` under `[Fact DirichletLNonvanishingRightOfHalf]` via a Guinand–Weil / resonant-band explicit-formula minorant (`→ T20h`, `T62`) or parity-breaking bilinear GRH sieve (`→ T10`), and pairing with `external/grh-lean/grh-compact` for complete unconditional kernel closure.
 
 ### Stage I — Stepping-Stone Shortlist & Bridge Discharges (Waves 8–9)
 

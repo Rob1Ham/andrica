@@ -1,0 +1,18 @@
+Third-Party Notices for `Andrica/Vendor/`
+
+The Lean modules in `Andrica/Vendor/` are adapted from:
+  calr3/ternary-goldbach (https://github.com/calr3/ternary-goldbach)
+  Commit: 330a61c74684d9da2950697ff068a9965592f3ac
+  Copyright 2026 Charlie Reams
+  License: Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
+
+Files adapted (namespace renamed to `Andrica.Vendor` and imports retargeted for Lean v4.36.0):
+  - `ExpAdditive.lean`    <- `TernaryGoldbach/CircleMethod.lean` (`e`, `e_add`, `e_zero`, `norm_e`, `conj_e`)
+  - `Shan.lean`           <- `TernaryGoldbach/Prelim/Shan.lean`
+  - `HilbertIdentity.lean`<- `TernaryGoldbach/Prelim/HilbertIdentity.lean`
+  - `HilbertReal.lean`    <- `TernaryGoldbach/Prelim/HilbertReal.lean`
+  - `HilbertCsc.lean`     <- `TernaryGoldbach/Prelim/HilbertCsc.lean`
+  - `LargeSieveMV.lean`   <- `TernaryGoldbach/Prelim/LargeSieveMVProof.lean`
+  - `Montgomery.lean`     <- `TernaryGoldbach/MinorArcs/Montgomery.lean`
+  - `SumMuSqPhi.lean`     <- `TernaryGoldbach/Prelim/SumMuSqPhi.lean`
+  - `Digamma.lean`        <- `TernaryGoldbach/Explicit/Digamma.lean`

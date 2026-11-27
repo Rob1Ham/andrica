@@ -817,6 +817,7 @@ def main():
     print("=" * 94)
 
     print("\n--- 4A. Discriminating Genuine Zeros AND Andrica Width via Sum_{L_res} w(g) |A_N(g)|^2 / h^2 ---")
+    print("    (Testing BOTH N=floor(sqrt(y)) [sidelobe jump for g > 2pi*N] AND N_band=ceil(hi/2pi)+10 [0 sidelobe stationary phase!])")
     for p_t in [1327, 9551, 15683, 31397]:
         gap_t = prime_next[p_t] - p_t
         h_t = math.sqrt(p_t) + 0.5
@@ -824,35 +825,44 @@ def main():
         N_t = int(math.floor(math.sqrt(y_t)))
         lo_t = math.sqrt(p_t) / (3.0 * math.log(p_t))
         hi_t = min(T_MAX, 3.0 * math.sqrt(p_t) * math.log(p_t))
+        N_band = int(math.ceil(hi_t / TWO_PI)) + 10
         g_band = [g for g in gammas if lo_t <= g <= hi_t]
 
-        # 1. Genuine zeros at Andrica width:
-        q_true = 0.0
+        # 1a. Genuine zeros at Andrica width with N = floor(sqrt(y)) (main lobe vs sidelobes):
+        q_true_N = 0.0
+        q_true_lobe = 0.0
+        q_true_Nband = 0.0
         for g in g_band:
+            wt = bochner_fejer_weight_pair(p_t, h_t, g)
             A_val = sum(_INV_SQRT_N[d] * cmath.exp(-1j * g * _LOG_N[d]) for d in range(1, N_t + 1))
-            q_true += bochner_fejer_weight_pair(p_t, h_t, g) * (A_val.real ** 2 + A_val.imag ** 2)
+            a2 = A_val.real ** 2 + A_val.imag ** 2
+            q_true_N += wt * a2
+            if g <= TWO_PI * N_t:
+                q_true_lobe += wt * a2
+            A_band = A_val + sum(_INV_SQRT_N[d] * cmath.exp(-1j * g * _LOG_N[d]) for d in range(N_t + 1, N_band + 1))
+            q_true_Nband += wt * (A_band.real ** 2 + A_band.imag ** 2)
 
-        # 2. Fake aligned frequencies of same count/locations shifted to 2pi*Z / log(y_t):
+        # 2. Fake aligned frequencies shifted to 2pi*Z / log(y_t) at N_band:
         u0_t = math.log(y_t)
-        q_fake = 0.0
+        q_fake_band = 0.0
         for g in g_band:
             g_al = round(g * u0_t / TWO_PI) * TWO_PI / u0_t
-            A_fk = sum(_INV_SQRT_N[d] * cmath.exp(-1j * g_al * _LOG_N[d]) for d in range(1, N_t + 1))
-            q_fake += bochner_fejer_weight_pair(p_t, h_t, g_al) * (A_fk.real ** 2 + A_fk.imag ** 2)
+            A_fk = sum(_INV_SQRT_N[d] * cmath.exp(-1j * g_al * _LOG_N[d]) for d in range(1, N_band + 1))
+            q_fake_band += bochner_fejer_weight_pair(p_t, h_t, g_al) * (A_fk.real ** 2 + A_fk.imag ** 2)
 
-        # 3. Genuine zeros at NARROW record-gap width h_gap = (gap_t - 1e-6)/2 (keeping N_t = floor(sqrt(y_t))!):
+        # 3. Genuine zeros at NARROW record-gap width h_gap = (gap_t - 1e-6)/2 with N = floor(sqrt(y_t)):
         h_nar = 0.5 * (gap_t - 1e-6)
-        g_nar = [g for g in gammas if g >= lo_t]  # up to T_MAX (already shows blowup when p_t / h_nar >> sqrt(p_t)!)
+        g_nar = [g for g in gammas if g >= lo_t]
         q_nar = 0.0
         for g in g_nar:
             A_val = sum(_INV_SQRT_N[d] * cmath.exp(-1j * g * _LOG_N[d]) for d in range(1, N_t + 1))
             q_nar += bochner_fejer_weight_pair(p_t, h_nar, g) * (A_val.real ** 2 + A_val.imag ** 2)
 
         print(
-            f"  p={p_t:6d} (N={N_t:3d}, gap={gap_t:3d}): "
-            f"TrueZeros(h_And)/h^2 = {q_true/(h_t*h_t):7.4f} (-> 0 as p^-1/2 log^2 p!) | "
-            f"FakeAligned/h^2 = {q_fake/(h_t*h_t):7.2f} | "
-            f"TrueZeros(h_gap)/h_gap^2 = {q_nar/(h_nar*h_nar):7.2f}"
+            f"  p={p_t:6d} (N={N_t:3d}, N_b={N_band:3d}): "
+            f"MainLobe(N)/h^2={q_true_lobe/(h_t*h_t):.4f}, Full(N)/h^2={q_true_N/(h_t*h_t):.4f}, "
+            f"Full(N_b)/h^2={q_true_Nband/(h_t*h_t):.4f} (->0!) | "
+            f"Fake(N_b)/h^2={q_fake_band/(h_t*h_t):6.2f} | Narrow(h_gap)/h_g^2={q_nar/(h_nar*h_nar):6.2f}"
         )
 
     print("\n--- 4B. Quadratic Farey Multi-Scale Identity: Re Sum w(g) y^(ig) |A_N(g)|^2 == H_N*S_BF + OffDiag ---")
@@ -1100,6 +1110,8 @@ def main():
             A_ub.append(row)
             b_ub.append(-const_1)
         opt_sum_2_N, x_sol, dual_u = solve_lp_max(c_vec, A_ub, b_ub, box_B=box_B)
+        if opt_sum_2_N is None:
+            return None, None, None, dual_u, 0
         sum_alpha_over_m = 1.0 + opt_sum_2_N
         C_pole = sum_alpha_over_m * H_N
         active_duals = sum(1 for u in dual_u if u > 1e-8)
@@ -1111,7 +1123,7 @@ def main():
         lo_sh = max(4, N_sh * N_sh - 4 * N_sh)
         hi_sh = N_sh * N_sh
         comps_sh = [n for n in range(lo_sh + 1, hi_sh + 1) if not is_p[n]]
-        for B_val in [2.0, 10.0]:
+        for B_val in [2.5, 10.0]:
             s_am, c_pole, _, _, n_act = build_and_solve_alpha_lp(comps_sh, N_sh, box_B=B_val)
             print(
                 f"      N={N_sh:2d} ({len(comps_sh):3d} composites, |alpha_m|<={B_val:4.1f}): "
@@ -1125,9 +1137,14 @@ def main():
         hi_lp = int(math.floor(p_lp + 2.0 * h_lp))
         N_lp = int(math.floor(math.sqrt(hi_lp)))
         comps_lp = [n for n in range(p_lp + 1, hi_lp + 1) if not is_p[n]]
-        for B_val in [1.0, 2.0, 5.0]:
+        for B_val in [1.0, 2.5, 5.0, 10.0]:
             s_am, c_pole, x_sol, dual_u, n_act = build_and_solve_alpha_lp(comps_lp, N_lp, box_B=B_val)
-            # Check spectral error vs pole at this exact optimal alpha!
+            if s_am is None:
+                print(
+                    f"      p={p_lp:5d} (N={N_lp:2d}, {len(comps_lp):3d} comps, B={B_val:4.1f}): "
+                    f"INFEASIBLE (min violation = {-dual_u:.6f}: prime-square q^2 in I forces alpha_q <= -2!)"
+                )
+                continue
             lo_z = math.sqrt(p_lp) / (3.5 * math.log(p_lp))
             hi_z = min(T_MAX, 3.5 * math.sqrt(p_lp) * math.log(p_lp))
             g_z = [g for g in gammas if lo_z <= g <= hi_z]
@@ -1141,9 +1158,9 @@ def main():
                 A_val = sum(_INV_SQRT_N[d] * cmath.exp(-1j * g * _LOG_N[d]) for d in range(1, N_lp + 1))
                 spec_err += wt * (py * M_val * A_val).real
             print(
-                f"      p={p_lp:5d} (N={N_lp:2d}, {len(comps_lp):3d} comps, B={B_val:3.1f}): "
+                f"      p={p_lp:5d} (N={N_lp:2d}, {len(comps_lp):3d} comps, B={B_val:4.1f}): "
                 f"max Pole C(alpha) = {c_pole:+.5f} * h^2 | actual |SpecRem|/h^2 = {abs(spec_err)/(h_lp*h_lp):.5f} "
-                f"-> Net LB (C_pole - |SpecRem|/h^2) = {c_pole - abs(spec_err)/(h_lp*h_lp):+.5f}"
+                f"-> Net LB (C_pole - |SpecRem|/h^2) = {c_pole - abs(spec_err)/(h_lp*h_lp):+.5f} ({n_act} duals)"
             )
 
     print(f"\nCompleted full Track B5 laboratory in {time.time() - t_start:.2f}s.")

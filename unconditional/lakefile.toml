@@ -1,0 +1,16 @@
+name = "andrica_unconditional"
+version = "0.1.0"
+defaultTargets = ["AndricaUnconditional"]
+
+[[require]]
+name = "andrica"
+path = ".."
+
+[[require]]
+name = "tree"
+git = "https://github.com/leanprover-community/riemann-hypothesis.git"
+rev = "507a75d91d"
+
+[[lean_lib]]
+name = "AndricaUnconditional"
+roots = ["AndricaUnconditional"]

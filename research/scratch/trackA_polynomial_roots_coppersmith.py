@@ -622,8 +622,13 @@ def fast_exact_dual_certificate_gt_2M(data, wheel30_cap=False):
                     for c, bval in beta[m].items():
                         yc[c] -= bval * max_step
 
+    div_by_c = [[] for _ in range(S1 + 1)]
+    for m in smooth:
+        for c, bval in beta[m].items():
+            div_by_c[c].append((m, Fraction(bval)))
+
     for c in range(2, S1 + 1):
-        yc_exact = Fraction(data["y0"][c]) - sum(Fraction(beta[m].get(c, 0)) * z[m] for m in smooth)
+        yc_exact = Fraction(data["y0"][c]) - sum(bval * z[m] for m, bval in div_by_c[c])
         assert yc_exact == yc[c] and yc_exact >= 0
         if B_cap is not None:
             assert yc_exact <= B_cap[c]
