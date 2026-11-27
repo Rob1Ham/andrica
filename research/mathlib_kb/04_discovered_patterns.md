@@ -296,3 +296,10 @@ This file is maintained by the **Carbon coordinator** after each wave of **Neon*
   - Pairwise-disjoint `Finset.biUnion` filtering (`T139`): prove `V_d.filter P = B₁.biUnion (fun q₁ ↦ (W q₁).filter P)` and apply `Finset.card_biUnion` with `(hdisj hq₁ hq₂ hne).mono (Finset.filter_subset _ _) (Finset.filter_subset _ _)`.
   - Short-interval antidiagonal sum swap (`T140`): rewrite `∑ k ∈ Ioc L U, ∑ ab ∈ k.divisorsAntidiagonal.filter (ab.1 ≤ M), f ab.1 ab.2` via `Finset.sum_sigma'` + `Finset.sum_bij'` to `∑ a ∈ Icc 1 M, ∑ b ∈ Ioc (L / a) (U / a), f a b`.
   - `Nat.sqrt_le U` in v4.36 produces `U.sqrt * U.sqrt ≤ U`: rewrite `sq` first when matching `(Nat.sqrt U) ^ 2 ≤ U`, and annotate `(Nat.cast_nonneg (Nat.sqrt U) : (0 : ℝ) ≤ _)` inside `nlinarith only [...]` to avoid `IsOrderedRing` metavariables (`T141`).
+
+
+## Wave 32 — `Nat.totient` Divisibility & Cototient Patterns (Mathlib v4.36)
+- `Nat.totient_eq_iff_prime {p : ℕ} (hp : 0 < p) : p.totient = p - 1 ↔ p.Prime`
+- `Nat.totient_mul_of_dvd {p n : ℕ} (h : p ∣ n) : (p * n).totient = p * n.totient` (note: `totient_mul_of_prime_of_dvd` is deprecated in v4.36)
+- `Nat.totient_mul_of_prime_of_not_dvd {p n : ℕ} (hp : p.Prime) (h : ¬ p ∣ n) : (p * n).totient = (p - 1) * n.totient`
+- Fast polynomial inequality tip: avoid unfiltered `nlinarith` in contexts with 20+ hypotheses or `Real.sqrt`; extract standalone `private lemma`s or pass `nlinarith only [...]` to keep heartbeats `< 1,000`.

@@ -694,3 +694,34 @@ Andrica.abs_doubleCancelMoebiusWeight_le 1103615554
 Andrica.max_pred_div_eq_div_of_le_div_span 3801518837
 Andrica.exists_overlapping_octave_semiprime_card_le_div_log_sq 839512678
 Andrica.exists_disjoint_window_balanced_semiprime_gateway 2654581966
+
+# Wave 31 — Cube-Root Rough Composite (4 - tau) Annihilation & Gateway 3O' (T138), All-n 4-Way Wheel-210 Partition & Non-Vacuous Gateway 3U' (T139), PNT-Free Double-Cancellation Short-Interval Vaughan & Pure Type-II Gateway 3V (T140), and Super-Polylog-Width Semiprime Gateway 3U'' (T141)
+Andrica.card_divisors_eq_four_of_cube_gt_of_not_prime_of_ne_sq 1986544428
+Andrica.sum_four_sub_divisors_cube_rough_eq 1874334303
+Andrica.andricaAt_iff_cube_rough_divisor_excess_gt 217866460
+Andrica.card_wheel210_eq_primes_add_unbalanced_add_disjoint_add_overlapping 520934638
+Andrica.card_primes_and_multiples_biUnion_disjoint_cofactor_windows 2345916165
+Andrica.exists_log_saving_disjoint_window_balanced_semiprime_gateway 2795080029
+Andrica.sum_abs_doubleCancelMoebiusWeight_le 1487061051
+Andrica.abs_psi_sub_span_add_doubleCancel_typeII_le 3493684916
+Andrica.exists_doubleCancel_pure_typeII_shortInterval_gateway 922368412
+Andrica.polylog_collar_cofactor_window_width_ge 4161092339
+Andrica.exists_polylog_collar_semiprime_card_le 4064969141
+Andrica.exists_superPolylog_width_balanced_semiprime_gateway 2440110965
+
+# Wave 32 — Midpoint-HalfGap Equal-Area Pi-Annuli & Sagitta D^2 < M Gateway (T142), K-Bit 2's-Complement Ghost Carry & Symmetric 2M-Complement Totient Pairs (T143), and Euler Cototient Chasm & Rough Gateway (T144)
+Andrica.odd_nthPrime_of_one_le 1140645557
+Andrica.midpoint_halfGap_and_equal_area_pi_annuli 2460169416
+Andrica.two_mul_andricaSagitta_eq_sq 2334877527
+Andrica.primeHalfGap_sq_add_sagitta_sq_eq 2594453104
+Andrica.andricaSagitta_lt_primeGap_div_ten 333085271
+Andrica.andricaSagitta_lt_halfGap_div_five 162949805
+Andrica.totient_nthPrime_mul_succ_eq 753045938
+Andrica.andricaAt_iff_sagitta_lt_half 3306937863
+Andrica.andricaAt_iff_halfGap_sq_lt_midpoint_and_totient 2996304723
+Andrica.twosComplement_ghost_carry_and_sagitta_lt 3015589556
+Andrica.andricaAt_of_halfGap_sq_le_two_pow 2622754314
+Andrica.midpoint_reflected_coprime_odd_composite_pairs 4003084896
+Andrica.sub_totient_eq_one_iff_prime 1763803277
+Andrica.two_mul_sqrt_add_one_le_sub_totient_of_composite 90136492
+Andrica.andricaAt_of_rough_cototient_weight_pos 84875295

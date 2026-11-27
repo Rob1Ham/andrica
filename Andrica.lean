@@ -145,3 +145,6 @@ import Andrica.CubeRootRoughDivisorAnnihilation
 import Andrica.NonVacuousLogSavingBalancedGateway
 import Andrica.DoubleCancelShortIntervalVaughan
 import Andrica.SuperPolylogWidthBalancedSemiprimeGateway
+import Andrica.MidpointSagittaGateway
+import Andrica.TwosComplementGhostCarryAndMidpointTotient
+import Andrica.CototientChasmAndRoughGateway
