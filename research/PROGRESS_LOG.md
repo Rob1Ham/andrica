@@ -859,3 +859,21 @@ Historical decision. The scope of the model tests and the allocation of future w
 - **Next Wave (Wave 3–4 — Unconditional Worst-Window `P₄ → P₃ → P₂`)**:
   - `A2_01e2` (`RosserIwaniecMainTerms`, dispatched) → `A2_02` (`P₄`) + `A2_03` (`P₃`) in every sufficiently large `counterexampleInterval n`.
   - `A2_04b1` (`BilinearSawtoothAndDispersedWrapper`, compiling) + `A2_04a` (`IwaniecEpsBoxDiscretization`) → `A2_04b2` + `A2_04c` (`P₂` at level `D = X^{0.585}`).
+
+
+---
+
+## Wave 46 (Wave 3 Canonical Promotion — Unconditional Worst-Window `P₄` & `P₃` + `P₂` Weyl/Box/Level-`0.585` Engines — 2026-11-28)
+
+- **8 New Canonical Modules Promoted (`+21` Proved Theorems: `1,040 → 1,061` Across `199` Canonical Modules; all unconditional, zero RH/GRH, zero exceptional set, `[propext, Classical.choice, Quot.sound]` only)**:
+  1. `Andrica.RosserIwaniecMainTerms` (`A2_01e2`, `2` thms): `mertensProd_pos_buchstab_and_ri_sandwich` and full Rosser–Iwaniec linear-sieve main-term barrier theorem `riMain_asymptotic_barrier_bounds` (damped `W(z)` universal fundamental lemma + `ρ = 91/100` finite contraction).
+  2. **`Andrica.UnconditionalP4AndricaWindow`** (`A2_02`, `2` thms): `eventually_exists_P4_in_sqrt_interval` and **`eventually_exists_P4_in_counterexampleInterval`** — unconditional `P₄` (`m.primeFactorsList.length ≤ 4`) in every sufficiently large Andrica window `counterexampleInterval n`.
+  3. **`Andrica.UnconditionalP3RichertSieve`** (`A2_03`, `2` thms): `eventually_exists_P3_in_sqrt_interval` and **`eventually_exists_P3_in_counterexampleInterval`** — unconditional `P₃` (`m.primeFactorsList.length ≤ 3`) in every sufficiently large Andrica window via Richert's logarithmic weighted sieve (`α = 499/1000`, `v = 199/50`, `u = 67/50`, `Λ = 6523/5000`, 200-shell Mertens Riemann sum).
+  4. `Andrica.BilinearSawtoothAndDispersedWrapper` (`A2_04b1`, `3` thms): signed bilinear discrepancy (`T92.2`), 25-line separable Fourier log-interval indicator (`sepLogIntervalApprox`), and `T116.5` dyadic `Q = min(2 H₀ R, Q*)` wrapper.
+  5. `Andrica.IwaniecEpsBoxDiscretization` (`A2_04a`, `3` thms): box-majorized Rosser–Iwaniec sieve + Buchstab recursion, greedy box-tuple bilinear factorization, and non-coprime squarefree decoupling bound.
+  6. `Andrica.ExponentialBoxPartition` (`A2_04c1`, `3` thms): monotone `(1 + η)`-exponential box grid globally compatible with `A2_04a.2`, disjoint partition into `≤ (J + 2)^(L + 1)` tuples, and dyadic block partition.
+  7. `Andrica.SmallLargeDivisorSieveSplit` (`A2_04c2`, `3` thms): `[z₀, z)`-rough box sieve + recursion/sandwich, 1-line product sieve split, and main-term factorization.
+  8. `Andrica.LevelPointFiveEightFiveEngine` (`A2_04b2`, `3` thms): unconditional level `D = X^{0.585}` general bilinear (`≤ C X^{0.498}`), smooth high-`b` Type-`I₁`/`I₂` (`≤ C X^{0.498}`), and 4-variable cross-coupled `P < a b ≤ P'` (`≤ C X^{0.4985}`) discrepancy engines.
+- **Audit Scorecard (`scripts/check.sh --pin-unpinned`)**:
+  - **`proved=1061, stub=0, lowtrust=0, violations=0`** across `199` canonical modules, **`847` locked hashes verified** in `research/statements.lock`, and `[verify_grh_interface] PASS`.
+- **Active Wave 4 Frontier**: `A2_04c3` (`BoxRoughMainTermAsymptotics`) and `A2_04b3` (`VaughanPrimeDiscrepancyAssembly`) actively compiling → `A2_04c` (`UnconditionalP2AndricaWindow`).
