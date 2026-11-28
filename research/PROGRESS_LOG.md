@@ -839,3 +839,23 @@ Historical decision. The scope of the model tests and the allocation of future w
 - **Mechanical workflow verification**: Hardened `research/workflows/neon_wave.py` to mechanically run `lake env lean` and `#print axioms` on target theorems after worker completion.
 - **Subagent roster**: Registered `neon-prover` (`flash`), `neon-mathlib-scout` (`flash`), `gate-auditor` (`inherit`), and `lit-architect` (`inherit`).
 
+
+---
+
+## Wave 43–45 (Phase 0 + Gate Audits + Wave 2 Foundations Promotion — 2026-11-27)
+
+- **Strategic Alignment & Phase 0 Hygiene (`85a9074`)**:
+  - Unified governance across `AGENTS.md`, `research/STRATEGY.md`, `research/CURRENT.md`, `research/WHITEBOARD.md`, and `.agents/skills/carbon-reeval-loop/SKILL.md`: pivoted active formalization to worst-gap unconditional `P₄ → P₃ → P₂` (Track A2), external license-clean reuse of `senamakel/cramer-rh` (`22/25 √x log x`) & `senamakel/erdos-233` (`O(N log⁴ N)`), and scratch-first Track B falsification with zero OSC churn.
+  - Locked 18 previously unlocked Wave 39–40 canonical declarations (`780 → 798` hashes), archived 10 unpromoted Wave 39–41 task drafts (`Andrica/Tasks/archive_w39_41/`), upgraded `research/workflows/neon_wave.py` to mechanically check `lake env lean` + `#print axioms`, and passed `scripts/check.sh` (`proved=1012, stub=0, lowtrust=0, violations=0`).
+- **Track B Gate −1 / Gate 0 Audits (`0` new OSC Lean files staged)**:
+  - `B2_01` (`wave43_t191_twist_audit.py`): retired `T191` (`c_d ≤ 0` twists; KKT global optimality of `c = e₁`, `0/99` violations, `0/40` passes).
+  - `B1_01` (`wave44_worst_gap_b1_frontier.py`): audited `L^{2k}` fourth/higher moments & RH+Harman; proved `B6` refutes all `RH + GUE + L²` routes to `I_{2k} = o(N h^{2k-1}/log M)` (`k ≥ 2`).
+  - `B1_02` (`wave45_b1_02_semiprime_disp.py`): retired balanced-semiprime `[X^{14/30}, X^{15/30}]` dispersion (1D Selberg `→ 2.067×`, `CS_p1 → 2.737×`, `CS_m → ∞`, `T165.2` `0/120` pass, `1+λ` 3.7× smaller error).
+  - `B2_02` (`wave45_b2_02_m4_energy_audit.py`): certified precision surgical-gap Gate −1 model `M_surg(x₀)` and retired computable 4-level zero-resonance bounds on `M₄(X, √X)` (all blow up to `Θ(X^{5/2} (log X)^k)`; `1.19%` `B6` shift drives `M₄ = 1.407 X^{5/2}`).
+  - `A2_Gate0` (`wave44_gate0_a2_p4_p3_p2.py`) & `A2_01e` Barrier Lab (`wave45_a2_01e_barrier.py`): verified Track A2 budgets across all `41,370` primes in `[1000, 500000]` + all 9 maximal-gap primes, caught 5 Lean pitfalls upfront (inclusive `p ≤ ⌊y⌋₊`, `Q = min(2 H₀ R, Q*)`, Vaughan `I₁/I₂` & Type II routing, Fourier log-interval separation, `α = 0.585` optimization), and designed the `CHAMP-1B` 3-piece/2-piece closed-form elementary barrier.
+- **Wave 2 Canonical Promotion (`+8` modules, `+28` proved theorems; `scripts/check.sh --pin-unpinned` PASS)**:
+  - Promoted & pinned: `Andrica.DirichletPolyMVT` (`A1_01`, 4 thms), `Andrica.ExternalProofBridges` (`E_01`, 3 thms), `Andrica.MertensProductAsymptotics` (`A2_01a`, 3 thms), `Andrica.BuchstabAndBrunPureSieve` (`A2_01b`, 4 thms), `Andrica.CoprimeSelbergUpperBound` (`A2_01c`, 3 thms), `Andrica.RosserIwaniecComb` (`A2_01d`, 4 thms), `Andrica.LinearSieveBarriers` (`A2_01e1`, 3 thms), and `Andrica.RichertWeightedSieveIdentity` (`A2_03a`, 4 thms).
+  - **Audit Scorecard**: `proved=1040`, `stub=0`, `lowtrust=0`, `violations=0`, `826` locked hashes verified, GRH interface `PASS`.
+- **Next Wave (Wave 3–4 — Unconditional Worst-Window `P₄ → P₃ → P₂`)**:
+  - `A2_01e2` (`RosserIwaniecMainTerms`, dispatched) → `A2_02` (`P₄`) + `A2_03` (`P₃`) in every sufficiently large `counterexampleInterval n`.
+  - `A2_04b1` (`BilinearSawtoothAndDispersedWrapper`, compiling) + `A2_04a` (`IwaniecEpsBoxDiscretization`) → `A2_04b2` + `A2_04c` (`P₂` at level `D = X^{0.585}`).
