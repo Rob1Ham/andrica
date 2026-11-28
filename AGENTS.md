@@ -2,46 +2,37 @@
 
 > **Start here:** `research/CURRENT.md` (≤ 10 KB live state) → `research/STRATEGY.md` (plan & gates) → `research/WHITEBOARD.md` (full ledger, archive of diagnostics).
 
-## Mission & Calibration
+## Research Objective
 
-- **Status (calibrated, 2026-11-27)**: `AndricaConjecture` (`∀ n : ℕ, √p_{n+1} - √p_n < 1`) is an **open problem**. No accepted proof is known. It implies Legendre's conjecture (Landau's 4th problem), and even RH only yields `p_{n+1} - p_n ≪ √p_n log p_n` (best constant `22/25`, Carneiro–Milinovich–Soundararajan). Do **not** assert or assume that a proof exists; do not write "solved", "known to admit a proof", or "endgame closes" for anything that is not kernel-verified.
-- **Ambition without miscalibration**: We still aim at the full theorem and treat classical barriers as **method diagnostics**, not reasons to stop. But diagnostics must be acted on: when an adversarial model certifies that a *whole method class* cannot distinguish primes from a fake, we prune the class, not just the instance (see Gate −1).
-- **Three-part mission** (in priority order of guaranteed value):
-  1. **Tier A — Formalize the strongest known results on the path** (unconditional almost-all Andrica with power saving, Chen-type `P₂` in every Andrica window, CMS `22/25` under RH, ladder extensions) and **upstream** reusable infrastructure to Mathlib.
-  2. **Tier B — Search for genuinely new mechanisms** that could close the gap, under the Gate −1 adversarial filter, starting in `research/scratch/` and on paper before any Lean dispatch.
-  3. **Trust** — keep the library kernel-clean, honestly labelled, and reproducible.
-- **No Artificial Size or Import Restrictions**: optimize for mathematical truth and kernel verification under `[propext, Classical.choice, Quot.sound]`; no `≤ 512 KiB`, single-file, or Mathlib-only constraint (OMA exports stay isolated in `Andrica/OMABridge*.lean` / `unconditional/`).
+The objective is a kernel-checked proof of the open proposition `AndricaConjecture` (`∀ n : ℕ, √p_{n+1} - √p_n < 1`). It requires a prime in every Andrica window, including an isolated worst case. State `RiemannHypothesis` and GRH (`[Fact DirichletLNonvanishingRightOfHalf]`) explicitly wherever they enter. A verified finite prefix can be joined to a tail theorem once their ranges meet.
 
-## The Two Walls (what any closing argument must overcome)
+We run **parallel unconditional/RH milestone formalization (Tracks A1–A3)** alongside a **disciplined, scratch-first direct proof search (Tracks B1–B2)**. `research/STRATEGY.md` is the single source of truth for track priorities, model tests, and promotion criteria across all coordinator and worker runbooks. The main library allows any file size and import structure consistent with the canonical trust policy; apply OMA packaging rules only to isolated OMA exports (`Andrica/OMABridge*.lean`, `unconditional/`).
 
-1. **Exponent wall (unconditional)**: best known is a prime in `[x, x + x^{0.525}]` (Baker–Harman–Pintz). Andrica needs `x^{1/2}` with constant `2`. Lindelöf / Density Hypothesis give only `x^{1/2+ε}`.
-2. **Log wall (under RH/GRH)**: RH gives `√x log x`; removing the `log` needs information beyond RH + pair correlation (Heath-Brown: RH + PCC ⇒ only `o(√p log p)`). GRH for Dirichlet L-functions does **not** push the gap exponent below `1/2`.
+## Gate −1 (Adversarial Filter) & Anti-Churn Rule
 
-## Gate −1: Adversarial-Model Filter (mandatory before Gate 0)
-
-Every proposed endgame inequality / open sufficient condition (OSC) must be shown **false on at least one adversarial model that its proof method cannot distinguish from the primes**:
-
-| Model | Applies to | Reference |
-| :--- | :--- | :--- |
-| **Liouville parity model** `μ_fake(m) = 1 + λ(m)` | any sieve / Buchstab / Selberg / congruence / linear-divisor-weight argument | WHITEBOARD Pruned #24, #32, #33, #35 |
-| **GUE-preserving zero perturbation** (B6: `γ̃_k = γ_k - (c/(log p log y)) sin(γ_k log y)`) and positive-cosine sublists | any explicit-formula / spectral / zero-statistics argument | Pruned #13, #21, #30 |
-| **CRT pseudo-interval** `J_CRT` (`x_CRT = 1,173,441,490,596,317`, length 85, all `minFac ≤ 43`) | any local / congruence / divisibility / carry argument not using `p_n < (s+1)²` | Pruned #14, #16, #19 |
-
-If the OSC's hypothesis **also holds on the model**, no method blind to that model can prove it: log the *class* as pruned in WHITEBOARD and do not dispatch Neon provers. Record the Gate −1 verdict in the scratch script header and in the OSC Ledger.
+1. **Gate −1 — Test the proposed implication**: Write the exact hypotheses `H` and desired estimate `E`. To rule out `H → E`, exhibit a model satisfying every hypothesis in `H` and violating `E`. A class-wide obstruction also requires a justification that every method in the class uses only `H`. Record which conditions each model satisfies, violates, or leaves unverified.
+   - **Liouville parity (`1 + λ`)**: tests parity-blind sieve inputs (`T188` certifies the exact identity on `S_ann`).
+   - **Zero perturbations (`B6`) & sublists (`L_pos`)**: test spectral estimates using only zero statistics or incomplete zero sets. Where a theorem pins genuine zeros via Weierstrass factorization (e.g. `T191`), test the twist/moment obstruction directly via Parseval, Landau–Gonek, and remainder thresholds.
+   - **Length-85 CRT interval (`J_CRT`)**: tests local divisibility arguments that ignore the quadratic height ceiling `p_n < (s + 1)^2`.
+   - **Zero-free-region models**: test whether an explicit-formula exception bound (`A1`) requires a super-logarithmic zero-free region (Vinogradov–Korobov) beyond de la Vallée Poussin.
+2. **Gate 0 — Stress-test the unresolved estimate itself**: Never validate a premise merely by checking an implication ending in `AndricaAt` on a range where Andrica already holds. Report exact predicate, range, filters, evaluated cases, failures, and tolerances, including maximal-gap primes `7, 23, 113, 1327, 31397, 370261, 492113, 1357201, 2010733`.
+3. **Anti-Churn Rule (Zero New OSC Inflation)**: Do **not** stage or promote any new Open Sufficient Condition (OSC / "Endgame Gateway") Lean file unless its unresolved analytic estimate has first survived both Gate −1 and Gate 0 in `research/scratch/` **and** carries a concrete, non-circular proof mechanism.
 
 ## Honest Labelling & Metrics
 
-- **Terminology for new work**: call sufficient conditions **"Open Sufficient Conditions (OSC)"**, not "Endgame Gateways"; call exact reformulations **"Equivalences"**. Name new GRH-dependent declarations `..._of_grh` (not `..._of_solvedGRH`). Existing locked names stay unchanged (renaming breaks `statements.lock`).
-- **Prohibited inflation**: "100%-GRH-free endgame", "breaking parity", "closes Andrica", "solved GRH" in docs/logs unless literally kernel-verified. GRH enters this library only as the hypothesis `[Fact DirichletLNonvanishingRightOfHalf]`; every such result is **conditional**.
-- **Metrics**: do not headline proved-declaration counts. Each wave reports (a) Tier A milestones closed, (b) changes to the **OSC Ledger** (new OSC, its residual hypothesis, the killing model or why none kills it), (c) Mathlib-upstreamable units produced.
+- **Terminology**: Call sufficient conditions **"Open Sufficient Conditions (OSC)"**, not "Endgame Gateways"; call exact reformulations **"Equivalences"**. Name new GRH-dependent declarations `..._of_grh` (never `..._of_solvedGRH`). Existing locked names stay unchanged (`statements.lock`).
+- **Prohibited inflation**: Never write "100%-GRH-free endgame", "breaking parity", "closes Andrica", or "solved GRH" in docs/logs unless literally kernel-verified. Every `[Fact DirichletLNonvanishingRightOfHalf]` result is **conditional**.
+- **Progress reports** state the exact theorem proved (and its assumptions), any remaining pointwise estimate, and exact numerical scopes.
 
-## Architecture & Role Separation
+## Architecture, Subagent Roster & Task IDs
 
-- **Carbon Coordinator** (main session): owns canonical modules (`Andrica.lean`, `Andrica/*.lean` outside `Tasks/`), `research/CURRENT.md`, `research/WHITEBOARD.md`, `research/STRATEGY.md`, `research/PROGRESS_LOG.md`, `research/statements.lock`, and `research/mathlib_kb/`. Runs `scripts/check.sh`, applies Gate −1 / Gate 0, and evaluates progress after every wave.
-- **Neon Workers** (`neon-prover` & `neon-mathlib-scout`, `Model: "flash"`):
-  - `neon-prover` works **exclusively** inside its assigned `Andrica/Tasks/<TaskID>.lean` in `Workspace: "inherit"` (shared `.lake` caches, zero file contention).
-  - Never weaken or alter a locked theorem signature; `research/statements.lock` enforces structural type-hash equality via `research/Audit.lean`.
-  - If a target statement looks false or vacuous, report `BLOCKED` with the counterexample rather than proving a weakened variant.
+- **Carbon Coordinator** (main session): owns canonical modules (`Andrica.lean`, `Andrica/*.lean` outside `Tasks/`), `research/CURRENT.md`, `research/WHITEBOARD.md`, `research/STRATEGY.md`, `research/PROGRESS_LOG.md`, `research/statements.lock`, and `research/mathlib_kb/`. Mechanically verifies every `PROVED` task (`lake env lean` + `#print axioms`), promotes, runs `scripts/check.sh`, and commits after every wave.
+- **Specialist Subagent Roster** (registered via `define_subagent` at coordinator startup):
+  - `neon-prover` (`Model: "flash"`, `EnableWriteTools: true`): edits **exclusively** its assigned `Andrica/Tasks/<UniqueID>.lean` in `Workspace: "inherit"`. Never weakens or alters a target signature; reports `BLOCKED` + counterexample if false/vacuous.
+  - `neon-mathlib-scout` (`Model: "flash"`, `EnableWriteTools: true` read-only by prompt): runs `scripts/kb_search.py` and inspects `.lake/packages/mathlib` + `Andrica/Vendor/` to return exact v4.36 signatures and blueprints.
+  - `gate-auditor` (`Model: "inherit"`, `EnableWriteTools: true`): builds and runs Gate −1 / Gate 0 Python falsification labs strictly inside `research/scratch/`.
+  - `lit-architect` (`Model: "inherit"`, `EnableWriteTools: false`): maps published proofs into exact, gap-free dependency DAGs over existing `Andrica.*` and Mathlib declarations.
+- **Globally Unique Task IDs**: All new tasks use track-prefixed monotonic IDs (`A1_01`, `A2_01`, `A3_01`, `B1_01`, `B2_01`, ...). Never reuse `T<num>` IDs.
 
 ## Audit & Trust Invariants (`research/Audit.lean`)
 
@@ -50,20 +41,15 @@ If the OSC's hypothesis **also holds on the model**, no method blind to that mod
 3. **`lowtrust`**: depends on `native_decide` (`Lean.ofReduceBool` / `Lean.trustCompiler`); strictly restricted to `Andrica.LowTrust.*`.
 4. **`violation`**: custom `axiom`s or `native_decide` outside `Andrica.LowTrust.*` fail `scripts/check.sh`.
 
-## External GRH Artifacts (provenance)
+## External GRH Artifacts (Provenance)
 
 - `external/grh-lean` (Lean `v4.35.0`, Mathlib `56a00585`): per its README, "passed machine checks only; no mathematician has read it through, and no paper comes with it."
 - `unconditional/` targets `leanprover-community/riemann-hypothesis@507a75d91d` (Lean `v4.36.0`, no open-source licence → never vendored).
-- `Andrica/GRHLean.lean` mirrors the `Statements.lean` interface verbatim (`scripts/verify_grh_interface.py`). Treat all `[Fact DirichletLNonvanishingRightOfHalf]` results as conditional in docs until an unconditional build is actually run and recorded in `PROGRESS_LOG.md`.
+- `Andrica/GRHLean.lean` mirrors `Statements.lean` verbatim (`scripts/verify_grh_interface.py`). All declarations with `[Fact DirichletLNonvanishingRightOfHalf]` are conditional.
 
-## Repository Hygiene
+## Repository Hygiene & Mathlib v4.36.0 Conventions
 
-- Commit after every promoted wave (no untracked canonical modules).
-- Regenerate `research/last_audit.txt` via `scripts/check.sh` **before** updating any counts in docs.
-- Keep `research/CURRENT.md` ≤ 10 KB; WHITEBOARD's long diagnostic list is an archive, consulted by grep, not read in full each wave.
-
-## Mathlib v4.36.0 Conventions
-
-- Consult `research/mathlib_kb/INDEX.md` and run `python3 scripts/kb_search.py "<regex>"` inside the sandbox before proving any helper lemma.
-- Import `Mathlib.Analysis.Real.Sqrt` (never the deprecated `Mathlib.Data.Real.Sqrt`).
-- Invoke `lake` commands directly (`lake build Andrica`, `lake lean research/Audit.lean`, `lake env lean Andrica/Tasks/<File>.lean`) so command-prefix approvals generalize cleanly across tasks.
+- Commit after every promoted wave (no untracked canonical modules); lock every newly promoted canonical theorem in `research/statements.lock`.
+- Regenerate `research/last_audit.txt` via `scripts/check.sh` **before** updating counts in docs.
+- Keep `research/CURRENT.md` ≤ 10 KB; consult `research/WHITEBOARD.md` by grep rather than full reads.
+- Consult `research/mathlib_kb/INDEX.md` and `python3 scripts/kb_search.py "<regex>"` before proving helpers; import `Mathlib.Analysis.Real.Sqrt` (never `Mathlib.Data.Real.Sqrt`); invoke `lake` directly (`lake build Andrica`, `lake lean research/Audit.lean`, `lake env lean Andrica/Tasks/<File>.lean`).

@@ -11,9 +11,9 @@ Read `Andrica/MidpointSagittaGateway.lean` (`midpoint_halfGap_and_equal_area_pi_
 `Andrica/ContextualBitCollarsAndEqualWings.lean` (`T160.4`: `card_midpoint_left_and_right_wings_eq`), and
 `Andrica/MidpointReflectedRoughCoprimeUniqueness.lean` (`T169.2`–`T169.3`) first!
 
-Gate-0 verified with **`0` violations across `1,999` consecutive odd prime pairs** (`v_fact = 0`) in
-`research/scratch/wave41_nonvacuous_7_15_and_prongs.py`:
-Establishes the exact multiplicative & factorial bridge for **Prong `3W` (`D^2 < M`)**:
+The Wave 41 numerical probe compares the sets of factors in the midpoint decomposition on 1,999 consecutive odd prime pairs.
+At revision `77ca32e`, the four statements below each contain a Lean placeholder.
+The proposed identities for Prong `3W` (`D^2 < M`) are
 1. **`T193.1` (`midpoint_wing_prod_mul_eq_Ioo_prod`)**:
    For every `1 ≤ n`, the open prime-gap product `∏ m ∈ Finset.Ioo p_n p_{n+1}, m` factors symmetrically around
    `M = primeMidpoint n` into `M * ∏ j ∈ Finset.Ico 1 D, ((M - j) * (M + j))` (`= M * ∏_{j=1}^{D-1} (M^2 - j^2)`).

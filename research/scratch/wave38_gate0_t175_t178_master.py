@@ -1,24 +1,10 @@
 #!/usr/bin/env python3
-"""
-Wave 38 Master Gate-0 Verification Script (T175..T178)
-Pure Python 3 stdlib, 0 violations required across all 4 tasks:
-  [T175] PureOneModFourMobiusSquareGateway:
-         - T175.1: jacobiTwoSqDivSum(q^2 * r) == jacobiTwoSqDivSum(r) for all r >= 0 and primes q % 4 == 3
-         - T175.2: Exact Mobius-square identity sum_{k in K3(M), k^2 | m} mu(k) J(m/k^2) == tau(m) * 1_{all p|m: p%4==1}
-         - T175.3: Short-interval subinterval span check ((U/k^2 - L/k^2) <= 3*sqrt(L/k^2) and half-version)
-                   across all primes p_n in [4096, 10^7) and 1 <= k <= floor(p_n^(3/8)), plus O(p_n^(95/192)) error!
-         - T175.4: Pure M_1 Buchstab Gateway 3Z'' (1/4 < C_M1 < pi/8)
-  [T176] ArbitraryThetaSeventeenThirtiethsGateway:
-         - T176.1..T176.4: Arbitrary theta < 17/30 untwisted & chi_{-4}-twisted von Mangoldt sawtooth & split gateways
-  [T177] JacobiLogarithmicHyperbolaAndOddSelberg:
-         - T177.1: jacobiTwoSqDivSum(m) * log(m) == 2 * sum_{d | m, (m/d)%4 == 1} jacobiTwoSqDivSum(d) * Lambda(m/d) for all odd m >= 1
-         - T177.2: For all primes p_n >= 11, every m in counterexampleInterval(n) has <= 1 divisor d <= isqrt(p_n)+1 with (m/d).Prime!
-         - T177.3..T177.4: Odd-supported Selberg weights oddSelbergWeight(R, d), J_odd(R) >= (1/2) * J(R) >= (1/2) * log(R),
-                           exact diagonalization == 1 / J_odd(R) <= 2 / log(R).
-  [T178] DirichletPolyTwistedFejerResonant:
-         - T178.1: Exact homogeneity d * secondDiffKernel(p/d, h/d, s) == d^(-s) * secondDiffKernel(p, h, s)
-         - T178.2..T178.3: Arbitrary real Dirichlet-polynomial twist sum_{d in D} d * c_d * Delta^2_{h/d} psi_1(p/d)
-                           with shared Weierstrass-factorized critical-line zero list L_full!
+"""Finite numerical checks for parts of T175–T178.
+
+T175 checks arithmetic identities, a sampled span bound and a finite product.
+T176 checks rational parameter choices. T177 tests a convolution, prime-cofactor
+multiplicity on selected windows and sieve weights for R <= 500. T178 tests
+kernel scaling on a finite grid of complex arguments.
 """
 
 import cmath
@@ -124,14 +110,18 @@ def check_t175(spf, primes_small, J, tau, primes_10m):
         if lhs != rhs:
             v2 += 1
 
-    # T175.3: Subinterval span hypothesis of T168.3 across ALL primes p_n in [4096, 10^7) and 1 <= k <= floor(p_n^(3/8))
+    # T175.3 samples eligible prime starts and checks every k for each selected start.
+    eligible = 0
+    evaluated = 0
     v3_span = 0
     for p in primes_10m:
         if p < 4096:
             continue
-        # Test dense sample + all primes < 100k + record primes
+        eligible += 1
+        # Include small primes, one residue class modulo 97, and explicit gap starts.
         if p > 100_000 and (p % 97 != 1) and p not in (370261, 492113, 1357201, 2010733, 4652353, 9999991):
             continue
+        evaluated += 1
         H = 1 + math.isqrt(4 * p)
         U = p + H
         K0 = int(p ** 0.375)
@@ -146,7 +136,8 @@ def check_t175(spf, primes_small, J, tau, primes_10m):
             if A2 < 1 or (B2 - A2) > 3.0 * math.sqrt(A2):
                 v3_span += 1
 
-    # Check 1/4 < C_M1 < pi/8
+    print(f"  T175.3 span: {evaluated:,} of {eligible:,} eligible prime starts (4096 <= p < 10^7)")
+    # Check the finite product approximation to the constant.
     prod_3 = 1.0
     for p in primes_small:
         if p % 4 == 3:
@@ -160,10 +151,12 @@ def check_t175(spf, primes_small, J, tau, primes_10m):
 def check_t176():
     print("=== Checking T176 (ArbitraryThetaSeventeenThirtiethsGateway) ===")
     v_sched = 0
+    evaluated = 0
     for denom in range(3, 4000):
         theta = Fraction(17, 30) - Fraction(1, 30 * denom)
         if theta <= Fraction(47, 83):
             continue
+        evaluated += 1
         eta = Fraction(17, 30) - theta
         j = Fraction(1, 15) - Fraction(3, 4) * eta
         v = Fraction(2, 15) - Fraction(3, 2) * eta
@@ -186,7 +179,7 @@ def check_t176():
             and beta_final < Fraction(1, 2)
         ):
             v_sched += 1
-    print(f"  v_sched={v_sched} across 3,997 arbitrary rationals approaching 17/30")
+    print(f"  v_sched={v_sched} across {evaluated:,} rational parameter choices approaching 17/30")
     assert v_sched == 0
 
 
@@ -238,7 +231,7 @@ def check_t177(J, lam, primes_10m, is_prime_10m):
         if j_all > 2 * j_odd or float(j_odd) + 1e-12 < 0.5 * math.log(R):
             v3 += 1
 
-    print(f"  v1(J*log)=={v1}, v2(unique_cofactor for p>=11)=={v2}, v3(J_odd >= 0.5 log R)=={v3}")
+    print(f"  v1(J*log)=={v1}, v2(unique_cofactor on {len(test_p):,} prime starts)=={v2}, v3(J_odd >= 0.5 log R)=={v3}")
     assert v1 == 0 and v2 == 0 and v3 == 0
 
 
@@ -257,7 +250,7 @@ def check_t178():
                     rhs = (d ** (-s)) * K_base
                     if abs(K_d - rhs) > 1e-8 * max(1.0, abs(K_base)):
                         v1 += 1
-    print(f"  v1(exact scaling across all s in strip)={v1}")
+    print(f"  v1(scaling on the finite complex grid)={v1}")
     assert v1 == 0
 
 
@@ -268,4 +261,4 @@ if __name__ == "__main__":
     check_t176()
     check_t177(J, lam, primes_10m, is_prime_10m)
     check_t178()
-    print("ALL WAVE 38 MASTER GATE-0 CHECKS PASSED WITH 0 VIOLATIONS.")
+    print("Wave 38 numerical checks passed on the stated ranges and samples.")

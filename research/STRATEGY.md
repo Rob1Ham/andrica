@@ -1,96 +1,45 @@
-# Research Strategy (Recalibrated 2026-11-27)
+# Research strategy for Andrica’s conjecture
 
-> Supersedes the 2026-11-26 "Clean-Room Solvability" strategy. Rationale: `research/PROGRESS_LOG.md` → *Strategic Recalibration (2026-11-27)*; external review in conversation `11f55123`.
+Updated November 27, 2026 (Carbon Coordinator — worst-gap & external-proof-reuse pivot). This file is the single source of truth for track priorities, Gate −1 / Gate 0 tests, and promotion criteria across `AGENTS.md`, `CURRENT.md`, and `.agents/skills/carbon-reeval-loop/SKILL.md`.
 
-## 1. Status & Calibration
+## 1. Target, verified starting point & external Lean proofs to reuse
 
-`AndricaConjecture` (`∀ n, √p_{n+1} - √p_n < 1`, i.e. `g_n < 2√p_n + 1`) is **open**. It implies Legendre's conjecture. Our job is to (A) formalize the strongest known results on the path, (B) look for a new mechanism under strict adversarial filtering, and (C) keep everything kernel-clean and upstreamable.
+For consecutive primes write `p = nthPrime n` and `g = primeGap n`. The open target `AndricaConjecture` asks for `g < 2√p + 1` for **every** `n : ℕ`—including an isolated worst gap.
 
-### 1.1 Known results vs. repository coverage
+| Result | Status & Provenance |
+| --- | --- |
+| Finite prefix (Lean-certified) | `Andrica.andricaAt_of_nthPrime_lt_10000733` (`Verified10M.lean`) covers all `664,579` primes `< 10⁷` (zero `native_decide`). |
+| Finite prefix (published computation, not Lean-certified) | Sorenson–Webster (*Res. Number Theory*, 2025, `10.1007/s40993-024-00589-4`) verified Oppermann/Legendre up to `n = 7.05 × 10¹³`, implying Andrica for starting primes below `≈ 4.97 × 10²⁷`. Extending our finite ladder (`A5`) is therefore low-leverage until an explicit tail threshold exists. |
+| Explicit RH `22/25` gap bound (external Lean, **reuse**) | `senamakel/cramer-rh` (Lean `v4.36.0`, Mathlib `fc4f59e5`, **GPL-3.0**) proves `Cramer.primeInShortInterval_cms_of_RH` (`22/25 √x log x` for `x ≥ 5` under RH, plus `Unconditional/` via `riemann-hypothesis`). **Do not re-formalize `19/10` or `22/25` from scratch**; provide only a thin interface bridge (isolated for license hygiene). |
+| RH / `riemann-hypothesis`-discharged Erdős #233 `log⁴` & Selberg almost-all (external Lean, **reuse**) | `senamakel/erdos-233` (Lean `v4.36.0`, Mathlib `fc4f59e5`, **GPL-3.0**) proves `erdos_233_upper_bound_of_RH` (`O(N log⁴ N)`) and `selberg_almost_all_of_RH` (`h/log² x → ∞`), discharged in `Unconditional/` via `riemann-hypothesis`. Meanwhile canonical `Andrica` already proves `O((log 2p_N)³)` exception sparsity under RH (`T53`/`T54`) and RH-free `card_not_andricaAt_le_of_second_moment` (`RH.lean`). **Do not treat Erdős #233 as a first-formalization target.** |
+| Reusable unconditional analytic stack in `Andrica` | `tendsto_density_andricaAt_one`, sharp Brun–Titchmarsh (`T94`), `Andrica.Vendor.*` (Apache-2.0 Montgomery–Vaughan large sieve, `HilbertCsc`, `HilbertReal`, `Digamma`, `Montgomery`), `T92` (Jackson–Fejér), `T102` (smooth Type-I to `2/3`), `T111` (Weyl `(1/6, 2/3)`), `T116` (Vaughan dispersed Type-II), `T126` (Selberg weights), `T138` (`U < d³ ⇒ Ω ≤ 2`), `T168` (`O(p^{23/48})` Jacobi asymptotic), `T180`/`T192` (`θ < 17/30` Weyl sawtooth), `T188` (kernel-verified Liouville boundary certificates), standalone `VonKoch/`. |
 
-| Statement | Literature | Repo |
-| :--- | :--- | :--- |
-| Andrica for all `p_n < 10^7` | (numerics known to `~4·10^18`) | ✅ kernel-verified ladder (`Verified10M`, zero `native_decide`) |
-| `andricaDiff n → ` density-1 `< 1` | elementary | ✅ `Density` (T07) |
-| `#{n ≤ N : ¬AndricaAt n} ≪ √p_N` | trivial telescoping | ✅ T06 |
-| `∑_{p_n ≤ x, g_n ≥ √p_n} g_n ≪ x^{2/3+ε}` / `x^{3/5+ε}` (⇒ `≪ x^{1/6+ε}` / `x^{1/10+ε}` Andrica failures up to `x`) | Matomäki 2007 / Heath-Brown 2019 — **unconditional** | ❌ → **Tier A1** |
-| `P₂` (prime or semiprime) in every `(x, x + √x]`, large `x` | Chen 1975 (later shorter intervals) | ❌ → **Tier A2** |
-| Prime in `[x, x + x^{0.525}]` | Baker–Harman–Pintz 2001 | ❌ (Type-I inputs to `θ < 17/30` exist) |
-| `g_n ≤ c √p_n log p_n` under RH | Cramér; `c = 22/25` ∀ `p > 3` (CMS 2019) | ✅ `c = 19/10` (T77), all-`n` `10^5` log (T78) → **Tier A3** |
-| `g_n = o(√p log p)` under RH + pair correlation | Heath-Brown 1982 | ✅ via `PairCorrelationGapBridge` (T50) |
-| `∑_{g_n ≥ √p_n} g_n ≪ √x log² x` under RH | Selberg 1943 | ✅ `O(log³ p_N)` exception counts (T53/T54) |
-| `ψ(x) - x ≪ √x log² x` under RH | von Koch 1901 | ✅ standalone `VonKoch/` |
+**The single missing step**: Neither almost-all theorems (`erdos-233`, `T53`) nor `O(√p log p)` RH gap bounds (`cramer-rh`, `T78`) nor finite computation (`4.97 × 10²⁷`) rule out an isolated square-root-scale worst gap above the verified range. All primary research and formalization effort now focuses on **uniform worst-gap estimates**.
 
-### 1.2 The two walls
-1. **Exponent wall** (unconditional): `0.525 → 1/2`. Not reachable by known Type I/II technology; the Harman/KKT LP labs (Pruned #27–#28) re-derive that Type-II information on `[p^{7/16}, p^{1/2}]` is necessary along the sieve axis.
-2. **Log wall** (under RH/GRH): `√x log x → 2√x`. Not implied by RH + any zero-*statistics* hypothesis tested here (B6, Pruned #13); GRH for Dirichlet L-functions does **not** give a gap exponent `< 1/2`.
+## 2. Primary formalization & research tracks (Worst-Gap Focus)
 
-## 2. Gate −1: Adversarial-Model Filter
+### Track A2 — Unconditional worst-window `P₄ → P₃ → P₂` in every Andrica window (Primary Lean Track)
+Unlike almost-all results, Track A2 proves a **uniform worst-case existence theorem in every sufficiently large Andrica window** `(p_n, p_n + 2√p_n + 1]` with zero exceptional set and zero RH/GRH assumptions, directly building and testing the exact short-interval sieve + exponential-sum machinery (`T180` `θ < 17/30`) that attacks the worst gap:
+1. **`A2_01`**: Elementary linear lower-bound sieve (`f(s) > 0` for `s > 2`, Buchstab + Fundamental Lemma + `T126` Selberg upper bound, or Rosser–Iwaniec combinatorial lower sieve).
+2. **`A2_02`**: Unconditional **`P₄`** (`Ω(m) ≤ 4`) in **every** sufficiently large Andrica window at trivial level `D = H / (log p_n)^C = p_n^{1/2 - ε}`.
+3. **`A2_03`**: Richert weighted sieve upgrade to **`P₃`** in every Andrica window at trivial level `p_n^{1/2 - ε}`.
+4. **`A2_04`**: Chen-type **`P₂`** (prime or semiprime) in every Andrica window by wiring well-factorable bilinear remainder bounds from our proved `θ < 17/30` Weyl sawtooth engine (`T180`) past level `D = p_n^{1/2 + δ}`.
 
-Before Gate 0, each candidate OSC (open sufficient condition) or endgame inequality must be **falsified on at least one model its proof method cannot tell apart from the primes**:
+### Track B — Direct worst-gap proof search toward `AndricaConjecture` (Primary Research Track, Scratch-First)
+Strict **Anti-Churn Rule**: **zero new OSC / "Endgame Gateway" Lean files** unless the unresolved worst-gap analytic estimate first survives both Gate −1 and Gate 0 in `research/scratch/` and carries a concrete, non-circular proof mechanism.
+1. **`B2_01` (Immediate)**: Quantitative Gate −1 / Gate 0 audit (`research/scratch/wave43_t191_twist_audit.py`) resolving `T191`'s `c_d ≤ 0` twist family against Parseval, Landau–Gonek, and the `B₁ p^{3/4} log p` threshold. Close `T191` cleanly if confirmed non-viable.
+2. **`B1` (Unconditional & Conditional Worst-Gap Type-II / 4-Point / Harman Frontier)**:
+   - Our KKT Harman LP (`Pruned #28`) showed that evaluating Type-II on even a tiny sub-band `[14/30, 15/30]` alongside existing `T180` (`17/30`) + `T102` (`2/3`) breaks `1 + λ` and yields `+0.2776 H / log p` primes in *every* window.
+   - Explore concrete worst-gap analytic mechanisms in `research/scratch/` that unpack the multiplicative/prime structure of both variables `(u, v)`: `T165.2` `(4/3, 4)` fourth-moment correlations, Kloosterman / `GL(2)` spectral dispersion, Baker–Harman–Pintz / Guth–Maynard / Runbo Li short-interval bounds (`0.525 / 0.52 → 0.50`), and whether RH/GRH combines with Harman's sieve to beat `√p log p`!
+3. **`B2` (Worst-Gap Spectral / Discrete-Support Beyond `22/25 √p log p`) & `B3` (Height-Coupled Local)**:
+   - Test only worst-gap mechanisms that escape `B6` (e.g., unrestricted-sign mollified explicit-formula bounds or discrete integer-quantization constraints on `Λ`) or `J_CRT` (explicitly using `p_n < (s+1)²`).
 
-1. **Liouville parity model** `μ_fake = 1 + λ` — for sieve/Buchstab/Selberg/linear-weight/congruence methods. If the inequality holds with `Λ` replaced by the `μ_fake`-weighted counting function (same local densities, zero primes in the window), the method class is parity-blocked.
-2. **B6 GUE-preserving zero perturbation** and **positive-cosine sublists** — for explicit-formula/spectral methods. If the zero-sum hypothesis holds for perturbed zeros that preserve all n-level correlations, the method must couple to the Euler product, not zero statistics.
-3. **`J_CRT` pseudo-interval** — for local/divisibility/carry methods. If the property holds on `J_CRT`, the argument does not use the archimedean height `p_n < (s+1)²` and cannot close.
+### Track E (External Reuse Bridges — Lightweight, License-Clean)
+- Provide clean, minimal adapter theorems in `Andrica` (e.g., bridging any `∀ x ≥ 5, ∃ p, p.Prime ∧ x < p ∧ p ≤ x + (22/25) √x log x` into `Andrica.CramerGapBridge (22/25) 2` and `∀ n, andricaDiff n ≤ max 1 ((11/25) log p_n)`) without vendoring GPL-3.0 code into canonical `Andrica/`.
+- Keep `A1` foundational infrastructure (`A1_01` Montgomery–Vaughan Dirichlet-polynomial MVT from Apache-2.0 `Andrica.Vendor.HilbertReal`/`HilbertCsc`) only where it directly serves worst-gap harmonic analysis (`B1` / Harman / large values) or genuine RH-free unconditional bounds.
 
-**Outcome rules**: *passes* (false on a relevant model) → Gate 0. *Fails* → log the **class** in WHITEBOARD `Pruned`, add the OSC (if already formalized) to the Ledger as `killed by <model>`, no Lean dispatch.
+## 3. Evidence, verification and promotion gates
 
-## 3. Prong Re-Assessment
-
-| Prong | Former target | Verdict | What remains useful |
-| :--- | :--- | :--- | :--- |
-| **1** Explicit formula / Guinand–Weil under GRH | Gateways 1A–1H | **Frozen** (OSC hypotheses are B6-invariant; at best Cramér-strength) | Machinery for **A3 (CMS 22/25)** and RH-conditional exceptional-set theorems |
-| **2** Parity-breaking bilinear sieve + GRH → `θ < 1/2` | Gateway 2 (`andrica_of_power_gap_and_ladder`) | **Re-targeted**: `θ < 1/2` is open *even on GRH* | Type I/II infrastructure feeds **A1** and **A2** |
-| **3** Smooth-interval divisibility / sieve contradiction | Gateways 3B–3AA | **Frozen for new OSCs** (every residual is `μ_fake`-conserved; local ones are `J_CRT`-blind) | Sieve stack becomes **A2 (Chen `P₂`)**; Gaussian-annulus line continues only as **B1** |
-
-## 4. Roadmap
-
-Budget guideline per wave: **≥ 70 % Tier A / upstreaming, ≤ 30 % Tier B scratch**. No Tier B Lean dispatch until a paper argument passes Gate −1 and Gate 0.
-
-### Tier A — achievable, durable, on the path
-
-**A1. Unconditional almost-all Andrica with power saving** (headline target).
-Goal: `#{n : p_n ≤ x, ¬AndricaAt n} ≪ x^{δ}` for an explicit `δ < 1/2` (stretch: Matomäki's `1/6 + ε`).
-Staircase:
-1. Montgomery–Vaughan mean value theorem for Dirichlet polynomials (Vendor `HilbertCsc` + large sieve already present).
-2. Zero-counting in boxes (`JensenZeroDecomp`) + convexity bounds (`ZetaVerticalBounds`, `LFunctionGrowth`) → an **Ingham-type zero-density estimate** `N(σ, T) ≪ T^{c(1-σ)} log^B T`.
-3. Zero density ⇒ primes in almost all short intervals (Selberg-type variance via the explicit formula, *unconditional* version of `SelbergBridgeDischarge`).
-4. Exceptional-interval measure ⇒ Andrica failure count (reuse `card_not_andricaAt_shell_le_*` glue).
-Payoff: first GRH-free nontrivial bound on Andrica exceptions in any proof assistant; Ingham zero density is itself a major Mathlib contribution.
-
-**A2. Chen-type `P₂` in every Andrica window** (terminal theorem of the sieve prong; consistent with parity).
-Staircase: (i) linear (Jurkat–Richert / Rosser–Iwaniec) lower-bound sieve with explicit `f(s) > 0` for `s > 2`; (ii) trivial short-interval level `D = H^{1-ε}` ⇒ roughly a `P₄` in every window; (iii) Richert weighted sieve ⇒ `P₃`; (iv) Chen switching + existing exponential-sum Type-I inputs (`17/30`, `64/113`) ⇒ `P₂`.
-Payoff: replaces open Gateways 3x with a true, citable endpoint; reuses `SelbergWeightsAndQuadraticForm`, `OddSelbergWeights…`, `BrunTitchmarsh*`, `VaughanIdentityAndL2`.
-
-**A3. CMS `22/25` under RH.** Upgrade T77 (`19/10`) using the Carneiro–Milinovich–Soundararajan Fourier-optimization extremal functions (`SharpCramerCore`, `GaussianPlancherel`, digamma bounds in Vendor). Payoff: best-known constant, `g_n < (22/25)√p_n log p_n` ∀ `p_n > 3` conditional on `[Fact …]`.
-
-**A4. Mathlib upstreaming.** Candidates: `VonKoch/` (standalone), `PrattTree` + `evalNatPrimePratt` (closes `LucasPrimality` TODOs), Borel–Carathéodory, Kusmin–Landau, large sieve / Brun–Titchmarsh (with Vendor NOTICE), Selberg `Λ²` weights, Vaughan identity, short-interval squarefree `6/π²` count, Mertens first theorem.
-
-**A5. Ladder extension** `10^7 → 10^9+` with batched certificates; pairs with any explicit result.
-
-### Tier B — research bets (Gate −1 mandatory, kill criteria explicit)
-
-**B1. Type-II estimates that use the quadratic window.** Known parity-breaking successes in thin sets (Friedlander–Iwaniec `x² + y⁴`, Heath-Brown `x³ + 2y³`, Maynard restricted digits, Merikoski `n² + 1`) get bilinear structure from algebra. Target: a bilinear estimate for Gaussian integers in annuli of width `O(1)` (area `≍ √x`) whose hypothesis **fails** on `μ_fake`. *Do not* pursue further semiprime **upper** bounds on `S_ann` (Wave 41 `7/15` line) — without a matching lower bound on `|S_ann|`, which is parity/level-blocked (Pruned #32, #38). Kill criterion: 2 waves without an inequality that separates true primes from `μ_fake` on the annulus.
-
-**B2. Conditional landscape map.** Prove `AndricaConjecture` eventually from clean named hypotheses (Montgomery-type pointwise short-interval conjecture; Cramér-type `g_n ≪ log² p`) and formalize an **insufficiency witness** (B6 encoding) showing RH + pair-correlation-type statistics alone do not imply the needed zero-sum bound. Payoff: turns the pruned diagnostics into citable theorems.
-
-**B3. Archimedean coupling.** Search for inequalities whose truth value **differs** between real Andrica windows and `J_CRT` (i.e. that genuinely use `p_n < (s+1)²`). Any candidate holding on `J_CRT` is pruned immediately.
-
-## 5. Wave Protocol (Gates)
-
-| Gate | Check |
-| :--- | :--- |
-| **−1 Adversarial** | Candidate false on ≥ 1 relevant model (`μ_fake`, B6, `J_CRT`), verdict recorded in scratch header + OSC Ledger. Not required for Tier A targets that are known theorems. |
-| **0 Numerical** | `research/scratch/` stress-test to `10^7` and on maximal-gap primes `7, 23, 113, 1327, 31397, 370261, 492113, 1357201, 2010733`. For Tier A: numerically sanity-check constants/thresholds. |
-| **1 Kernel** | `scripts/check.sh` (`violations = 0`, `lowtrust = 0`, locks verified, GRH interface PASS); regenerate `last_audit.txt` before quoting counts. |
-| **2 Golf / Upstream** | Replace helpers with Mathlib lemmas; tag upstreamable units in `research/mathlib_kb/`. |
-| **3 Velocity** | Did a Tier A staircase step close, or did the OSC Ledger change meaningfully (new class killed / new class surviving Gate −1)? Two stalled waves → decompose the step or swap targets. |
-| **4 Anti-churn** | Log refutations in WHITEBOARD `Pruned` at the **class** level, with the killing model. |
-
-## 6. Roles
-
-| Role | Model | Scope |
-| :--- | :--- | :--- |
-| **Carbon Coordinator** | `inherit` / pro | Full repo; owns docs, locks, Gate −1/0 decisions, promotions, commits. |
-| **Neon Prover** (`neon-prover`) | `flash` | Only its `Andrica/Tasks/<TaskID>.lean`; reports `PROVED` / `DECOMPOSED` / `BLOCKED` (with counterexample if the statement looks false or vacuous). |
-| **Neon Mathlib Scout** (`neon-mathlib-scout`) | `flash` | Read-only API mining in `.lake/packages/mathlib` and `external/`. |
+1. **Gate −1**: State exact implication `H → E`; test against `1 + λ`, `B6`/`L_pos`, `J_CRT`, Parseval/Gonek, and zero-free-region models.
+2. **Gate 0**: Test the unresolved worst-gap estimate itself across `[10³, 10⁷]` and maximal-gap primes `7, 23, 113, 1327, 31397, 370261, 492113, 1357201, 2010733`. Report exact predicate, range, filters, case count, failures, and tolerances.
+3. **Gate 1 (Mechanical Verification)**: Coordinator independently runs `lake env lean <task_file>` and `#print axioms` on every target theorem, verifies locked signatures, promotes to canonical `Andrica/`, locks hashes in `research/statements.lock`, runs `scripts/check.sh`, and commits.

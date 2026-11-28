@@ -1,35 +1,27 @@
-# CURRENT — Live Research State (keep ≤ 10 KB)
+# Current research state
 
-*Updated 2026-11-27 (Strategic Recalibration). Read this first; then `STRATEGY.md`; grep `WHITEBOARD.md` as an archive.*
+Updated November 27, 2026 (Carbon Coordinator — worst-gap & external-reuse focus). Read `STRATEGY.md` for the authoritative plan and gates; grep `WHITEBOARD.md` for the OSC Ledger and historical archive.
 
-## 1. Status in one paragraph
-`AndricaConjecture` is **open** (implies Legendre). The library holds a large, kernel-clean body of formalized analytic number theory (`[propext, Classical.choice, Quot.sound]` only; zero `native_decide`; GRH only as `[Fact DirichletLNonvanishingRightOfHalf]`). Verified: Andrica for all `p_n < 10^7`; density-1; under RH/GRH: `andricaDiff n ≤ max 1 (C log p_n)`, `g_n ≤ (19/10)√p log p`, `O(log³ p_N)` exception counts. **Last audit (2026-11-27 18:48, `scripts/check.sh`): `proved=1012, stub=0, lowtrust=0, violations=0`, `780` locked hashes, GRH interface PASS, `183` top-level imports in `Andrica.lean`.** No result yet narrows the gap above the ladder: all "Endgame Gateways" are equivalences or open sufficient conditions (OSC Ledger in WHITEBOARD).
+## What is established
 
-## 2. The gap
-- **Exponent wall** (unconditional): best known prime-in-short-interval exponent `0.525`; need `1/2` with constant `2`.
-- **Log wall** (under RH): `√x log x → 2√x`; not implied by RH + zero statistics; GRH does not lower the exponent below `1/2`.
+`AndricaConjecture` (`∀ n, √p_{n+1} - √p_n < 1`) remains **open**.
+- **Canonical `Andrica` (`183` modules, `1,012` proved, `0` stubs, `0` `native_decide`, `0` violations)**: kernel-verified ladder `< 10,000,733` (`Verified10M.lean`); unconditional density-1, `E(N) ≤ √p_N`, RH-free `card_not_andricaAt_le_of_second_moment`, sharp Brun–Titchmarsh (`T94`), `O(p^{23/48})` Jacobi short-interval asymptotic (`T168`), `1`-step Weyl `(1/6, 2/3)` sawtooth cancellation up to `θ < 17/30` (`T180`/`T192`), Vaughan + `L²` (`T97`), kernel-verified Liouville certificates (`T188`), and RH `O((log 2p_N)³)` exception sparsity (`T53`/`T54`) + `200,000 √p log p` (`T78`).
+- **External Lean proofs (`v4.36.0`, Mathlib `fc4f59e5`, GPL-3.0 — reuse via thin bridges, do NOT re-formalize)**:
+  - `senamakel/cramer-rh`: proves explicit `22/25 √x log x` (`x ≥ 5`) under RH (plus `Unconditional/` via `riemann-hypothesis`).
+  - `senamakel/erdos-233`: proves Selberg `O(N log⁴ N)` gap-square & almost-all bounds under RH (plus `Unconditional/` via `riemann-hypothesis`).
+- **Published computation (non-Lean)**: Sorenson–Webster (2025) verified Oppermann/Legendre up to `7.05 × 10¹³`, implying Andrica below `≈ 4.97 × 10²⁷`.
+- **The missing step**: a **uniform worst-gap estimate** ruling out even one square-root-scale gap above the verified range.
 
-## 3. Active work queue (priority order)
+## Active work queue (worst-gap priority)
 
-| # | Target | Next concrete step |
-| :--- | :--- | :--- |
-| A1 | Unconditional almost-all Andrica, `#{¬AndricaAt, p_n ≤ x} ≪ x^δ`, `δ < 1/2` | Formalize Montgomery–Vaughan mean value theorem for Dirichlet polynomials from Vendor `HilbertCsc`; spec an Ingham-type zero-density statement and stress-test constants in scratch |
-| A2 | Chen-type `P₂` in every Andrica window | Spec linear lower-bound sieve (`f(s) > 0`, `s > 2`) and the `P₄` corollary at trivial level `H^{1-ε}` |
-| A3 | CMS `22/25` under RH | Diff T77 (`SharpCramerCore`) against CMS extremal-function inputs; list missing lemmas |
-| A4 | Mathlib upstreaming | Package `VonKoch/` and `PrattTree` first |
-| A5 | Ladder to `10^9` | Benchmark per-rung kernel cost in `Verified10M`; estimate total |
-| B1 | Gaussian-annulus Type II failing on `μ_fake` | Gate −1 lab only (scratch), no Lean |
-| B2 | Conditional landscape + B6 insufficiency witness | Write precise statements in scratch |
-| B3 | Archimedean coupling vs `J_CRT` | Gate −1 lab only |
+| Track | Next deliverable | What it establishes |
+| --- | --- | --- |
+| **A2** (Unconditional worst-window `P₄→P₃→P₂`) | `A2_01` linear lower-bound sieve (`f(s) > 0`, `s > 2`) → `A2_02` unconditional **`P₄`** in *every* large Andrica window → `P₃` (Richert) → **`P₂`** (Chen + `T180` `17/30`). | Uniform worst-case almost-prime existence in every Andrica window (zero exceptional set, zero RH/GRH). |
+| **B1–B2** (Direct worst-gap search, scratch-first) | `B2_01`: resolve `T191` `c_d ≤ 0` twists (`wave43_t191_twist_audit.py`); `B1_01`: structured narrow-band `[0.4667, 0.50]` Type-II / `T165.2` 4-point fourth-moment / RH+Harman worst-gap lab. | Reproducible verdict on `T191` and adversarial probing of the real worst-gap walls (`0.525 → 0.50` unconditional, `22/25 √p log p → 2√p` on RH). |
+| **E** (External proof bridges) | Thin license-clean Lean adapters in `Andrica` mapping `22/25` (`cramer-rh`) and `O(N log⁴ N)` (`erdos-233`) interfaces to `Andrica.CramerGapBridge` / `andricaDiff`, plus `A1_01` Dirichlet-poly MVT from Apache-2.0 `Andrica.Vendor.HilbertReal`. | Instant reuse of external `v4.36.0` proofs + harmonic-analysis MVT reusable by worst-gap `B1`. |
 
-**Frozen (no new OSCs):** Prong 1 spectral gateways (B6-invariant), Prong 3 sieve/cofactor gateways (`μ_fake`-conserved), local arithmetic gateways (`J_CRT`-blind), Wave 41 `7/15` semiprime upper-bound line as an endgame (Pruned #38).
+## Trust, audit & governance
 
-## 4. Gates (summary)
-`−1` adversarial filter (`μ_fake`, B6, `J_CRT`) → `0` numerics to `10^7` + maximal-gap primes → `1` `scripts/check.sh` → `2` golf/upstream → `3` velocity (Tier A step closed or Ledger changed) → `4` class-level anti-churn.
-
-## 5. Housekeeping debt
-- [x] Commit untracked promoted modules (Waves 33–38B+) after a fresh `scripts/check.sh` (done 2026-11-27; 15 Wave-38B locks pinned).
-- [x] Reconcile counts: authoritative count is `1012` (audit 2026-11-27 18:48); WHITEBOARD per-module table predates Waves 39+ promotions.
-- [ ] `Andrica/Defs.lean` docstring still says "Known to admit a complete proof" — fix together with the next Lean change to `Defs.lean` (editing it now forces a full library rebuild).
-- [ ] Record GRH artifact provenance decision (`external/grh-lean` v4.35 vs `leanprover-community/riemann-hypothesis@507a75d91d` v4.36) and whether an unconditional build was ever run.
-- [ ] Archive WHITEBOARD `Proved Declarations` table into a generated index (it is ~70 % of the file).
+- **Anti-Churn Rule**: Zero new OSC / "Endgame Gateway" Lean files unless their unresolved worst-gap estimate passes Gate −1 + Gate 0 in `research/scratch/` with a concrete proof plan.
+- **License hygiene**: `senamakel/cramer-rh` and `senamakel/erdos-233` are GPL-3.0; `leanprover-community/riemann-hypothesis` has no open-source license. Never vendor their source into canonical `Andrica/`; use pure type-level adapters or isolated external targets.
+- **Task IDs**: Globally unique track-prefixed IDs (`A2_01`, `A1_01`, `B1_01`, `E_01`, ...). Refresh counts from `scripts/check.sh` before every commit.

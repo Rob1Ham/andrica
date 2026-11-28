@@ -1,20 +1,65 @@
 #!/usr/bin/env python3
-"""
-Wave 42 Gate-0 Probe:
-1. Exact swapped-hyperbola identity on the Super-17/30 `doubleCancelTypeIISum` (`Gateway 3V'`):
-     S_super(n; K1, V_top)
-       = sum_{u in (K1, U_n]} Lambda(u) sum_{v in (p_n/u, U_n/u], v >= V_top} beta_dc(v)
-       = sum_{v = V_top}^{U_n // (K1 + 1)} beta_dc(v) * (psi(U_n / v) - psi(max(K1, p_n / v)))
-   Verify 0 violations across primes/gaps, verify that the PNT main term
-     H * sum_{v = V_top}^{Y} beta_dc(v) / v == O(H * V_top / Y) -> 0,
-   and measure the exact positive (`beta_dc(v) > 0`) vs negative (`beta_dc(v) < 0`) harmonic masses
-   plus sharp Brun-Titchmarsh upper bounds across `(beta, theta)`!
-2. Exact 3-way decomposition of `1 (mod 4)` Buchstab / Rosser-Iwaniec weights on `S_ann(n; d1)`
-   at the non-vacuous collar `u0 = 7/15` (`d1 = floor(p_n^(7/15)) + 1`), testing both true primes
-   and adversarial `(1 + lambda(m))` parity weights.
+"""Compare two orders of summation on selected prime windows (absolute tolerance
+1e-7), measure positive and negative harmonic masses on a finite grid, and
+test the T188 sifted-annulus identity at the 7/15 cutoff using integer counts.
 """
 
 import math
+
+
+def check_annulus_parity(p, spf):
+    upper = p + 1 + math.isqrt(4 * p)
+    root = math.isqrt(upper)
+    square = (math.isqrt(p) + 1) ** 2
+
+    # The first d with d^15 > p^7 is floor(p^(7/15)) + 1.
+    lo, hi = 0, math.isqrt(p) + 1
+    target = p ** 7
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if mid ** 15 <= target:
+            lo = mid
+        else:
+            hi = mid
+    cutoff = hi
+    assert p >= 5 and upper < cutoff ** 3
+
+    ordinary_mass = 0
+    weighted_mass = 0
+    prime_count = 0
+    for m in range(p + 1, upper + 1):
+        if m % 4 != 1:
+            continue
+        if spf[m] == m:
+            prime_count += 1
+        if m == square or spf[m] < cutoff:
+            continue
+        residual = m
+        omega = 0
+        while residual > 1:
+            factor = spf[residual]
+            if factor <= root and factor % 4 == 3:
+                break
+            omega += 1
+            residual //= factor
+        else:
+            ordinary_mass += 1
+            weighted_mass += 1 + (-1) ** omega
+
+    # Independent enumeration of distinct 1 mod 4 prime pairs in (p, upper].
+    pairs = 0
+    for q1 in range(cutoff, root + 1):
+        if spf[q1] != q1 or q1 % 4 != 1:
+            continue
+        for q2 in range(max(q1, p // q1) + 1, upper // q1 + 1):
+            if spf[q2] == q2 and q2 % 4 == 1:
+                pairs += 1
+
+    assert ordinary_mass == prime_count + pairs, (p, ordinary_mass, prime_count, pairs)
+    assert weighted_mass == 2 * pairs, (p, weighted_mass, pairs)
+    print(f"  p={p}, d={cutoff}, sifted={ordinary_mass}, primes={prime_count}, "
+          f"pairs={pairs}, Liouville-weighted={weighted_mass}")
+    return pairs
 
 
 def run_probe():
@@ -68,8 +113,10 @@ def run_probe():
         return beta
 
     print("=== PART 1: Exact Super-17/30 Swapped Hyperbola & Positive/Negative Beta Decomposition ===")
+    starts = [31397, 370261, 492113, 1357201, 2010733]
     v_swap = 0
-    for p in [31397, 370261, 492113, 1357201, 2010733]:
+    evaluated = 0
+    for p in starts:
         q = p + 1
         while spf[q] != q:
             q += 1
@@ -83,6 +130,7 @@ def run_probe():
                 v_max = U // (K1 + 1)
                 if v_max < V_top:
                     continue
+                evaluated += 1
                 beta = build_beta(V_top, v_max)
 
                 # Direct u-sum:
@@ -138,10 +186,10 @@ def run_probe():
                         f"harm=({harm_pos:+.4f}{harm_neg:+.4f}={harm_net:+.4f}), BT_pos/span={bt_pos_bound/span:.4f}"
                     )
 
-    print(f"Total super-17/30 swap violations v_swap = {v_swap}")
+    print(f"Swap comparisons: {evaluated} window/parameter cases, {v_swap} discrepancies above 1e-7")
     assert v_swap == 0
 
-    print("\n=== PART 2: Asymptotic Positive Harmonic Mass `sum_{v=V_top}^{Y, beta>0} beta(v)/v` vs `(beta, Y)` ===")
+    print("\n=== PART 2: Finite Positive Harmonic Mass `sum_{v=V_top}^{Y, beta>0} beta(v)/v` vs `(beta, Y)` ===")
     # Test the asymptotic constant of sum_{v >= V_top} max(beta_dc(v), 0) / v as V_top = X^beta, Y = X^{1-theta}!
     V_top = 200
     Y = 20000
@@ -152,6 +200,11 @@ def run_probe():
         hn = sum(beta[v] / v for v in range(V_top, y_cap + 1) if beta[v] < 0)
         h12 = sum(beta[v] / v for v in range(V_top, min(y_cap, 2 * V_top) + 1))
         print(f"  Y/V_top={y_cap/V_top:5.1f}: harm_pos={hp:+.5f}, harm_neg={hn:+.5f}, net={hp+hn:+.5f} (on [V_top,2V_top]: {h12:+.5f})")
+
+    print("\n=== PART 3: Sifted-annulus parity at the 7/15 cutoff ===")
+    total_pairs = sum(check_annulus_parity(p, spf) for p in starts)
+    assert total_pairs > 0, "Selected windows should exercise the semiprime contribution"
+    print(f"Both annulus identities held on {len(starts)} prime windows with {total_pairs} pairs.")
 
 
 if __name__ == "__main__":

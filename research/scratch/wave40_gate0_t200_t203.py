@@ -1,24 +1,11 @@
 #!/usr/bin/env python3
-"""
-Wave 40 Master Gate-0 Verification Script (T200..T203)
-Pure Python 3 stdlib, 0 violations required across all 4 tasks before Neon dispatch:
-  [T200] ClosedFormInvPiPureOneModFourGateway:
-         - T200.1: sum_{k >= 1, Odd k, Squarefree k} mu(k) / k^2 == 8 / pi^2
-         - T200.2: Exact all-odd Mobius-square identity sum_{k in allOddSqfreeSet(M), k^2 | m} mu(k) J(m/k^2)
-                   == 2^(omega(m)) * 1_{all p|m: p%4==1} for all odd m >= 1
-         - T200.3..T200.4: Closed-form (1 / pi) * H + O(p_n^(95/192)) short-interval asymptotic & Gateway 3Z'''!
-  [T201] DisjointSmoothAndCofactorJacobiLowerGateway:
-         - T201.1: For all d <= isqrt(p_n), d * q in I_n, q prime == 1 mod 4: gcd(d, q) == 1 and J(d*q) == 2 * J(d)
-         - T201.2: Exact disjointness of (andricaSmoothSet n).filter Odd from {d * q : 3 <= d <= isqrt(p_n), q prime}
-                   and exact inequality sum_{Smooth_odd} J(m) + 2 * sum_{3<=d<=s, d%4==1} J(d) * pi_{1 mod 4}(I_n/d)
-                   <= sum_{m in I_n, Odd m} J(m) across ALL primes 11 <= p_n < 10^7 on maximal prime-free subintervals!
-  [T202] JointModFourTwistedCriticalLineZeroSum:
-         - T202.1..T202.3: Exact (1 + chi_{-4}(d*k))/2 = (1 + chi_{-4}(d)*chi_{-4}(k))/2 for Odd d,
-                           joint (M_c(rho_1), M_{c,chi4}(rho_4)) spectral identity, and Gateway 1I!
-  [T203] CenteredLogMomentFejerKernelIdentity:
-         - T203.1..T203.3: Exact s-derivative of secondDiffKernel x h s, centered quadratic log moment
-                           Lambda(m) * (log(m/(p+h)))^2 * fejerTentWeight(p, h, m) >= 0, vanishing on non-prime-powers,
-                           and O((h/p)^2 * h * (log p)^2) prime-power contamination bound!
+"""Finite numerical probes associated with tasks T200–T203.
+
+T200 compares a partial Möbius sum with 8/π² and tests a divisor identity
+on 30,000 odd integers. T201 checks odd Jacobi mass in intervals truncated
+before the next prime for starts from 11 through 340,000. T202 checks a
+mod-four identity. T203 compares derivatives at selected complex arguments.
+The corresponding Lean task files are checked separately.
 """
 
 import cmath
@@ -101,6 +88,7 @@ def check_t201(spf, primes, J):
     v_disj = 0
     v_ineq = 0
     max_ratio = 0.0
+    evaluated = 0
     for idx in range(len(primes) - 1):
         p = primes[idx]
         if p < 11 or p > 340_000:
@@ -112,6 +100,7 @@ def check_t201(spf, primes, J):
         if U_cf <= p:
             continue
 
+        evaluated += 1
         # Smooth odd integers in (p, U_cf]: all prime factors <= s + 1
         smooth_sum = 0
         smooth_set = set()
@@ -153,7 +142,7 @@ def check_t201(spf, primes, J):
             max_ratio = max(max_ratio, (smooth_sum + cof_sum) / rhs)
 
     print(
-        f"  T201: v_coprime={v_coprime}, v_disj={v_disj}, v_ineq={v_ineq} across all primes 11..340,000, "
+        f"  T201: v_coprime={v_coprime}, v_disj={v_disj}, v_ineq={v_ineq} on {evaluated:,} truncated intervals (11 <= p <= 340,000), "
         f"max_ratio={max_ratio:.5f}"
     )
     assert v_coprime == 0 and v_disj == 0 and v_ineq == 0
@@ -176,7 +165,7 @@ def check_t202_and_t203(spf):
                 v_proj += 1
     assert v_proj == 0
 
-    # T203: verify complex derivative of secondDiffKernel x h s via high-precision complex-step differentiation!
+    # T203: verify complex derivative of secondDiffKernel x h s using a real finite-difference step at selected complex arguments.
     def K(x, h, s):
         return (
             cmath.exp((s + 1) * math.log(x + 2 * h))
@@ -219,4 +208,4 @@ if __name__ == "__main__":
     check_t200(spf, J)
     check_t201(spf, primes, J)
     check_t202_and_t203(spf)
-    print("ALL WAVE 40 MASTER GATE-0 CHECKS PASSED WITH 0 VIOLATIONS!")
+    print("Wave 40 numerical checks passed on the stated ranges and samples.")

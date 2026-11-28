@@ -1,19 +1,8 @@
 #!/usr/bin/env python3
-"""
-Wave 41 Gate-0 Verification:
-  1. [T192] Non-Vacuous u = 7/15 (d1 = floor(p_n^(7/15)) + 1) Short-Interval (1, 1 mod 4)
-     Balanced Semiprime Upper Bound (< 9/20 = 0.45 < 1/2 < 0.53338 true |S_ann|!).
-     Compares T185 (u = 7/16 -> 0.7014 > 0.5628, vacuous on true primes) against
-     u = 7/15 = 14/30 (U_short = (15/17)*ln(45/28) = 0.41864 < 9/20 = 0.45 < 0.53338!).
-     Checks whether T185.1's ALREADY-PROVED theta = 64/113 + rho = 129/128 at M = 8 slices
-     already achieves < 9/20 = 0.45 (and < 7/16 = 0.4375)!
-  2. Empirical verification across all primes < 500,000 that:
-     - U_n < (floor(p^(7/15)) + 1)^3 holds for all p >= 64 (actually check exact cutoff!)
-     - True |Ppairs_{1,1}(n; floor(p^(7/15))+1)| / (H / log p) << 0.45
-     - Average |S_ann(n; floor(p^(7/15))+1)| / (H / log p) ~ 0.5334 > 0.45!
-  3. [T193] Coupled Midpoint Smooth-Valuation & Prime-Power Exclusion Identities on D^2 < M (Prong 3W):
-     - Exact Kummer/Legendre p-adic valuation bound on prod_{j=1}^{D-1} (M^2 - j^2) for primes q <= 2D - 2!
-     - Checks exact valuation ceiling v_q(prod_{j=1}^{D-1} (M^2 - j^2)) across all primes < 500,000!
+"""Compare rational slice coefficients and heuristic constants at selected cutoffs.
+Check cube roughness for prime starts from 5 through 500,000 and measure sifted
+and semiprime counts for starts between 200,000 and 500,000. For T193, compare
+the sets of integer factors around 1,999 consecutive odd prime pairs.
 """
 
 from fractions import Fraction
@@ -33,19 +22,17 @@ def check_nonvacuous_7_15():
             r_j = (theta_64 - u_hi) / 2 - delta_64
             assert r_j > 0, f"r_j <= 0 at M={M}, j={j}"
             tot += Fraction(129, 512) * ((u_hi - u_lo) / (u_lo * r_j))
-        print(f"  [theta=64/113, rho=129/128, M={M:2d}] C_slice = {float(tot):.6f} (< 0.44 = {float(tot) < 0.44}, < 9/20 = {float(tot) < 0.45})")
+        print(f"  [theta=64/113, rho=129/128, M={M:2d}] C_slice = {float(tot):.6f} (< 0.44 = {tot < Fraction(11, 25)}, < 9/20 = {tot < Fraction(9, 20)})")
 
     # Also check optimal u_0 scan across (1/3, 1/2):
-    print("\n=== 2. Asymptotic Headroom Scan: True |S_ann(u)| vs Short-Interval 17/30 Semiprime Bound ===")
-    for num in range(13, 15):
-        pass
+    print("\n=== 2. Heuristic coefficients on a finite grid ===")
     for u_flt in [7/16, 0.450, 0.456, 0.460, 7/15, 0.475, 0.480]:
-        s_ann_true = 0.5 + 0.25 * math.log((1.0 - u_flt) / u_flt)
+        s_ann_model = 0.5 + 0.25 * math.log((1.0 - u_flt) / u_flt)
         u_short = (15.0 / 17.0) * math.log((17.0 - 30.0 * u_flt) / (4.0 * u_flt))
         mu_fake = 0.5 * math.log((1.0 - u_flt) / u_flt)
         print(
-            f"  u = {u_flt:.5f}: True |S_ann| = {s_ann_true:.5f}, "
-            f"U_short(17/30) = {u_short:.5f}, Headroom = {s_ann_true - u_short:+.5f}, "
+            f"  u = {u_flt:.5f}: Model |S_ann| = {s_ann_model:.5f}, "
+            f"U_short(17/30) = {u_short:.5f}, Headroom = {s_ann_model - u_short:+.5f}, "
             f"Liouville(1+lam) = {mu_fake:.5f}"
         )
 
@@ -61,7 +48,9 @@ def check_nonvacuous_7_15():
     primes = [i for i in range(2, N + 1) if spf[i] == i]
 
     v_cube = 0
-    min_p_cube_ok = None
+    cube_tests = 0
+    sifted_below_threshold = 0
+    smallest_sifted_ratio = (math.inf, None)
     sann_ratios = []
     ppair_ratios = []
     for p in primes:
@@ -70,10 +59,10 @@ def check_nonvacuous_7_15():
         H = 1 + math.isqrt(4 * p)
         U = p + H
         d1 = int(p ** (7.0 / 15.0)) + 1
+        assert (d1 - 1) ** 15 <= p ** 7 < d1 ** 15
+        cube_tests += 1
         if U >= d1 ** 3:
             v_cube += 1
-        elif min_p_cube_ok is None:
-            min_p_cube_ok = p
 
         if p >= 200_000 and p <= 500_000:
             s = math.isqrt(p)
@@ -102,21 +91,25 @@ def check_nonvacuous_7_15():
                         if spf[q2] == q2 and q2 % 4 == 1:
                             pp += 1
             scale = H / math.log(p)
-            sann_ratios.append(sann / scale)
+            ratio = sann / scale
+            smallest_sifted_ratio = min(smallest_sifted_ratio, (ratio, p))
+            sifted_below_threshold += ratio <= 0.45
+            sann_ratios.append(ratio)
             ppair_ratios.append(pp / scale)
 
     print(f"\n=== 3. Empirical Check [200k..500k] ({len(sann_ratios)} primes) ===")
-    print(f"  U < (floor(p^(7/15))+1)^3 exceptions: {v_cube} (holds for all p >= {min_p_cube_ok})")
-    print(f"  Mean |S_ann(p^(7/15))| / (H/log p) = {sum(sann_ratios)/len(sann_ratios):.5f} (theory 0.53338, > 0.44!)")
-    print(f"  Mean |Ppairs(p^(7/15))| / (H/log p) = {sum(ppair_ratios)/len(ppair_ratios):.5f} (theory 0.03338, max = {max(ppair_ratios):.5f})")
+    print(f"  U < (floor(p^(7/15))+1)^3 exceptions: {v_cube} of {cube_tests:,} prime starts in [5, {N:,}]")
+    print(f"  Mean |S_ann(p^(7/15))| / (H/log p) = {sum(sann_ratios)/len(sann_ratios):.5f} (heuristic 0.53338)")
+    print(f"  Mean |Ppairs(p^(7/15))| / (H/log p) = {sum(ppair_ratios)/len(ppair_ratios):.5f} (heuristic 0.03338, max = {max(ppair_ratios):.5f})")
 
-    # 4. Check [T193] Exact Legendre/Kummer valuation bound on prod_{j=1}^{D-1} (M^2 - j^2) for primes q <= 2D - 2:
-    # Notice: prod_{j=1}^{D-1} (M - j)(M + j) divides (M + D - 1)! / ((M - D)! * M) == (p_{n+1} - 1)! / (p_n! * M)!
-    # Wait: (M - (D - 1)) * ... * (M - 1) * M * (M + 1) * ... * (M + D - 1) = (p_{n+1} - 1)! / p_n!
-    # EXACT IDENTITY: M * prod_{j=1}^{D-1} ((M - j) * (M + j)) == (nthPrime(n+1) - 1)! / (nthPrime(n))!
-    # Wait: let's verify that exact factorial-midpoint wing product identity across ALL primes n >= 1!
+    print(f"  Smallest observed normalized sifted count = {smallest_sifted_ratio[0]:.5f} "
+          f"at p={smallest_sifted_ratio[1]}. {sifted_below_threshold:,} of {len(sann_ratios):,} "
+          "windows had a normalized count at or below 0.45.")
+
+    # T193: check which integer factors occur in the midpoint decomposition.
     v_fact = 0
-    for idx in range(1, 2000):
+    pair_indices = range(1, 2000)
+    for idx in pair_indices:
         p0 = primes[idx]
         p1 = primes[idx + 1]
         M = (p0 + p1) // 2
@@ -129,7 +122,7 @@ def check_nonvacuous_7_15():
         rhs_set = set(range(p0 + 1, p1))
         if lhs_set != rhs_set:
             v_fact += 1
-    print(f"  [T193] Exact Midpoint-Wing Central Binomial / Rising-Factorial Identity v_fact = {v_fact} (0 / 1999 primes)")
+    print(f"  [T193] Midpoint factor-set mismatches: {v_fact} of {len(pair_indices):,} consecutive odd prime pairs")
     assert v_fact == 0
 
 

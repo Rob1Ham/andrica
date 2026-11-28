@@ -1,45 +1,41 @@
 ---
 name: carbon-reeval-loop
 description: >-
-  Use this skill in the Carbon coordinator session to run the multi-wave research and
-  verification loop on Andrica's conjecture (an open problem): apply the Gate −1
-  adversarial filter and Gate 0 numerics in `research/scratch/`, prioritize Tier A
-  formalization targets (almost-all Andrica, Chen-type P₂, CMS 22/25, upstreaming,
-  ladder), dispatch parallel Neon (`flash`) proof subagents on isolated tasks, audit via
-  `scripts/check.sh`, and maintain `research/CURRENT.md` and the OSC Ledger.
+  Use this skill in the Carbon coordinator session to orchestrate the multi-wave research
+  and verification loop on Andrica's conjecture: register the 4-role specialist subagent
+  roster, enforce Gate −1 / Gate 0 and the Anti-Churn Rule, reuse external Lean proofs
+  (`cramer-rh`, `erdos-233`) via license-clean bridges, focus active formalization and
+  research on the worst gap (Track A2 `P₄→P₃→P₂`, Track B1–B2 scratch-first worst-gap
+  search, shared MVT/harmonic tools), mechanically verify every proof, audit via
+  `scripts/check.sh`, and maintain `research/CURRENT.md`, `WHITEBOARD.md`, and `PROGRESS_LOG.md`.
 ---
 
 # Carbon Coordinator Research & Verification Loop
 
-`AndricaConjecture` (`∀ n : ℕ, AndricaAt n`) is **open**. This loop produces durable, kernel-verified progress (Tier A) while searching for a genuinely new mechanism (Tier B) under strict adversarial filtering. Never describe an open sufficient condition as closing the conjecture.
+`AndricaConjecture` (`∀ n : ℕ, AndricaAt n`) is **open**. `research/STRATEGY.md` is the single source of truth for priorities, external-proof reuse, model tests, and promotion criteria. Never describe an open sufficient condition as closing the conjecture.
 
-## Phase 1 — State Review & Task Selection
-1. Read `research/CURRENT.md` (live state), then `research/STRATEGY.md`. Grep `research/WHITEBOARD.md` (`Pruned`, `OSC Ledger`) instead of reading it in full.
-2. Promote any already-proved `Andrica/Tasks/` files not yet in canonical modules; audit them first.
-3. Choose tasks with the budget **≥ 70 % Tier A / upstreaming, ≤ 30 % Tier B scratch**:
-   - **Tier A**: next staircase step of A1 (zero density → almost-all short-interval primes → Andrica failure count), A2 (linear sieve → `P₄` → `P₃` → `P₂`), A3 (CMS `22/25`), A4 (Mathlib upstreaming), A5 (ladder).
-   - **Tier B**: B1 (Gaussian-annulus Type II), B2 (conditional landscape + B6 witness), B3 (archimedean coupling) — scratch/paper only until they pass Gates −1 and 0.
-4. **Gate −1 (adversarial filter)** for every new OSC / endgame inequality: show it is **false** on at least one relevant model — `μ_fake = 1 + λ` (sieve/congruence/linear weights), B6 GUE-preserving zero perturbation (spectral), `J_CRT` (local/divisibility). If it holds on the model, prune the **class** in WHITEBOARD `Pruned` and do not dispatch. Record the verdict in the scratch script header.
-5. **Gate 0 (numerics)**: stress-test in `research/scratch/` to `10^7` and on maximal-gap primes `7, 23, 113, 1327, 31397, 370261, 492113, 1357201, 2010733`.
-6. **Mathlib recon**: `python3 scripts/kb_search.py "<query>"` or `invoke_subagent(TypeName="neon-mathlib-scout", Model="flash", ...)`.
-7. Stage task files `Andrica/Tasks/<TaskID>.lean`, register any canonical stubs in WHITEBOARD `Open Stubs`, pin hashes in `research/statements.lock`.
+## Phase 0 — Session Bootstrap
+1. Register the 4 specialist subagent types via `define_subagent` if not yet defined in this session: `neon-prover` (`flash`), `neon-mathlib-scout` (`flash`), `gate-auditor` (`inherit`), and `lit-architect` (`inherit`).
+2. Read `research/CURRENT.md` (live state) and `research/STRATEGY.md`. Grep `research/WHITEBOARD.md` (`Open Stubs`, `OSC Ledger`, `Pruned`) instead of reading it in full.
 
-## Phase 2 — Parallel Neon Proof Dispatch
-Launch 2–5 independent tasks concurrently using either:
-- multiple parallel `invoke_subagent(TypeName="neon-prover", Model="flash", Workspace="inherit", ...)` calls in one turn, **or**
-- `run_workflow(ScriptPath="/Users/roberthamilton/Desktop/anchorwatch/andrica/research/workflows/neon_wave.py", Args={"tasks": [...]}, Description="Run Neon proof wave")`.
+## Phase 1 — State Review, Gates & Task Selection
+1. **Anti-Churn Rule**: Never stage or promote a new OSC / "Endgame Gateway" Lean file unless its unresolved worst-gap estimate has first survived both Gate −1 and Gate 0 in `research/scratch/` AND has a concrete, non-circular proof mechanism.
+2. **External-Proof Reuse Policy**: Do not re-formalize explicit RH `22/25` (`senamakel/cramer-rh`, GPL-3.0) or RH-discharged Erdős #233 `log⁴` (`senamakel/erdos-233`, GPL-3.0) from scratch; expose only thin, license-clean adapters in `Andrica` (never vendor GPL code into canonical `Andrica/`).
+3. **Worst-Gap Track Portfolio**:
+   - **A2 (Unconditional worst-window `P₄ → P₃ → P₂` in every Andrica window)**: linear lower-bound sieve (`f(s) > 0`, `s > 2`) → `P₄` at trivial level `H / log^C x` → Richert weighted sieve (`P₃`) → Chen `P₂` using existing `T180` (`θ < 17/30`) bilinear Weyl sawtooth.
+   - **B1–B2 (Direct worst-gap search — scratch-first)**: resolve `T191` (`wave43_t191_twist_audit.py`), then probe structured narrow-band `[0.4667, 0.50]` Type-II / `T165.2` 4th-moment / Harman+RH / Kloosterman-spectral / discrete-support worst-gap bounds in `research/scratch/`. Zero Lean dispatch until Gates −1 and 0 pass with a real proof plan.
+   - **E / A1_01 (Bridges & shared harmonic tools)**: thin external-proof adapters (`E_01`) + Montgomery–Vaughan Dirichlet-polynomial MVT (`A1_01`) from Apache-2.0 `Andrica.Vendor.HilbertReal`/`HilbertCsc`.
+4. **Gate −1 & Gate 0**: Dispatch `gate-auditor` on every proposed worst-gap estimate; record tested predicates, ranges, filters, case counts, failures, and tolerances verbatim.
+5. **Mathlib Recon**: Dispatch `neon-mathlib-scout` (or run `python3 scripts/kb_search.py "<regex>"`) before staging tasks so every staged task uses verified Lean v4.36 signatures.
+6. **Stage Isolated Task Files**: Assign globally unique track-prefixed IDs (`A2_01`, `A1_01`, `B1_01`, `E_01`, ...). Never reuse `T<num>` IDs. Place specs in `Andrica/Tasks/<ID>_<Name>.lean`.
 
-Each Neon prompt MUST specify the exact task file (the ONLY file it may edit) and the relevant `research/mathlib_kb/*.md` files, and must ask for `BLOCKED` + counterexample if the statement looks false or vacuous.
+## Phase 2 — Parallel Subagent Wave Dispatch
+Launch 3–5 independent subagents concurrently in one turn (`neon-prover` with `Model: "flash"`, `Workspace: "inherit"`, plus parallel `neon-mathlib-scout` / `gate-auditor` / `lit-architect` calls) or invoke `run_workflow` with `research/workflows/neon_wave.py`.
 
-## Phase 3 — Integration & Kernel Audit
-1. Inspect each `PROVED` task file.
-2. Golf against Mathlib (`scripts/kb_search.py`); record idioms in `research/mathlib_kb/04_discovered_patterns.md`; tag upstreamable units (A4).
-3. Promote into canonical `Andrica/*.lean`, then run `scripts/check.sh` (build, `research/Audit.lean`, `audit_board.py`, `verify_grh_interface.py`). Quote counts **only** from the freshly regenerated `research/last_audit.txt`.
-4. **Commit** the wave (no untracked canonical modules).
+## Phase 3 — Mechanical Verification, Promotion & Kernel Audit
+1. **Mechanically verify**: Coordinator runs `lake env lean <task_file>` and `#print axioms` on every `PROVED` target theorem.
+2. Promote verified modules into canonical `Andrica/*.lean` + `Andrica.lean`, append every new canonical theorem to `research/statements.lock`, run `scripts/check.sh --pin-unpinned`, and verify `0` violations, `0` untracked stubs, and `verify_grh_interface.py` PASS. Quote counts **only** from freshly regenerated `research/last_audit.txt`.
+3. **Commit** the wave (no untracked canonical modules).
 
 ## Phase 4 — Evaluation & Logging
-Append a wave entry to `research/PROGRESS_LOG.md` and refresh `research/CURRENT.md` (≤ 10 KB) answering:
-1. **Tier A velocity**: which staircase step closed (A1–A5)? If none for two waves, decompose the step or switch target.
-2. **OSC Ledger delta**: any new OSC — its residual hypothesis, the Gate −1 model that kills it (or why none does). Any new class pruned.
-3. **Stalled tasks**: scout missing API, decompose into 2–3 lemmas with proved glue, or refute numerically and log in `Pruned`.
-4. **Language check**: no "solved", "closes Andrica", "100%-GRH-free endgame", or "breaking parity" unless literally kernel-verified; GRH results labelled conditional.
+Append a wave entry to `research/PROGRESS_LOG.md`, update `research/WHITEBOARD.md`, and refresh `research/CURRENT.md` (≤ 10 KB) with exact verified theorems, worst-gap Gate −1/0 outcomes, and honesty checks.

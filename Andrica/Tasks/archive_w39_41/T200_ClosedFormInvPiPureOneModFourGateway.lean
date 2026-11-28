@@ -9,10 +9,9 @@ Read `Andrica/PureOneModFourMobiusSquareGateway.lean` (`T184` — COMPLETE BLUEP
 `Andrica/SquarefreeSixPiSqAsymptotic.lean` (`T84.1`: `tsum_moebius_div_sq_eq_six_div_pi_sq`), and
 `Andrica/JacobiBuchstabRamifiedDecomposition.lean` (`T173`) first!
 
-Gate-0 verified with **`0` violations across `30,000` odd integers and `665,074` primes `< 10^7`** in
-`research/scratch/wave40_gate0_t200_t203.py`, `wave39_coupled_lam2_and_onesided_harman_audit.py`, and
-`wave39_jacobi_log_hyperbola_and_gaussian_chords.py`:
-Upgrades `T184` (`Gateway 3Z''`, non-elementary series constant `≈ 0.33619`) by summing `μ(k) * J(m / k^2)` over
+This staged file failed Lean compilation at `77ca32e`. The T200 probe in
+`research/scratch/wave40_gate0_t200_t203.py` checks a partial Möbius sum and a divisor identity
+on 30,000 odd integers. The proposed theorems would extend `T184` (`Gateway 3Z''`, non-elementary series constant `≈ 0.33619`) by summing `μ(k) * J(m / k^2)` over
 **all odd squarefree `k`**, which simultaneously annihilates `100%` of `3 (mod 4)` primes AND collapses every
 square-ramified `1 (mod 4)` prime power `p^a` (`a ≥ 2`) to `(a + 1) - (a - 1) = 2`, yielding `2^{ω(m)} · 1_{ℳ₁}` with
 **exact closed-form elementary main-term constant `(1 / Real.pi) * H`** (`≈ 0.31830989`)!

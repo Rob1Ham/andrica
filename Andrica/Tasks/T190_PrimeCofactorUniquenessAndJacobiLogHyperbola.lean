@@ -11,8 +11,8 @@ Read `Andrica/JacobiDivisorAnnihilatorAndBuchstabGateway.lean` (`jacobiTwoSqDivS
 `Andrica/ChiFourTwistedHyperbolaAndOneModFourBounds.lean` (`chiFourReal_mul_and_period_four_sum`), and
 `Andrica/UnconditionalShortIntervalJacobiAsymptotic.lean` (`exists_short_interval_jacobi_and_odd_asymptotic`) first!
 
-Gate-0 verified with **`0` violations** across all `664,575` primes `11 ≤ p_n < 10^7` and `50,000` odd integers in
-`research/scratch/wave38_gate0_t175_t178_master.py`:
+In `research/scratch/wave38_gate0_t175_t178_master.py`, T177 tests the logarithmic convolution on
+20,000 odd integers through 39,999 and cofactor uniqueness at prime starts in `[11, 200000)` plus five selected starts.
 
 ### Exact Step-by-Step Proof Blueprint:
 1. **`T190.1` (`unique_prime_cofactor_le_sqrt_succ_of_mem_counterexampleInterval`)**:

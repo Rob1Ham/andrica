@@ -29,7 +29,7 @@ def AndricaAt (n : ℕ) : Prop :=
   andricaDiff n < 1
 
 /-- **Andrica's Conjecture (`AndricaConjecture`)**: `∀ n : ℕ, √p_{n+1} - √p_n < 1`.
-Known to admit a complete proof; primary north-star theorem of this repository. -/
+This open proposition is the research target. -/
 def AndricaConjecture : Prop :=
   ∀ n : ℕ, AndricaAt n
 

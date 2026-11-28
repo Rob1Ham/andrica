@@ -63,8 +63,8 @@ def parse_open_stubs_from_board(board_text: str) -> set[str]:
 def check_and_update_locks(
     decls: dict[str, tuple[str, str, str]], pin_unpinned: bool
 ) -> tuple[list[str], int]:
-    if not LOCK_FILE.exists():
-        return [], 0
+    if not LOCK_FILE.is_file():
+        return ["Missing research/statements.lock"], 0
 
     lines = LOCK_FILE.read_text(encoding="utf-8").splitlines()
     new_lines: list[str] = []
@@ -108,7 +108,9 @@ def check_and_update_locks(
             verified_count += 1
             new_lines.append(line)
 
-    if changed:
+    if verified_count == 0 and not errors:
+        errors.append("No milestone declarations in research/statements.lock")
+    if changed and not errors:
         LOCK_FILE.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
         print(f"[statements.lock] Pinned initial type hashes in {LOCK_FILE.relative_to(WORKSPACE_ROOT)}.")
 
@@ -129,28 +131,37 @@ def main() -> None:
     if not audit_path.exists():
         sys.exit(f"Audit output file not found: {audit_path}")
 
-    decls, violations = parse_audit(audit_path.read_text(encoding="utf-8"))
-    board_stubs = (
-        parse_open_stubs_from_board(BOARD_FILE.read_text(encoding="utf-8"))
-        if BOARD_FILE.exists()
-        else set()
-    )
+    audit_text = audit_path.read_text(encoding="utf-8")
+    decls, violations = parse_audit(audit_text)
+    if not BOARD_FILE.is_file():
+        sys.exit("Missing research/WHITEBOARD.md")
+    board_text = BOARD_FILE.read_text(encoding="utf-8")
+    if not any(line.startswith("## Open Stubs") for line in board_text.splitlines()):
+        sys.exit("Missing Open Stubs section in research/WHITEBOARD.md")
+    board_stubs = parse_open_stubs_from_board(board_text)
 
     proved = [d for d, (s, _, _) in decls.items() if s == "proved"]
     stubs = [d for d, (s, _, _) in decls.items() if s == "stub"]
     lowtrust = [d for d, (s, _, _) in decls.items() if s == "lowtrust"]
 
     errors: list[str] = []
+    summaries = [
+        match.groups()
+        for line in audit_text.splitlines()
+        if (match := SUMMARY_RE.fullmatch(line.strip()))
+    ]
+    counts = (len(proved), len(stubs), len(lowtrust), len(violations))
+    if summaries != [tuple(str(n) for n in counts)]:
+        errors.append("Expected one AUDIT SUMMARY matching the declaration and violation counts.")
     for v in violations:
         errors.append(f"Axiom/trust violation: {v}")
-
-    lock_errors, locked_ok = check_and_update_locks(decls, args.pin_unpinned)
-    errors.extend(lock_errors)
 
     untracked_stubs = sorted(set(stubs) - board_stubs)
     for us in untracked_stubs:
         errors.append(f"Untracked `sorry` stub (missing from WHITEBOARD.md Open Stubs): {us}")
 
+    lock_errors, locked_ok = check_and_update_locks(decls, args.pin_unpinned and not errors)
+    errors.extend(lock_errors)
     stale_board_stubs = sorted(board_stubs & set(proved))
 
     print("=== CARBON AUDIT & PROGRESS SCORECARD ===")
