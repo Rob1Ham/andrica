@@ -15,5 +15,8 @@ description: >-
 3. **Iterate & Verify**:
    - Edit **only** `Andrica/Tasks/<TaskID>.lean`. Keep the target theorem signature byte-for-byte identical to the spec.
    - Check compilation with `lake env lean Andrica/Tasks/<TaskID>.lean`.
-4. **Handoff Summary**:
-   - Report `STATUS` (`PROVED` / `DECOMPOSED` / `BLOCKED`), Mathlib lemmas used, and any newly uncovered Mathlib theorems worth adding to `research/mathlib_kb/`.
+4. **Honesty Checks**:
+   - If the target statement appears false, vacuous (hypotheses unsatisfiable), or provable only by weakening it, stop and report `BLOCKED` with the counterexample or the reason — never alter the signature.
+   - Describe results literally (e.g. "sufficient condition", "conditional on `[Fact DirichletLNonvanishingRightOfHalf]`"); do not claim progress toward `AndricaConjecture` beyond what the theorem states.
+5. **Handoff Summary**:
+   - Report `STATUS` (`PROVED` / `DECOMPOSED` / `BLOCKED`), Mathlib lemmas used, and any newly uncovered Mathlib theorems worth adding to `research/mathlib_kb/` (flag lemmas that look upstreamable to Mathlib).
