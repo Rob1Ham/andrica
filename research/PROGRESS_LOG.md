@@ -877,3 +877,18 @@ Historical decision. The scope of the model tests and the allocation of future w
 - **Audit Scorecard (`scripts/check.sh --pin-unpinned`)**:
   - **`proved=1061, stub=0, lowtrust=0, violations=0`** across `199` canonical modules, **`847` locked hashes verified** in `research/statements.lock`, and `[verify_grh_interface] PASS`.
 - **Active Wave 4 Frontier**: `A2_04c3` (`BoxRoughMainTermAsymptotics`) and `A2_04b3` (`VaughanPrimeDiscrepancyAssembly`) actively compiling → `A2_04c` (`UnconditionalP2AndricaWindow`).
+
+
+---
+
+## Wave 47 (Wave 4 Canonical Promotion — Unconditional Worst-Window Chen-Type `P₂` in Every Sufficiently Large Andrica Window — 2026-11-28)
+
+- **3 New Canonical Modules Promoted (`+5` Proved Theorems: `1,061 → 1,066` Across `202` Canonical Modules; all unconditional, zero RH/GRH, zero exceptional set, `[propext, Classical.choice, Quot.sound]` only)**:
+  1. `Andrica.BoxRoughMainTermAsymptotics` (`A2_04c3`, `1` thm): `riBoxRoughMain_asymptotic_barrier_bounds` — full `[z₀, z)`-rough box-majorized Rosser–Iwaniec linear-sieve main-term barrier theorem (two-step cutoff induction + `0.96^N` contraction; caught and resolved Mathlib's `Real.log (-x) = Real.log x` edge case at `z = z₀` via explicit `1 ≤ D`).
+  2. `Andrica.VaughanPrimeDiscrepancyAssembly` (`A2_04b3`, `2` thms): `eventually_product_sieve_discrepancy_level_point585` and `eventually_richert_prime_twisted_discrepancy_level_point585` — unconditional level `D = X^{0.585}` product-sieve and dyadic-blocked Richert Vaughan prime-twisted discrepancy bounds `≤ H / (log X)^2`.
+  3. **`Andrica.UnconditionalP2AndricaWindow`** (`A2_04c`, `2` thms): `eventually_exists_P2_in_sqrt_interval` and **`eventually_exists_P2_in_counterexampleInterval`** — **unconditional Chen-type `P₂` (prime or semiprime, `m.primeFactorsList.length ≤ 2`) in every sufficiently large square-root interval `(X, X + ⌊2√X⌋₊ + 1]` and every sufficiently large Andrica window `counterexampleInterval n`** (Option A parameters `α = 585/1000`, `v = 4`, `u = 137/100`, `Λ = 645/1000`, `K = 10000` Riemann shells, certified Option A bracket `≥ 8/1000`, net main-term margin `≥ (1/2000) H V(z) ≫ H / log X`).
+- **Audit Scorecard (`scripts/check.sh --pin-unpinned`)**:
+  - **`proved=1066, stub=0, lowtrust=0, violations=0`** across `202` canonical modules, **`852` locked hashes verified** in `research/statements.lock`, and `[verify_grh_interface] PASS`.
+- **Honest Mathematical Boundary**:
+  - Track A2's full worst-window ladder `P₄ → P₃ → P₂` is now kernel-verified with zero exceptional set and zero unproved hypotheses.
+  - `AndricaConjecture` (`P₁` in every Andrica window) remains open; eliminating the semiprime (`p₁ p₂`) component of `P₂` hits the parity barrier (`1 + λ` model), and all Track B scratch attempts (`B2_01`, `B1_01`, `B1_02`, `B2_02`) were cleanly audited and logged without OSC Lean churn.

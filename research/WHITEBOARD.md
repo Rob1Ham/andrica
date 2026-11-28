@@ -18,7 +18,7 @@
 ## Proved declarations itemized through Wave 38B
 
 > [!NOTE]
-> This historical table covers Wave 38B. The latest canonical audit (`scripts/check.sh --pin-unpinned`, Wave 46 / Wave 3 promotion) reported **1,061 proved declarations**, zero stubs, zero low-trust declarations, zero violations, and **847 locked hashes** (`+8` Wave 3 canonical modules, `+21` proved theorems: `RosserIwaniecMainTerms`, `UnconditionalP4AndricaWindow`, `UnconditionalP3RichertSieve`, `BilinearSawtoothAndDispersedWrapper`, `IwaniecEpsBoxDiscretization`, `ExponentialBoxPartition`, `SmallLargeDivisorSieveSplit`, `LevelPointFiveEightFiveEngine`, following `+8` Wave 2 modules / `+28` proved theorems). Use a fresh `research/last_audit.txt` for current counts.
+> This historical table covers Wave 38B. The latest canonical audit (`scripts/check.sh --pin-unpinned`, Wave 47 / Wave 4 promotion) reported **1,066 proved declarations**, zero stubs, zero low-trust declarations, zero violations, and **852 locked hashes** (`+3` Wave 4 canonical modules, `+5` proved theorems: `BoxRoughMainTermAsymptotics`, `VaughanPrimeDiscrepancyAssembly`, `UnconditionalP2AndricaWindow` — completing unconditional worst-window `P₄ → P₃ → P₂` on top of Wave 2 `+8`/`+28` and Wave 3 `+8`/`+21`). Use a fresh `research/last_audit.txt` for current counts.
 
 | Module | Proved Count | Headline Theorems |
 | :--- | :---: | :--- |

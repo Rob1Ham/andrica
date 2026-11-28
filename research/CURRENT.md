@@ -1,20 +1,18 @@
 # Current research state
 
-Updated November 28, 2026 (Carbon Coordinator — Wave 3 promoted: **Unconditional `P₄` and `P₃` in every sufficiently large Andrica window**; Wave 4 `P₂` engines compiling). Read `STRATEGY.md` for the authoritative plan and gates; grep `WHITEBOARD.md` for the OSC Ledger and historical archive.
+Updated November 28, 2026 (Carbon Coordinator — Wave 4 promoted: **Unconditional `P₄`, `P₃`, and Chen-type `P₂` in every sufficiently large Andrica window**). Read `STRATEGY.md` for the authoritative plan and gates; grep `WHITEBOARD.md` for the OSC Ledger and historical archive.
 
 ## What is established
 
 `AndricaConjecture` (`∀ n, √p_{n+1} - √p_n < 1`) remains **open**.
-- **Canonical `Andrica` (`199` modules, `1,061` proved, `0` stubs, `0` `native_decide`, `0` violations, `847` locked hashes, GRH interface `PASS`)**:
-  - **Wave 3 newly promoted (`+8` modules, `+21` proved theorems, all `[propext, Classical.choice, Quot.sound]`, unconditional — zero RH/GRH, zero exceptional set)**:
-    - `Andrica.RosserIwaniecMainTerms` (`A2_01e2`, 2 thms): exact Mertens positivity/Buchstab telescoping/RI sandwich and full Rosser–Iwaniec linear-sieve main-term barrier theorem (`riMain_asymptotic_barrier_bounds`, damped `W(z)` universal fundamental lemma + `ρ = 91/100` finite contraction).
-    - **`Andrica.UnconditionalP4AndricaWindow`** (`A2_02`, 2 thms): unconditional **`P₄`** (`m.primeFactorsList.length ≤ 4`) in every sufficiently large square-root interval `(X, X + ⌊2√X⌋₊ + 1]` and every sufficiently large Andrica window `counterexampleInterval n`.
-    - **`Andrica.UnconditionalP3RichertSieve`** (`A2_03`, 2 thms): unconditional **`P₃`** (`m.primeFactorsList.length ≤ 3`) in every sufficiently large square-root interval and every sufficiently large Andrica window `counterexampleInterval n` (Richert logarithmic weighted sieve at `α = 499/1000`, `v = 199/50`, `u = 67/50`, `Λ = 6523/5000`).
-    - `Andrica.BilinearSawtoothAndDispersedWrapper` (`A2_04b1`, 3 thms): signed bilinear discrepancy (`T92.2`), 25-line separable Fourier log-interval indicator (`sepLogIntervalApprox`), and `T116.5` dyadic `Q = min(2 H₀ R, Q*)` wrapper.
-    - `Andrica.IwaniecEpsBoxDiscretization` (`A2_04a`, 3 thms): box-majorized Rosser–Iwaniec sieve + Buchstab recursion, greedy box-tuple bilinear factorization, and non-coprime squarefree decoupling bound.
-    - `Andrica.ExponentialBoxPartition` (`A2_04c1`, 3 thms): monotone `(1 + η)`-exponential box grid globally compatible with `A2_04a.2`, disjoint partition into `≤ (J + 2)^(L + 1)` tuples, and dyadic block partition.
-    - `Andrica.SmallLargeDivisorSieveSplit` (`A2_04c2`, 3 thms): `[z₀, z)`-rough box sieve + recursion/sandwich, 1-line product sieve split `L_a U_b + U_a L_b - U_a U_b ≤ a b ≤ U_a U_b`, and main-term factorization.
-    - `Andrica.LevelPointFiveEightFiveEngine` (`A2_04b2`, 3 thms): unconditional level `D = X^{0.585}` general bilinear (`≤ C X^{0.498}`), smooth high-`b` Type-`I₁`/`I₂` (`≤ C X^{0.498}`), and 4-variable cross-coupled `P < a b ≤ P'` (`≤ C X^{0.4985}`) discrepancy engines.
+- **Canonical `Andrica` (`202` modules, `1,066` proved, `0` stubs, `0` `native_decide`, `0` violations, `852` locked hashes, GRH interface `PASS`)**:
+  - **Wave 4 newly promoted (`+3` modules, `+5` proved theorems, all `[propext, Classical.choice, Quot.sound]`, unconditional — zero RH/GRH, zero exceptional set)**:
+    - `Andrica.BoxRoughMainTermAsymptotics` (`A2_04c3`, 1 thm): `[z₀, z)`-rough box-majorized Rosser–Iwaniec linear-sieve main-term barrier theorem (`riBoxRoughMain_asymptotic_barrier_bounds`, two-step cutoff induction + `0.96^N` contraction).
+    - `Andrica.VaughanPrimeDiscrepancyAssembly` (`A2_04b3`, 2 thms): unconditional level `D = X^{0.585}` product-sieve (`eventually_product_sieve_discrepancy_level_point585`) and dyadic-blocked Richert Vaughan prime-twisted (`eventually_richert_prime_twisted_discrepancy_level_point585`) discrepancy bounds `≤ H / (log X)^2`.
+    - **`Andrica.UnconditionalP2AndricaWindow`** (`A2_04c`, 2 thms): **unconditional Chen-type `P₂`** (`m.primeFactorsList.length ≤ 2`, a prime or semiprime) in every sufficiently large square-root interval `(X, X + ⌊2√X⌋₊ + 1]` (`eventually_exists_P2_in_sqrt_interval`) and every sufficiently large Andrica window `counterexampleInterval n` (`eventually_exists_P2_in_counterexampleInterval`).
+  - **Wave 3 promoted (`+8` modules, `+21` proved theorems, all unconditional)**:
+    - **`Andrica.UnconditionalP4AndricaWindow`** (`A2_02`, 2 thms) & **`Andrica.UnconditionalP3RichertSieve`** (`A2_03`, 2 thms): unconditional `P₄` and `P₃` in every sufficiently large square-root interval and Andrica window.
+    - `Andrica.RosserIwaniecMainTerms` (`A2_01e2`, 2 thms), `Andrica.BilinearSawtoothAndDispersedWrapper` (`A2_04b1`, 3 thms), `Andrica.IwaniecEpsBoxDiscretization` (`A2_04a`, 3 thms), `Andrica.ExponentialBoxPartition` (`A2_04c1`, 3 thms), `Andrica.SmallLargeDivisorSieveSplit` (`A2_04c2`, 3 thms), `Andrica.LevelPointFiveEightFiveEngine` (`A2_04b2`, 3 thms).
   - **Wave 2 foundations (`+8` modules, `+28` proved theorems)**: `DirichletPolyMVT` (`A1_01`), `ExternalProofBridges` (`E_01`), `MertensProductAsymptotics` (`A2_01a`), `BuchstabAndBrunPureSieve` (`A2_01b`), `CoprimeSelbergUpperBound` (`A2_01c`), `RosserIwaniecComb` (`A2_01d`), `LinearSieveBarriers` (`A2_01e1`), and `RichertWeightedSieveIdentity` (`A2_03a`).
   - **Pre-Wave-2 foundations**: kernel-verified ladder `< 10,000,733` (`Verified10M.lean`); unconditional density-1, `E(N) ≤ √p_N`, sharp Brun–Titchmarsh (`T94`), `O(p^{23/48})` Jacobi asymptotic (`T168`), `1`-step Weyl `(1/6, 2/3)` sawtooth cancellation up to `θ < 17/30` (`T180`/`T192`), `T116.5` dispersed Type-II, Vaughan + `L²` (`T97`), Liouville certificates (`T188`), and RH `O((log 2p_N)³)` sparsity (`T53`/`T54`) + `200,000 √p log p` (`T78`).
 - **Gate −1 / Gate 0 Track B audits complete (`0` new OSC Lean files staged)**:
@@ -24,13 +22,13 @@ Updated November 28, 2026 (Carbon Coordinator — Wave 3 promoted: **Uncondition
   - `B2_02` (`Pruned #42`): surgical-gap filter `M_surg(x₀)` certified; all computable 4-level zero-resonance bounds on `M₄(X, √X)` blow up to `Θ(X^{5/2} (log X)^k)` and retired.
 - **External Lean proofs (`v4.36.0`, GPL-3.0 — reused via `ExternalProofBridges.lean`)**: `senamakel/cramer-rh` (`22/25 √x log x` on RH) and `senamakel/erdos-233` (`O(N log⁴ N)` on RH). Published (non-Lean): Sorenson–Webster (2025) implies Andrica below `≈ 4.97 × 10²⁷`.
 
-## Active work queue (Wave 4: Unconditional worst-window `P₂`)
+## Frontier & open gap
 
-| Track | Active / Next Deliverable | Status & Dependencies |
+| Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
-| **A2 (`P₄`, `P₃`)** | Unconditional **`P₄`** (`A2_02`) and **`P₃`** (`A2_03`) in every sufficiently large `counterexampleInterval n`. | **PROVED, PROMOTED & LOCKED** (`847` hashes). |
-| **A2 (`P₂`)** | `A2_04c3` (`BoxRoughMainTermAsymptotics`) + `A2_04b3` (`VaughanPrimeDiscrepancyAssembly` at `D = X^{0.585}`) → `A2_04c` (`UnconditionalP2AndricaWindow`, Chen-type `P₂` in every large `counterexampleInterval n`). | `A2_04c3` & `A2_04b3` actively compiling now; `A2_04c` staged for immediate dispatch on completion. |
-| **B (Direct)** | Strict Gate −1 (`1+λ`, `B6`, `J_CRT`, `M_surg(x₀)`) + Gate 0 filter in `research/scratch/`. Zero OSC Lean churn. | All 4 Track B probes cleanly evaluated; `M_surg(x₀)` added to permanent filter suite. |
+| **A2 (Worst-Window `P₄ → P₃ → P₂`)** | **COMPLETE** (`P₄`, `P₃`, and Chen-type `P₂` proved, promoted, and locked in every sufficiently large `counterexampleInterval n`). | Eliminating the semiprime case `p₁ p₂` (`P₂ → P₁`) hits the classical parity barrier (`1 + λ` model); unconditional short-interval prime existence at length `√X` remains open. |
+| **A1 / E (Bridges & Harmonic Core)** | **COMPLETE** (`DirichletPolyMVT` + `ExternalProofBridges` promoted & locked). | Next unconditional almost-all target if resumed: Ingham/Heath-Brown/Matomäki power-saving exception count `E(x) ≪ x^δ` (`δ < 1/2`), starting from `DirichletPolyMVT`. |
+| **B (Direct Worst-Gap Search)** | All 4 scratch probes cleanly evaluated; `M_surg(x₀)` added to permanent Gate −1 suite. Zero OSC churn. | Any future direct proposal must beat `1 + λ`, `B6`, `J_CRT`, and `M_surg(x₀)` simultaneously in `research/scratch/` before any Lean promotion. |
 
 ## Trust, audit & governance
 
