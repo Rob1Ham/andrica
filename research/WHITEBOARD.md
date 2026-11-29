@@ -47,7 +47,7 @@ A bounded reweighting of actual prime labels at ordinary prime starts preserves 
 
 ## A1_02 near-equal products for the sparse mean square
 
-An elementary slope calculation gives Heath-Brown’s length recurrence with coefficient 32 on the rank-two term and 1 on the shorter-length term. The finite gate passed 206,704 cases. The proof is on paper. The strip recurrence, sparse mean square and exceptional-gap count still need formalization. [Proof and finite gate](scratch/a1_02_sparse_pairs.md)
+For every finite set of $R$ positive natural multipliers, $T>0$, $N\ge0$ and $N_0\ge1$, `nearProductCount_length_reduction` bounds the ordered logarithmic-strip count by $32N^2R^2/T+(N/N_0)(R^2+J_{N_0})$. Seven unconditional theorems cover the slope multiplicities, packing and actual strip. The finite gate passed 206,704 cases. The time-integral comparison and exceptional-gap count remain open in the library. [Lean proofs](../Andrica/NearProductCounting.lean) · [Finite gate and derivation](scratch/a1_02_sparse_pairs.md)
 
 ## Proved declarations itemized through Wave 38B
 
