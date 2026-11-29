@@ -1,0 +1,35 @@
+# B3_01. How small must the start of a composite run be?
+
+The CRT example starts at the prime $p=1{,}173{,}441{,}490{,}596{,}317$. The next prime is $p+104$. An Andrica violation there would require a gap of at least $68{,}511{,}066$. A complete cover using primes through 251 can be ruled out at **every** prime start, using two published Jacobsthal table entries and exact finite arithmetic. The following deductions are on paper and in Python.
+
+## The height test for a complete cover
+
+Let $H=1+\lfloor2\sqrt p\rfloor$. A witness needs a proper prime divisor at every $p+i$ for $1\le i\le H$. Let $Q$ be the product of the distinct primes used, and let $J(Q)$ be the least length for which every interval of that length contains an integer coprime to $Q$. A complete cover implies
+
+$$H\le J(Q)-1,\qquad 4p<(J(Q)-1)^2.$$
+
+The strict inequality follows from the floor, including its endpoint. It gives a direct test of the height of a proposed starting residue. A prime factor equal to $p+i$ cannot certify that site's compositeness. Sites having no factor in the chosen set may still be composite.
+
+In fact **every complete cover at a prime start has $Q>4p$**. For squarefree $Q$ with $k$ prime factors, Kanold's bound gives $J(Q)\le2^k$. For $k\ge5$ the product of the five smallest primes exceeds $4^5$, and each additional factor exceeds four. For $k=1,2,3,4$, comparison with $(2^k-1)^2$ settles all cases apart from $Q=6,30,42,210$. Their cyclic gaps between units are $4,6,6,10$ respectively. Only $Q=6$ fails $(J(Q)-1)^2\le Q$. The height inequality there forces $p=2$, whose next site is prime. Thus no translate by one or more full positive periods can furnish a failed Andrica window using that complete cover. Only a sufficiently small least positive representative can work. This leaves open constructions that certify the remaining sites by additional factors. [Kanold, Math. Ann. 170 (1967), 314–326](https://eudml.org/doc/161543) · [Exact small moduli and height verifier](b3_01_crt_height.py)
+
+## Finite tests
+
+For the product of all primes up to $y$, Ziller and Morack give $J=34,90,858$ at $y=19,43,251$. Given these values, the height test makes the following scans exhaustive. All divisions, primality tests and endpoints use integer arithmetic. [Jacobsthal table 1](https://arxiv.org/pdf/1611.03310#page=23)
+
+| Largest allowed factor | Maximum eligible $p$ | Prime starts | Complete proper covers | Complete covers if a prime can mark itself | First escape composite |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 19 | 272 | 58 | 0 | 6 | 0 |
+| 43 | 1,980 | 299 | 0 | 11 | 0 |
+| 251 | 183,612 | 16,636 | 0 | 48 | 894 |
+
+The code also exhausts all 9,699,690 residues of the 19-wheel, independently recovering its longest run of 33. It checks the nine prescribed maximal-gap starts. At $p=31{,}397$ the factors through 43 cover just 13 sites, whereas the factors through 251 cover all 71 composites before the next prime. At the old CRT witness the 43-wheel covers the first 89 sites. Offset 90 has least divisor 13,071,503. The verifier gives proper divisors of sites 90 through 103 and multiplicative-order certificates for both prime endpoints. The window test fails since $103^2<4p$. Run **python3 -B research/scratch/b3_01_crt_height.py**. [Verifier and printed record table](b3_01_crt_height.py)
+
+## What a larger construction would have to achieve
+
+For arbitrary sets of $k$ prime divisors, Iwaniec gives $J(Q)\ll k^2\log^2(2k)$. A September 2026 preprint improves this to $J(Q)\ll k^2/(\log\log(3k))^2$. The latter forces $k\gg p^{1/4}\log\log p$ for any sufficiently large failed window. Indeed the upper bound first gives $k\gg p^{1/4}$ and then $\log\log(3k)\gg\log\log p$. By the prime number theorem, both the largest permitted prime and $\log Q$ must be $\gg p^{1/4}\log p\log\log p$. These asymptotic bounds supply no numerical onset here. The preprint has an external Lean proof. The present repository audit covers its own library. [Iwaniec (1978)](https://doi.org/10.1515/dema-1978-0121) · [2026 preprint](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf) · [Pinned external theorem](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/Jacobsthal/Conclusions/IteratedLogBound.lean#L55)
+
+There is also a uniform count of sites surviving an initial sieve. With $z=\sqrt H\log H/3$, put $L=\log z$, $Y=\lfloor z^2/L^2\rfloor$, $w=L/(\log L)^2$, and $B=L/\log w$. Then $Y/H\to4/9$. The preprint's root estimate gives at least $cY\prod_{\ell\le w}(1-1/\ell)/B^2$ survivors of one residue class per prime $\ell\le z$, for some absolute $c>0$. Taking the forbidden residues $-p\bmod\ell$ and applying Mertens gives $\gg H\log\log H/\log^2 H$ sites in the window with all prime factors greater than $z$. Eventually $z^4>p+H$, so each survivor is prime or a product of two or three primes counted with multiplicity. [External survivor lower bound](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/Jacobsthal/Conclusions/SourceRootCompletion.lean#L16) · [Residue-class conversion](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/Jacobsthal/Estimates/RootCutoffSurvivors.lean#L62)
+
+**Test of subtracting all rough composites.** For a density-one fraction of the prime starts in $[X,2X]$, just the semiprimes with their smaller prime $q$ in $[X^{0.26},X^{0.30}]$ exceed any fixed multiple of that guaranteed count. To see this take $h=\lfloor\sqrt X\rfloor$, and count products $qr$ in $(x,x+h]$ over these primes $q$ with $r$ prime. Each product is counted once. For each $q$ apply Zaccagnini's displayed theorem (with $\epsilon=0$) to intervals of length $h/q$ ending at $(x+h)/q$. This length exceeds $(3X/q)^{1/6}$ throughout the slab. Changing variables in the integral and summing the $L^2$ norms gives total error $\ll\sqrt X h\log\log X/\log^2 X$, since $\sum_q1/q=O(1)$. Uniformly for $x\in[X,2X]$, prime partial summation gives the main term $(\log(111/91)+o(1))h/\log X$. By Chebyshev there are $O(X(\log\log X/\log X)^2)=o(X/\log X)$ integer starts below half this main coefficient. For integer $h$ the product count is constant on each $[n,n+1)$. The same bound applies to exceptional prime starts. The entire slab has least factor greater than $z$ at these heights. This defeats a uniform subtraction at the survivor scale. It leaves the crucial question of what happens at an isolated prime-deficient start. [Zaccagnini, Acta Arithmetica 84 (1998), p. 225](https://matwbn.icm.edu.pl/ksiazki/aa/aa84/aa8432.pdf)
+
+**Decision.** Park full-period lifts and enlargements of the 43-wheel example. Reopen the counterexample search for a construction that bounds the least starting representative against the length it covers, or independently factors the surviving sites at a specified prime start. Compare that opportunity with the pointwise prime-cofactor allocation in the proof track. [Proof track](b1_27_semiprime_carriers.md)

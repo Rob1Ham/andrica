@@ -1,6 +1,6 @@
 # Current research state
 
-Updated November 28, 2026 after the B1_26 divisor and cofactor estimates. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 28, 2026 after the B1_28 cofactor and B3_01 height tests. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
@@ -25,11 +25,11 @@ Updated November 28, 2026 after the B1_26 divisor and cofactor estimates. See `S
 
 ## Frontier & open gap
 
-B1_24 gives an unconditional paper bound $0.2417H/\log p<P+W_m<3.438H/\log p$ for all sufficiently large prime starts. Here $P$ counts primes and $W_m$ weights semiprimes $qr$ with $q\le r$ and $p^{1/6}<q\le p^{0.499999}$. An empty window would need more than $0.2417H/\log p$ distinct semiprimes in this band. The comparison $(W_m-3P)\log p/H\le0.23$ holds eventually when $P\log p/H\ge0.803$. Only 351 of 726,352 tested starts fell below that cutoff. The open estimate compares a weighted count of rough composites with its explicit reference in each remaining window. [Derivation, model and finite checks](scratch/b1_24_prime_deficit.md)
+B1_24–26 give an eventual paper lower bound $(P+W_m)/N>0.24338026$, where $H=1+\lfloor2\sqrt p\rfloor$, $N=H/\log p$, $P$ counts window primes and $W_m$ weights middle semiprimes. The open target is $(W_m-3P)/N\le0.23$ in the limsup on $P/N<0.803$. The logarithmic divisor balance forces $(1-P/N+o(1))H$ excess on rough proper cofactors. [Divisor identity and definitions](scratch/b1_26_divisor_balance.md)
 
-B1_25 tested whether the unique smaller partner of each large prime factor detects a shortage of primes in the window. All 3,833 products on the tested slab obeyed the floor formula. The proposed 25% reduction failed at 284 of the 351 low-density starts. At full width, a reweighting can preserve every marked product and the rough-count reference while exceeding the slab and complementary budgets together. Deprioritize this argument until a pointwise estimate links the actual prime deficit to the cofactor counts. [Proof, finite witness and decision](scratch/b1_25_candidate_positions.md)
+B1_27–28 bound the total prime-partner log weight for $j=st\le\sqrt p$, $s,t>p^{1/6}$ prime, by $(0.981189+o(1))H$. At least $(0.166533-o(1))H$ of centered excess must occur elsewhere at an empty start. All 1,420 tested full windows passed the raw and centered caps. Reserving the full centered allowance for distinct pairs left too little room for the complement at 322 of 351 low-density starts. Test whether signed changes to proper prime weights can preserve the divisor balances and still replace all terminal prime mass. The estimate required at a genuine deficient start remains open. [Derivation, model and tests](scratch/b1_27_semiprime_carriers.md)
 
-B1_26 raises the unconditional paper lower bound for $(P+W_m)/N$ to **0.24338026**, where $N=H/\log p$. The logarithmic divisor identity forces a cofactor excess of $(1-P/N+o(1))H$. The small-prime rows changed by the B1_25 model can carry at most $(0.060608122+o(1))H$ of it. An empty window therefore forces at least $(0.93939187-o(1))H$ outside that band. The excess persists on cofactors with no prime divisor below a growing subpower cutoff. Its division between rough primes and rough composites is unresolved. [Proof, finite checks and remaining estimate](scratch/b1_26_divisor_balance.md)
+B3_01 checked the actual CRT witness. Its prime gap is 104 against a minimum violating gap of 68,511,066. The Jacobsthal table and an exhaustive scan at 16,636 eligible prime starts rule out a complete cover using primes through 251. For any complete proper-factor cover its squarefree period must exceed $4p$. Reopen with a construction controlling its least starting representative or the sites escaping its wheel. [Height bound and certificates](scratch/b3_01_cover_height.md)
 
 | Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
@@ -41,4 +41,4 @@ B1_26 raises the unconditional paper lower bound for $(P+W_m)/N$ to **0.24338026
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..26`, `B2_01..02`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..26`, `B2_01..02`, `B3_01`). Refresh counts via `scripts/check.sh` before every commit.

@@ -35,6 +35,12 @@ The fixed slab $1/4<\log_p q\le3/10$ exceeded three quarters of its long mean in
 
 Clipping individual Richert debits and crediting pairs of distinct small divisors gives $\liminf(P+W_m)\log p/H>0.24338026$ on paper. The log divisor identity gives $H^{-1}\sum E_j=1-P\log p/H+o(1)$ for the centered prime counts at all proper cofactors through $p/\lfloor p^{1/3}\rfloor$. Rows with prime index in $(p^{0.147},p^{0.150}]$ carry at most $0.060608122+o(1)$ of this normalized excess. Sums of absolute errors over divisors of the cofactor index through level $p^{1/10}$ are $o(H)$, including index one. Sieving these sums localizes the compensating excess to rough indices. The signed estimate for the marked rows at an isolated empty window remains open. [Proof, hypotheses and finite checks](scratch/b1_26_divisor_balance.md)
 
+## B1_27–28 composite cofactor indices and B3_01 covering height
+
+An unconditional scratch sieve bounds the raw weight on semiprime indices $j\le\sqrt p$ with both factors above $p^{1/6}$ by $(0.981189+o(1))H$. An empty start forces at least $(0.166533-o(1))H$ centered excess outside these indices. The finite caps passed at 1,420 distinct full starts. The same-start complement and models with signed changes on proper prime labels are open. [Proof, model hypotheses and finite gates](scratch/b1_27_semiprime_carriers.md)
+
+A proper-factor cover of an entire failed window requires a squarefree modulus $Q>4p$. No wheel using only factors through 251 can certify a failure, by the published Jacobsthal radius and all 16,636 eligible starts. The former 85-site CRT example begins at a genuine prime, covers 89 sites with its wheel and has an actual gap of 104. [Proof and exact arithmetic](scratch/b3_01_cover_height.md)
+
 ## Proved declarations itemized through Wave 38B
 
 > [!NOTE]
