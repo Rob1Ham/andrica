@@ -1,11 +1,11 @@
 # Current research state
 
-Updated November 28, 2026 after the A1_05 sparse mean-square theorem. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 28, 2026 after the A1_06 paired-kernel proof and B3_02 cover test. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
 `AndricaConjecture` (`∀ n, √p_{n+1} - √p_n < 1`) remains **open**.
-- **Canonical `Andrica` (`207` modules, `1,107` proved, `0` stubs, `0` `native_decide`, `0` violations, `893` locked hashes, GRH interface `PASS`)**:
+- **Canonical `Andrica` (`208` modules, `1,112` proved, `0` stubs, `0` `native_decide`, `0` violations, `898` locked hashes, GRH interface `PASS`)**:
   - **A2_05.** For every fixed $0<c<e^{-\gamma}/4000$, every sufficiently large integer-start or prime-start window contains more than $cH/\log X$ distinct rough primes or semiprimes of positive Richert weight. The proof gives an eventual bound. A prime-free window would have to supply the entire count with semiprimes. [Theorems](../Andrica/UnconditionalP2AndricaWindow.lean)
   - **Wave 4 promoted (`+3` modules, `+5` proved theorems, all `[propext, Classical.choice, Quot.sound]`, unconditional — zero RH/GRH, zero exceptional set)**:
     - `Andrica.BoxRoughMainTermAsymptotics` (`A2_04c3`, 1 thm): `[z₀, z)`-rough box-majorized Rosser–Iwaniec linear-sieve main-term barrier theorem (`riBoxRoughMain_asymptotic_barrier_bounds`, two-step cutoff induction + `0.96^N` contraction).
@@ -31,9 +31,9 @@ B1_27–28 bound the total prime-partner log weight for $j=st\le\sqrt p$, $s,t>p
 
 B1_29 can delete terminal prime weight at ordinary starts while preserving the tested divisor balances. The receiving rows cap the specified family through $p^{0.4}$ below $0.971H$. Reopen for larger receiving indices or more divisor classes. [Signed-transfer model](scratch/b1_29_signed_model.md)
 
-A1_05 proves Heath-Brown’s sparse Dirichlet-product mean-square estimate for all lengths and complex coefficients. Järviniemi’s high-frequency saving still requires arithmetic information. Even 0/1 coefficients can align on a short time interval. A1_06 tested the paired low-frequency kernel in 654 cases. [Lean theorem](../Andrica/SparseDirichletMeanSquare.lean) · [Next input and obstruction](scratch/a1_06_interval_transfer.md)
+A1_05 proves the sparse mean square. A1_06 proves the paired low-frequency kernel bound for all real frequencies, including zero. A1_07 passed 585 half-open interval tests. The high-frequency arithmetic saving remains open. [Lean kernel](../Andrica/PairedPerronKernel.lean) · [Truncation and endpoints](scratch/a1_07_damped_perron.md)
 
-B3_01 checked the actual CRT witness. Its prime gap is 104 against a minimum violating gap of 68,511,066. The Jacobsthal table and an exhaustive scan at 16,636 eligible prime starts rule out a complete cover using primes through 251. For any complete proper-factor cover its squarefree period must exceed $4p$. Reopen with a construction controlling its least starting representative or the sites escaping its wheel. [Height bound and certificates](scratch/b3_01_cover_height.md)
+B3_01’s CRT witness gives gap 104 against a required 68,511,066. B3_02 rules out covers using only primes through $p^{117/800}$ and factor pairs with smaller factor at least $p^{19/40}$ at all sufficiently large starts, on paper. At $p=2,010,733$, 412 composites escape both. [CRT heights](scratch/b3_01_cover_height.md) · [Factor cover and exact tests](scratch/b3_02_fermat_centers.md)
 
 | Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
@@ -45,4 +45,4 @@ B3_01 checked the actual CRT witness. Its prime gap is 104 against a minimum vio
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..06`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..26`, `B2_01..02`, `B3_01`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..07`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..26`, `B2_01..02`, `B3_01..02`). Refresh counts via `scripts/check.sh` before every commit.

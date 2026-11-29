@@ -61,6 +61,12 @@ For $M\subseteq[1,T]$, $T>0$ and $N_0\ge1$, Lean bounds $I_+(N_0)^2$ by $(21TR)1
 
 Heath-Brown’s Theorem 4(iii), as used in Järviniemi’s Proposition 2.2, now has a kernel-checked proof. For every $\epsilon>0$ there is $K_\epsilon$ independent of the supports and coefficients. For a set of $R$ positive multipliers at most $T\ge1$, sparse coefficients of modulus at most one, and inner coefficients of modulus at most $Q$, the mean square is at most $Q^2[416N^2R^2+K_\epsilon T^\epsilon(NRT+NR^{7/4}T^{3/4})]$. For $R^3\le T$ the last term is absorbed. The high-frequency saving on prime-detecting polynomials and the exceptional-gap estimate remain open in Lean. A phase-aligned 0/1 example defeats a coefficient-size-only argument. The paired low-frequency kernel passed 654 tests. [Canonical proof](../Andrica/SparseDirichletMeanSquare.lean) · [Next transfer, source and gates](scratch/a1_06_interval_transfer.md)
 
+## A1_06 interval cancellation and B3_02 factor covers
+
+Five unconditional Lean theorems identify the kernel at every frequency and bound $|K_a(t)-(a/b)K_b(t)|$ by $a(b-a)\sqrt{1+t^2}/2$ for $0\le a\le b$, $b>0$. The gate passed 654 cases. A1_07 passed 585 independent tests on finite truncation, including 140 single-endpoint hits. The summed endpoint error and high-frequency arithmetic saving remain open in Lean. [Canonical proof](../Andrica/PairedPerronKernel.lean) · [Finite inversion](scratch/a1_07_damped_perron.md)
+
+B3_02 gives all small primes through $p^{117/800}$ and every proper factorization with smaller factor at least $p^{19/40}$ credit before counting uncovered sites. The ordinary linear-sieve argument leaves at least $(4\log(283/117)-16/5-o(1))H/\log p$ sites on paper. B1_24’s stronger rough count raises the limiting lower coefficient to $(20/3)e^{-\gamma}-16/5$. The rounded benchmark $E\log p/H\ge0.54306$ held in all 2,094 full windows at primes in $[1000,20000]$ and at all nine record starts. It failed for 650 of the 2,094 shortened gap interiors. These bounds leave room for composite sites with more unbalanced factors. [Derivation and exact tests](scratch/b3_02_fermat_centers.md)
+
 ## Proved declarations itemized through Wave 38B
 
 > [!NOTE]
