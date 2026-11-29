@@ -15,6 +15,16 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | *(No open canonical stubs in the audit at `77ca32e`.)* | | | | | | |
 
+## B1_69–74 and B3_10 — Complementary divisors and quadratic norm certificates
+
+The genuine large-prime-power sum over indices $j\ge p^{2/5+\epsilon}$ agrees with its harmonic reference up to $o(N)$ at every start, for $0<\epsilon<.1$ and $N=H/\log p$. On paper only $2\le j<p^{.403}$ with $P^-(j)>p^{.0001}$ can affect the limiting excess beyond $1.53\cdot10^{-7}N$. Lean verifies the divisor-set identity on $m\mid c/d$ and the exact von Mangoldt sum after the divisor cutoff. The asymptotic estimates remain paper results. [Large-index estimate](scratch/b1_70_large_indices.md) · [Rough complementary indices](scratch/b1_71_rough_complements.md) · [Lean identity](../Andrica/ComplementaryDivisorSum.lean)
+
+On typical genuine starts, transferring bounded site weights from three-prime products to four-prime products raises the excess by more than $.00137N$ entirely at prime indices and retains the scalar upper trial. It preserves each selected exponent-cell count and every proper-index multiple through $p^{.003}$. An additional prime divisor on the same site distinguishes it. Four-cell finite conservation induced three upper-trial failures. [Prime-index test](scratch/b1_73_rough_packet.md)
+
+The complementary upper trial can shift independently on unmarked rough triples. A single-prime rough upper sieve with a triangular weight bounds the number of triples with all prime factors above $p^{.271}$ by $.861N$ eventually on every start. The full finite panel contained no genuine example with $(J_{.19}+T)/N>2.796$. [Unmarked triple supply](scratch/b1_74_unmarked_triples.md)
+
+A common odd-character class leaves rough sites escaping all the imaginary quadratic fields at bounded conductor. The certified gap $139\to149$ yields a genuine Gaussian collision at 145 and an unrepresented composite at 143. [Quadratic norm certificates](scratch/b3_10_norm_collisions.md)
+
 ## B1_64–68 — Prime factors in individual windows
 
 Two actual prime labels $p^{1/6}<q\le p^{.19}<b\le p^{.39}$ with an unrestricted integer partner have weighted count $(\mathcal M+o(1))N$ at every start, where $N=H/\log p$ and $.0312270815\le\mathcal M\le.0312286111$. Both labels and the interval endpoints enter the proof. In the upper band, summing absolute errors on individual rows already costs at least $.0020837N+o(N)$, exceeding the $.00122N$ allowance. [Pointwise row formula](scratch/b1_64_triple_rows.md)
