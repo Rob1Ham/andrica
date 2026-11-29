@@ -1010,3 +1010,6 @@ Andrica.marked_powerset_sum_missing_factor_bounds 2889528964
 # Complementary indices in the large prime-power divisor sum
 Andrica.divisors_filter_dvd_complement 2596833167
 Andrica.vonMangoldt_sum_dvd_complement_gt 352733265
+
+# Pooled Selberg square on prime cofactors
+Andrica.prime_cofactor_count_le_selberg_floor 2682051990

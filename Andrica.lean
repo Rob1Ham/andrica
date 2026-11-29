@@ -216,3 +216,4 @@ import Andrica.RichertResiduePairs
 import Andrica.MissingFactor
 import Andrica.MissingFactorBound
 import Andrica.ComplementaryDivisorSum
+import Andrica.PrimeCofactorSquare
