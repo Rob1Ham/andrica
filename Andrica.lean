@@ -185,6 +185,7 @@ import Andrica.LogarithmicJacobiShortIntervalHyperbola
 import Andrica.DirichletPolyMVT
 import Andrica.NearProductCounting
 import Andrica.NearProductMeanSquare
+import Andrica.SparseProductSquareRecurrence
 import Andrica.ExternalProofBridges
 import Andrica.MertensProductAsymptotics
 import Andrica.BuchstabAndBrunPureSieve

@@ -53,6 +53,10 @@ For every finite set of $R$ positive natural multipliers, $T>0$, $N\ge0$ and $N_
 
 For finite exponential sums with real frequencies, Lean proves $I\le13TJ$ for complex coefficients and $TJ\le\pi^2I$ for nonnegative real coefficients. With the A1_02 strip count this gives an unconditional mean-square estimate by the positive model at any comparison length. All 1,373 forward and 74 eligible reverse numerical cases passed. Opposite coefficients on two consecutive integers refute a uniform reverse constant for arbitrary signs. The next dependency is the divisor multiplicity in Heath-Brown’s square-root recurrence. [Canonical proofs](../Andrica/NearProductMeanSquare.lean) · [Gate, hypotheses and constants](scratch/a1_03_product_energy.md)
 
+## A1_04 square-root recurrence and A1_05 length choices
+
+For $M\subseteq[1,T]$, $T>0$ and $N_0\ge1$, Lean bounds $I_+(N_0)^2$ by $(21TR)13\pi^2D_{N_0}^2I_+(N_0^2)$, where $D_{N_0}$ is the largest divisor count up to $N_0^2$. The canonical square-root form and its combination with A1_03 prove Heath-Brown's (15). Positive energy can decrease from cutoff 4 to 5 at $M=\{7,14\}$, $T=19$. The ordered count gives a kernel-checked fixed-factor comparison for every cutoff extension. The divisor gate passed 26 direct integral cases and 156 divisor-index checks. The two-length argument for the full sparse estimate has passed its finite tests and remains on paper. [Canonical proofs](../Andrica/SparseProductSquareRecurrence.lean) · [Divisor and cutoff gates](scratch/a1_04_square_recurrence.md) · [Two-length argument](scratch/a1_05_two_lengths.md)
+
 ## Proved declarations itemized through Wave 38B
 
 > [!NOTE]
