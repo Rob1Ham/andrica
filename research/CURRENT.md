@@ -1,6 +1,6 @@
 # Current research state
 
-Updated November 28, 2026 after the B1_23 semiprime estimates. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 28, 2026 after the B1_24 prime-deficit estimates. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
@@ -25,7 +25,7 @@ Updated November 28, 2026 after the B1_23 semiprime estimates. See `STRATEGY.md`
 
 ## Frontier & open gap
 
-On paper, B1_23 shows that every sufficiently large prime-free window would need more than $0.0044H/\log p$ distinct semiprimes $qr$ with $p^{1/6}<q\le p^{0.499999}$ and $q\le r$. For their total Richert weight $W_m$ and the window prime count $P$, the comparison $(W_m-3P)\log p/H\le0.002$ passed all 726,352 tested starts. It holds on paper when $P\ge0.984H/\log p$ eventually. A uniform one-sided Type II bound at low-prime starts remains open. [Derivation and reproducible tests](scratch/b1_23_richert_semiprime.md)
+B1_24 gives an unconditional paper bound $0.2417H/\log p<P+W_m<3.438H/\log p$ for all sufficiently large prime starts. Here $P$ counts primes and $W_m$ weights semiprimes $qr$ with $q\le r$ and $p^{1/6}<q\le p^{0.499999}$. An empty window would need more than $0.2417H/\log p$ distinct semiprimes in this band. The comparison $(W_m-3P)\log p/H\le0.23$ holds eventually when $P\log p/H\ge0.803$. Only 351 of 726,352 tested starts fell below that cutoff. The open estimate compares a weighted count of rough composites with its explicit reference in each remaining window. [Derivation, model and finite checks](scratch/b1_24_prime_deficit.md)
 
 | Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
@@ -37,4 +37,4 @@ On paper, B1_23 shows that every sufficiently large prime-free window would need
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23`, `B2_01..02`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..24`, `B2_01..02`). Refresh counts via `scripts/check.sh` before every commit.

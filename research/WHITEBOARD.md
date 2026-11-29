@@ -23,6 +23,10 @@ The kernel-checked finite estimate bounds total rough Richert weight by the squa
 
 Keeping the Richert weights and removing the two ends of the factor range gives an unconditional paper lower bound $P+W_m>0.0044H/\log p$ eventually, where $W_m$ counts weighted semiprimes with smaller factor in $(p^{1/6},p^{0.499999}]$. The comparison $(W_m-3P)\log p/H\le0.002$ holds for sufficiently large starts with $P\ge0.984H/\log p$ on paper and passed the finite checks at 664,414 primary and 61,938 holdout prime starts. Each tested full window contained primes. A one-sided bilinear estimate for the remaining prime-deficient starts is open. [Derivation and reproducible tests](scratch/b1_23_richert_semiprime.md)
 
+## B1_24 pooled sieve on the Richert weights
+
+Paper bounds give $0.2417<\liminf (P+W_m)\log p/H$ and $\limsup (P+W_m)\log p/H<3.438$. They use the canonical fixed-level rough count, a linear sieve on pooled prime cofactors and a separate lower estimate by least prime for the upper bound. The $0.23$ signed comparison follows at prime density at least $0.803$ eventually. An exact composite-weight identity gives a computable reference for the remaining starts. The signed test passed all 726,352 starts. The direct composite-weight test passed all 1,190 starts in its specified smaller samples. Every tested window contained primes. These are scratch results. [Derivation, model and finite checks](scratch/b1_24_prime_deficit.md)
+
 ## Proved declarations itemized through Wave 38B
 
 > [!NOTE]
