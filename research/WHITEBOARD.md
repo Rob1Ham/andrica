@@ -15,6 +15,16 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | *(No open canonical stubs in the audit at `77ca32e`.)* | | | | | | |
 
+## B1_40–43 and B3_06 — prime partners and the remaining cofactors
+
+For $H=1+\lfloor2\sqrt p\rfloor$ and $N=H/\log p$, let $A$ count weighted, factor-separated coprime semiprime pairs and $M$ the weighted pairs with one prime partner, both with distance between $H/4$ and $3H/4$. A sufficiently large failed window would have $A>0.01394879N^2$ and $M=0$ on paper. The ceiling $(A-3M)/N^2\le0.01394$ would rule it out. The ceiling holds on a relative-density-one set of starts. Deleting prime labels defeats it in the model preserving the earlier mark incidences. [Mixed pairs and finite census](scratch/b1_40_mixed_pairs.md)
+
+The von Mangoldt divisor identity removes prime-power divisors through $p^\theta$ for each fixed $\theta<3/5$ with a power saving uniformly in cropped intervals. The proper cofactor sum for $M$ then stops at $p^{2/5+\varepsilon}$ for each fixed $\varepsilon>0$. In a fixed factor-of-$e$ or factor-of-two band at exponent $0.4-\delta$, $0\le\delta\le10^{-4}$, the limiting relative error for all cofactor indices is at most $750\delta$ in a full window and $2250\delta$ on each wrapping semicircle. This paper estimate has no effective onset. A restriction on the prime status of the index or a sum over many bands needs further arithmetic. [Divisor cutoff](scratch/b1_41_prime_divisor_cutoff.md) · [Boundary cofactor estimate](scratch/b1_43_boundary_cofactors.md)
+
+At reciprocal cofactor exponent $3/8\le v\le0.41$ the explicit formula removes ordinates below the cofactor scale, zeros with real part at least $4/5$, and zeros a fixed distance left of the critical line, up to $o(H)$ per dyadic all-integer cofactor block. Near-critical zeros of height about $\sqrt p$ still permit a contribution of order $H$ under the tested absolute estimate. These deductions use no RH or GRH. [Reciprocal intervals](scratch/b1_42_reciprocal_sample.md)
+
+Every sufficiently large window has more than $0.01181H$ adjacent pairs of composites each carrying a prime factor in $(p^{0.54},p^{0.995}]$. A construction that permits these factors only on alternating sites cannot cover an entire failed window. To reopen the construction track, supply compatible adjacent assignments at an eligible prime starting height. [Adjacent composite pairs](scratch/b3_06_large_prime_neighbors.md)
+
 ## A1_09–13 and B1_39 — an isolated gap and the distribution of its semiprimes
 
 For $0<d\le1$, $b\ge16d$, $0\le\eta\le d/4$ and $40N\le1/d$, the integral of the damped paired kernel modulus against $|D(it)|^2$ on $[1/d,2/d]$ captures at least $1/32$ of the coefficient energy of every complex Dirichlet polynomial of length $N$. The six new unconditional declarations include the shifted two-sided mean-square error and a pointwise lower bound for the kernel modulus on the same band. A localized ordered triple of genuine primes supplies an arithmetic obstruction to the single-interval argument that takes absolute values inside the integral. [Mean square](../Andrica/DirichletPolyMVT.lean) · [Paired kernel](../Andrica/PerronSquareBand.lean) · [Prime-product obstruction](scratch/a1_11_single_label_square.md)

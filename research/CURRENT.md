@@ -1,6 +1,6 @@
 # Current research state
 
-Updated November 29, 2026 after the paired Perron theorem and separated semiprime test. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 29, 2026 after the mixed-pair census and cofactor estimates. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
@@ -27,15 +27,15 @@ Updated November 29, 2026 after the paired Perron theorem and separated semiprim
 
 B1_30 raises the unconditional paper lower bound for $(P+W_m)/N$ from $0.24338$ to $0.48621$, where $N=H/\log p$, $P$ counts primes, and $W_m$ weights middle semiprimes. The relaxed signed target $(W_m-3P)/N\le0.48$ remains open on $P/N<0.73948$. Earlier row data permit a reweighting that violates it. [Richert bound and model](scratch/b1_30_factorable_richert.md)
 
-B1_27–28 bound log weight on proper cofactors that are products of two primes above $p^{1/6}$ and at most $\sqrt p$ in product by $(0.981189+o(1))H$. [Pair estimate](scratch/b1_27_semiprime_carriers.md)
+B1_27–28 cap the contribution from products of two primes above $p^{1/6}$ with product at most $\sqrt p$ at $(0.981189+o(1))H$. [Pair estimate](scratch/b1_27_semiprime_carriers.md)
 
 Lean gives every prime partner of a fourth-root-rough composite an even neighboring cofactor. At $\kappa=.41$ the tested single-hit transfers remove less than $0.077H$ eventually. Restoring triple bins leaves at most $0.001671H$ in the tested signed family. [Lean theorem](../Andrica/RoughCofactorNeighbor.lean) · [Bounds and construction](scratch/b1_38_singleton_circuits.md)
 
-A1_08 proves the weighted endpoint estimate. A1_11 proves that the inverse-width band retains at least 1/32 of coefficient energy under its length bound. Taking absolute values term by term loses too much for a single gap, even for genuine prime products. Direct counts handle narrow factor ranges. [Paired kernel](../Andrica/PerronSquareBand.lean) · [Prime-product obstruction](scratch/a1_11_single_label_square.md) · [Narrow factor ranges](scratch/a1_13_rough_truncation.md)
+A1_08 and A1_11 bound the paired Perron integral. A single-gap estimate still needs signs across wide factor ranges. [Kernel](../Andrica/PerronSquareBand.lean) · [Obstruction](scratch/a1_11_single_label_square.md) · [Narrow ranges](scratch/a1_13_rough_truncation.md)
 
-B1_39 requires more than $0.05579(H/\log p)^2$ ordered coprime semiprime pairs with separated smaller factors at any sufficiently large failed start. Ordinary starts can also exceed that threshold. Test a signed comparison at the same start. [Separated semiprime pairs](scratch/b1_39_separated_semiprimes.md)
+B1_40 found $A-3M\le0$ at 664,414 starts. B1_41 reduces the prime-partner error to cofactors $\le p^{2/5+\varepsilon}$. B1_43 controls one band at exponent $0.4$. The next test sums adjacent bands. [Mixed pairs and finite census](scratch/b1_40_mixed_pairs.md) · [Divisor cutoff](scratch/b1_41_prime_divisor_cutoff.md) · [Boundary cofactor estimate](scratch/b1_43_boundary_cofactors.md)
 
-B3_04 requires period exponent $5/16$. B3_05 also requires factor ranges of positive normalized logarithmic width and excludes narrow cubic and tetrahedral constructions on paper. [Factor ranges and gate](scratch/b3_05_cubic_scales.md)
+B3_06 forces $>0.01181H$ adjacent pairs of composites with prime factors in $(p^{0.54},p^{0.995}]$ eventually at every start. [Adjacent composite pairs](scratch/b3_06_large_prime_neighbors.md)
 
 | Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
@@ -47,4 +47,4 @@ B3_04 requires period exponent $5/16$. B3_05 also requires factor ranges of posi
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..13`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..39`, `B2_01..02`, `B3_01..05`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..13`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..43`, `B2_01..02`, `B3_01..06`). Refresh counts via `scripts/check.sh` before every commit.
