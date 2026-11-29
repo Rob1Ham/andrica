@@ -15,6 +15,14 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | *(No open canonical stubs in the audit at `77ca32e`.)* | | | | | | |
 
+## B1_64–68 — Prime factors in individual windows
+
+Two actual prime labels $p^{1/6}<q\le p^{.19}<b\le p^{.39}$ with an unrestricted integer partner have weighted count $(\mathcal M+o(1))N$ at every start, where $N=H/\log p$ and $.0312270815\le\mathcal M\le.0312286111$. Both labels and the interval endpoints enter the proof. In the upper band, summing absolute errors on individual rows already costs at least $.0020837N+o(N)$, exceeding the $.00122N$ allowance. [Pointwise row formula](scratch/b1_64_triple_rows.md)
+
+A composite-only reweighting matches pooled divisor counts through $p^{.01}$ and the combined scalar trials. Two already available counts distinguish it. A different bounded transfer matches even each individual row through $p^{.03}$ and preserves the separate complement upper trial at typical prime starts while lowering the total single-mark credit below $.028N$. Local distribution through $p^{.195-\epsilon}$ on its transfer box detects the change. None of these weights gives a prime-free Andrica window. [Composite-only model](scratch/b1_65_carrier_model.md) · [Distinguishing prime pairs](scratch/b1_66_swapped_pairs.md) · [Same-row transfer](scratch/b1_67_same_row_transfer.md)
+
+A prime-power identity subtracts those local terms. After negligible higher powers, the unresolved sum is over actual prime labels $q,b,d$ and an integer $j\ge2$ with $p<qbdj\le p+H$. The required excess relative to the explicit divisor reference is at most $.00122N$ in the limiting sense, along with the separate complement trial. These are unconditional paper deductions. [Composite cofactor test](scratch/b1_68_partner_powers.md)
+
 ## B1_56–63 and B3_09 — divisor weights, composite counts and three-prime products
 
 Lean verifies the finite marked inclusion–exclusion identity for independent draws on a finite label set and bounds its magnitude when their weights are nonnegative. Applying it on paper to normalized prime-factor logarithms gives an explicit divisor minorant $W_m$ with $\limsup(P-\sum W_m)/(H/\log p)\le 8(5/6)^m$ on squarefree sixth-root-rough sites. At $m=42$ this is below $0.0038$. A separate fixed-degree quintic has uniform upper debit below $0.171$. Neither provides positivity at a prime-free start. [Lean identity](../Andrica/MissingFactor.lean) · [Lean bounds](../Andrica/MissingFactorBound.lean) · [Missing-factor identity](scratch/b1_59_missing_factor.md) · [Cofactor and quintic weights](scratch/b1_57_cofactor_polynomials.md)

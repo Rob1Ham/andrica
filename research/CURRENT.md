@@ -1,6 +1,6 @@
 # Current research state
 
-Updated November 29, 2026 after the missing-factor proofs and the composite divisor test. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 29, 2026 after the prime-partner and local divisor tests. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
@@ -33,7 +33,7 @@ Lean gives every prime partner of a fourth-root-rough composite an even neighbor
 
 A1_08 and A1_11 bound the paired Perron integral. A single-gap estimate still needs signs across wide factor ranges. [Kernel](../Andrica/PerronSquareBand.lean) · [Obstruction](scratch/a1_11_single_label_square.md) · [Narrow ranges](scratch/a1_13_rough_truncation.md)
 
-B1_60–61 verify the finite identity behind a paper prime-count approximation with uniform limiting error below $0.0038H/\log p$. The remaining sum at cutoff $.19$ counts only composites. Test the true three-prime credit with one marked factor up to $p^{.19}$ and middle prime up to $p^{.39}$ at the same start. [Missing-factor identity](scratch/b1_59_missing_factor.md) · [Single-mark triples](scratch/b1_63_marked_composites.md)
+B1_64–68 price two genuine prime factors at every start. At the common divisor level a same-row transfer lowers triple credit below $0.028H/\log p$ on typical starts. A stronger local test detects it. Bound the remaining signed contribution from large prime divisors of composite partners at one start. [Pointwise row formula](scratch/b1_64_triple_rows.md) · [Composite cofactor test](scratch/b1_68_partner_powers.md)
 
 B3_09 bounds adaptive polynomial factorizations. The first prime after $30030^3$ has a gap of 30 and six fresh cubic sites in its full window. [Polynomial factorizations at genuine prime starts](scratch/b3_09_polynomial_templates.md)
 
@@ -47,4 +47,4 @@ B3_09 bounds adaptive polynomial factorizations. The first prime after $30030^3$
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..13`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..63`, `B2_01..02`, `B3_01..09`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..13`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..68`, `B2_01..02`, `B3_01..09`). Refresh counts via `scripts/check.sh` before every commit.

@@ -1,0 +1,25 @@
+# B1_66. Arithmetic tests that detect the composite-only model
+
+The model in B1_65 fits masks on a specified rectangle and a short range of cofactor divisors. We tested it against two further arithmetic measurements. Both measurements are available on every sufficiently large genuine prime start. [Model and assumptions](b1_65_carrier_model.md) · [Uniform row theorem](b1_64_triple_rows.md)
+
+## Detecting the planted divisor
+
+Sum (1) of B1_64 over the prime cofactor divisors \(k\in\mathcal D\) planted by the model. All satisfy \(k<p^{.03-\epsilon}\) with, for instance, \(\epsilon=.01\), eventually. Write \(M_p=H\sum_{q,b}1/(qb)\), \(L=\sum_{k\in\mathcal D}1/k\) and \(K(c)=\#\{k\in\mathcal D:k\mid c\}\). The unweighted count of these incidences is \(\sum K(c)=L M_p+O(p^{1/2-\delta})\). Under the model it is \(\sum K(c)^2/L\ge\sum K(c)/L\). The three rough classes never meet these rows. Since \(L\to\log(4/3)<1\), the excess is at least \((1-\log(4/3)-o(1))M_p\), of order \(H\). This proof needs only the first moment of the planted-prime count. At finite heights \(L\) can exceed one and the verifier keeps the diagonal and off-diagonal terms separately.
+
+## Counting two medium prime divisors
+
+Use unordered pairs of distinct genuine primes \(p^{.19}<a<b\le p^{.271}\) dividing the same site. Their true count is \(H\sum_{a<b}1/(ab)+O(p^{1/2-\delta})\). The B1_65 starting weight \(K(n)/L\) alone gives the same estimate, since one may group \(a\ell\) for a planted prime \(\ell\) and leave \(b\) separate. The worst two left sides in the separated estimate are below \(.287+2(.271)+o(1)\) and \(3(.287)+2(.271)+o(1)\). To count unordered pairs, allow both orders and subtract the diagonal before dividing by two. Ordered products with equal labels count multiples of \(a^2\), whose genuine and bounded-weight mass is \(O(Hp^{-.19}+p^{.271})\).
+
+The added weight on each unmarked quartet produces at least one pair. Its smallest factor has exponent \(\le1/4+o(1)\), and its second smallest has exponent \(\le(1-.19)/3+o(1)=.27+o(1)\). Both exceed \(.19\). If the model assigns rough mass \(R_0\ge3.237N\), quartet mass \(Q\), and \(Z=.260N\), its even-rank decomposition gives
+\[
+ .260N\ge(1/3-o(1))(R_0-Q)-(1.72+o(1))Q .
+\]
+Indeed \(K_4=\max(1-4t_{\min},4t_{\max}-1)\le .72+o(1)\) on unmarked quartets. Thus \(Q>.398N\) eventually. All class additions are nonnegative. The starting weight already supplies the correct pair count, so the B1_65 construction with these additions overshoots the genuine count by order \(N\). An arbitrary change of the weights on other paired sites requires a fresh test. [Exact quartet weights](b1_56_rank_rows.md)
+
+On 141 full windows the genuine unweighted pair count agreed with its reciprocal reference within \(.1N\) in 141 cases. Every one of the 56 feasible raised models exceeded both the reference and the genuine count by more than \(.1N\). The 402 genuine eligible quartets supplied 1,122 pairs. On the shorter interiors the genuine diagnostic passed 19/141, and the single feasible raised model failed. At \(p=9{,}000{,}000{,}001\) the full window has 10,612 genuine pair incidences, initial weighted count 10,611.290323 and raised count 31,093.188587. Testing for planted divisors on the original rectangle gives 15,795 genuine hits versus 25,193.225806 weighted hits. Counts, rational reciprocal references and factorizations are exact. Log-normalized threshold decisions use outward enclosures. [Direct verifier](b1_66_swapped_pairs.py)
+
+## How much of the missing partner can be tested in reverse?
+
+Keep \(q,c\) prime instead, and let \(b\) be free. On the required extension \(3/8<u=\log_p b\le.39\), the product exponent \(\theta=\log_p(qc)=1-u+o(1)\). Baker and Harman's Lemma 2, condition (2.9), requires the distinguished exponent \(t=\log_p q\) between \(\theta-1/2\) and \(\tau(\theta)\), with fixed slack. Here \(\tau=1/6\) for \(\theta\ge11/18\) and \(2-3\theta\) otherwise. Condition (2.10) has lower endpoint \(1-2u\ge.22\); the larger prime \(c\) exceeds both conditions' upper ranges. Hence the interiors accessible to this lemma in the extension fill the triangle \(7/18<u\le.39,\ 1/6<t<3u-1\), up to boundaries. Its area is \(1/540000\), a fraction \(1/189\) of the extension. The closed box \(.167\le t\le.168,\ .3895\le u\le.3898\) has fixed slack. [Baker and Harman, Lemma 2 and table on pp. 3–4](https://assets.cambridge.org/97805215/15382/excerpt/9780521515382_excerpt.pdf#page=4)
+
+The full triangle's long-interval triple credit is below \(.00001084N\), since \(A\le t(1+(5/6)^{42})\), \(u\ge7/18\) and \(1-t-u\ge.44\). Independently, the original \(q,b\) orientation has cofactor level tending to at least \(.05\) on the triangle by the same exponents as in B1_64. The upper linear sieve on fixed rectangular covers gives a uniform upper coefficient \(2(1+(5/6)^{42})/[540000(7/18)(.05)]<.000191\) for the *actual* triple credit there. Take a fixed level margin first and shrink the rectangular covers before taking that margin to zero. These bounds limit what the switched triangle can contribute to the \(.030N\) lower trial.
