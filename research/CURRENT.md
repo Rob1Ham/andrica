@@ -1,11 +1,11 @@
 # Current research state
 
-Updated November 29, 2026 after the short-shift proofs and signed semiprime test. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 29, 2026 after the missing-factor proofs and the composite divisor test. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
 `AndricaConjecture` (`∀ n, √p_{n+1} - √p_n < 1`) remains **open**.
-- **Canonical `Andrica` (`214` modules, `1,135` proved, `0` stubs, `0` `native_decide`, `0` violations, `921` locked hashes, GRH interface `PASS`)**:
+- **Canonical `Andrica` (`216` modules, `1,137` proved, `0` stubs, `0` `native_decide`, `0` violations, `923` locked hashes, GRH interface `PASS`)**:
   - **A2_05.** For every fixed $0<c<e^{-\gamma}/4000$, every sufficiently large integer-start or prime-start window contains more than $cH/\log X$ distinct rough primes or semiprimes of positive Richert weight. The proof gives an eventual bound. A prime-free window would have to supply the entire count with semiprimes. [Theorems](../Andrica/UnconditionalP2AndricaWindow.lean)
   - **Wave 4 promoted (`+3` modules, `+5` proved theorems, all `[propext, Classical.choice, Quot.sound]`, unconditional — zero RH/GRH, zero exceptional set)**:
     - `Andrica.BoxRoughMainTermAsymptotics` (`A2_04c3`, 1 thm): `[z₀, z)`-rough box-majorized Rosser–Iwaniec linear-sieve main-term barrier theorem (`riBoxRoughMain_asymptotic_barrier_bounds`, two-step cutoff induction + `0.96^N` contraction).
@@ -33,9 +33,9 @@ Lean gives every prime partner of a fourth-root-rough composite an even neighbor
 
 A1_08 and A1_11 bound the paired Perron integral. A single-gap estimate still needs signs across wide factor ranges. [Kernel](../Andrica/PerronSquareBand.lean) · [Obstruction](scratch/a1_11_single_label_square.md) · [Narrow ranges](scratch/a1_13_rough_truncation.md)
 
-B1_51–52 prove repeated nonzero shifts among rough prime-or-semiprime witnesses. B1_55 gives a paper lower bound above $0.255H/\log p$ for $P+S_2-N_4-K_4$. Compare prime and semiprime partners in the same window to test the open upper bound $S_2-N_4-K_4-P\le0.25H/\log p$. [Lean pair bounds](../Andrica/RichertResiduePairs.lean) · [Signed semiprime and four-factor counts](scratch/b1_55_signed_balance.md)
+B1_60–61 verify the finite identity behind a paper prime-count approximation with uniform limiting error below $0.0038H/\log p$. The remaining sum at cutoff $.19$ counts only composites. Test the true three-prime credit with one marked factor up to $p^{.19}$ and middle prime up to $p^{.39}$ at the same start. [Missing-factor identity](scratch/b1_59_missing_factor.md) · [Single-mark triples](scratch/b1_63_marked_composites.md)
 
-B3_08 bounds how many starts can use a common collection of residue classes and how many fresh labels a single start would need. [Height and residue coverage](scratch/b3_08_phase_lists.md)
+B3_09 bounds adaptive polynomial factorizations. The first prime after $30030^3$ has a gap of 30 and six fresh cubic sites in its full window. [Polynomial factorizations at genuine prime starts](scratch/b3_09_polynomial_templates.md)
 
 | Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
@@ -47,4 +47,4 @@ B3_08 bounds how many starts can use a common collection of residue classes and 
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..13`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..55`, `B2_01..02`, `B3_01..08`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..13`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..63`, `B2_01..02`, `B3_01..09`). Refresh counts via `scripts/check.sh` before every commit.

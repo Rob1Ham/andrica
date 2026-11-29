@@ -1002,3 +1002,7 @@ Andrica.damped_paired_perron_weighted_square_band_lower 1683217623
 Andrica.richertP2Support_residue_pair_bound 231828558
 Andrica.eventually_richertP2_residue_pair_bound 2289007071
 Andrica.exists_richertP2_short_shift 1836017390
+
+# Weighted draws missing one prime-factor label
+Andrica.marked_powerset_sum_eq_missing_factor 210869363
+Andrica.marked_powerset_sum_missing_factor_bounds 2889528964
