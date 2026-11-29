@@ -31,6 +31,13 @@ Write \(\tau_m(d)\) for the number of **ordered** \(m\)-tuples of positive integ
 
 Given \(K\) divisors of \(d\), fix \(p^e\Vert d\) and let \(a_i\) be their exponents at \(p\). For every level \(1\le j\le e\), form the set \(S_j=\{i:a_i\ge j\}\), including the empty set. Give the output component marked by \(S\subseteq\{1,\ldots,K\}\) exponent \(\#\{j:S_j=S\}\). The components account for all \(e\) levels. Recover \(a_i\) by summing the output exponents over sets containing \(i\). Doing this for every \(p\) gives an injection into the factorizations counted on the right. The empty-set component is essential when all \(a_i<e\).
 
+A shorter route to (2) for Lean uses Dirichlet convolution. For positive $a,b$, multiplication sends a pair of divisors of $a,b$ onto a divisor of $ab$, and `Nat.dvd_mul` gives a preimage for each divisor of $ab$. Thus $\tau(ab)\le\tau(a)\tau(b)$. Write $Z_m=\zeta^m$ in Mathlib's semiring of arithmetic functions, so $Z_m(d)=\tau_m(d)$ for $m\ge1$. The base case $K=0$ is $Z_1(d)=1$ for $d>0$. With $m=2^K$, induction and the convolution formula give
+\[
+Z_{2m}(d)=\sum_{ab=d}Z_m(a)Z_m(b)\ge\sum_{ab=d}(\tau(a)\tau(b))^K
+\ge\sum_{ab=d}\tau(d)^K=\tau(d)^{K+1}.
+\]
+The sums use ordered factor pairs and have exactly $\tau(d)$ terms. This preserves the finite coefficient in (3). The isolated A1_08a task verifies (2) unconditionally for all natural $K$ and positive $d$ using Dirichlet convolution. Its axiom check lists only the three standard axioms. The small-divisor witness (1) and the summed endpoint estimate are still paper arguments. [Isolated Lean proof](../../Andrica/Tasks/A1_08a_DivisorMoment.lean) · [Finite moment and endpoint verifier](a1_08_divisor_endpoint.py)
+
 If a real interval \(I\) of length \(h\) has \(D=\lfloor h\rfloor\ge2\) and every counted \(n\) lies in \([1,\min(2x,D^B)]\), take \(C\) to be a nonnegative integer (replace a real \(C\) by its ceiling). Set \(K=C(2B-1)\), \(m=2^K\), and \(D'=\min(D,\lfloor 2x\rfloor)\). A length-\(h\) interval contains at most \(h/d+1\le2h/d\) multiples of \(d\le D\), including when both endpoints are present. Raising (1) to \(C\), summing over all eligible divisors, and applying (2) gives
 
 \[

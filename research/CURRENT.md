@@ -1,11 +1,11 @@
 # Current research state
 
-Updated November 28, 2026 after the A1_07 finite inversion and B1_34 signed divisor estimates. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 29, 2026 after the fourth-root cofactor theorem and B1_38 single-hit transfer bounds. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
 `AndricaConjecture` (`∀ n, √p_{n+1} - √p_n < 1`) remains **open**.
-- **Canonical `Andrica` (`209` modules, `1,117` proved, `0` stubs, `0` `native_decide`, `0` violations, `903` locked hashes, GRH interface `PASS`)**:
+- **Canonical `Andrica` (`210` modules, `1,118` proved, `0` stubs, `0` `native_decide`, `0` violations, `904` locked hashes, GRH interface `PASS`)**:
   - **A2_05.** For every fixed $0<c<e^{-\gamma}/4000$, every sufficiently large integer-start or prime-start window contains more than $cH/\log X$ distinct rough primes or semiprimes of positive Richert weight. The proof gives an eventual bound. A prime-free window would have to supply the entire count with semiprimes. [Theorems](../Andrica/UnconditionalP2AndricaWindow.lean)
   - **Wave 4 promoted (`+3` modules, `+5` proved theorems, all `[propext, Classical.choice, Quot.sound]`, unconditional — zero RH/GRH, zero exceptional set)**:
     - `Andrica.BoxRoughMainTermAsymptotics` (`A2_04c3`, 1 thm): `[z₀, z)`-rough box-majorized Rosser–Iwaniec linear-sieve main-term barrier theorem (`riBoxRoughMain_asymptotic_barrier_bounds`, two-step cutoff induction + `0.96^N` contraction).
@@ -29,7 +29,7 @@ B1_30 raises the unconditional paper lower bound for $(P+W_m)/N$ from $0.24338$ 
 
 B1_27–28 bound log weight on proper cofactors that are products of two primes above $p^{1/6}$ and at most $\sqrt p$ in product by $(0.981189+o(1))H$. [Pair estimate](scratch/b1_27_semiprime_carriers.md)
 
-B1_31 detects large transfers supported below $p^u$ for fixed $u<1/2$. At $p=2,010,733$, 709 frozen divisor rows and the specified factor data allow less than 5.244% of terminal prime weight to move in the B1_33 model. B1_34 shows on paper that dropping the negative terms from the Möbius sum fails on a positive proportion of genuine prime starts. Test which negative terms offset the excess on the same prime-deficient starts. [Row estimates](scratch/b1_31_visible_cofactor_rows.md) · [Finite certificate](scratch/b1_33_joint_label_rank.md) · [Signed identity](scratch/b1_34_mobius_tail.md)
+Lean proves that each prime partner of a fourth-root-rough composite has an even neighboring cofactor in the same window. On paper, B1_37 shows that bounded signed changes to a common weight for each prime $r\le AH$ can remove only $o(H)$ terminal mass if the divisor rows are preserved, for every fixed $A$. This includes all primes hitting twice. Single-hit transfers move $c_\kappa H$ for fixed $\kappa<9/19$. At $\kappa=.41$ their tested mixtures remove less than $0.077H$ eventually. Signed mixtures restore triple bins, but the tested family then removes at most $0.001671H$ asymptotically. A1_08a verifies the divisor moment. Next is the interval sum. [Construction and upper bound](scratch/b1_38_singleton_circuits.md) [Lean theorem](../Andrica/RoughCofactorNeighbor.lean) · [Signed estimate and hypotheses](scratch/b1_37_sifted_rows.md) · [Finite controls](scratch/b1_35_partial_cancellation.md)
 
 A1_05–07 prove the sparse mean square, paired kernel and finite half-open Perron inversion, including exact endpoint hits. A1_08 bounds the weighted endpoint errors on paper. The high-frequency arithmetic saving remains open. [Finite inversion](../Andrica/DampedPerronInterval.lean) · [Divisor argument](scratch/a1_08_divisor_endpoint.md)
 
@@ -45,4 +45,4 @@ B3_04 shows on paper that any sequence of full proper-prime covers at $p\to\inft
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..08`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..34`, `B2_01..02`, `B3_01..04`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..08`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..38`, `B2_01..02`, `B3_01..04`). Refresh counts via `scripts/check.sh` before every commit.
