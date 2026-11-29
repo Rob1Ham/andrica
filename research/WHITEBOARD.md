@@ -15,10 +15,14 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | *(No open canonical stubs in the audit at `77ca32e`.)* | | | | | | |
 
+## A2_05 quantitative Richert support
+
+The kernel-checked finite estimate bounds total rough Richert weight by the square-divisor count plus the cardinality of the positive eligible support. At $z=\lfloor X^{117/800}\rfloor$, the support excludes divisors $p<z$ for prime $p$ and excludes $p^2\mid m$ for primes $z\le p\le\lfloor y\rfloor$, with $y=(X^{585/1000})^{100/137}$. Each retained integer has at most two prime factors counted with multiplicity. For each fixed $0<c<e^{-\gamma}/4000$, both window theorems give cardinality greater than $cH/\log X$ for all sufficiently large starts. [Finite estimate](../Andrica/RichertSupport.lean) · [Window theorems](../Andrica/UnconditionalP2AndricaWindow.lean)
+
 ## Proved declarations itemized through Wave 38B
 
 > [!NOTE]
-> This historical table covers Wave 38B. The latest canonical audit (`scripts/check.sh --pin-unpinned`, Wave 47 / Wave 4 promotion) reported **1,066 proved declarations**, zero stubs, zero low-trust declarations, zero violations, and **852 locked hashes** (`+3` Wave 4 canonical modules, `+5` proved theorems: `BoxRoughMainTermAsymptotics`, `VaughanPrimeDiscrepancyAssembly`, `UnconditionalP2AndricaWindow` — completing unconditional worst-window `P₄ → P₃ → P₂` on top of Wave 2 `+8`/`+28` and Wave 3 `+8`/`+21`). Use a fresh `research/last_audit.txt` for current counts.
+> This historical table covers Wave 38B. The Wave 47 audit (`scripts/check.sh --pin-unpinned`) reported **1,066 proved declarations**, zero stubs, zero low-trust declarations, zero violations, and **852 locked hashes** (`+3` Wave 4 canonical modules, `+5` proved theorems: `BoxRoughMainTermAsymptotics`, `VaughanPrimeDiscrepancyAssembly`, `UnconditionalP2AndricaWindow` — completing unconditional worst-window `P₄ → P₃ → P₂` on top of Wave 2 `+8`/`+28` and Wave 3 `+8`/`+21`). Use a fresh `research/last_audit.txt` for current counts.
 
 | Module | Proved Count | Headline Theorems |
 | :--- | :---: | :--- |

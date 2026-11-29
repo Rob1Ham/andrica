@@ -1,12 +1,13 @@
 # Current research state
 
-Updated November 28, 2026 (Carbon Coordinator — Wave 4 promoted: **Unconditional `P₄`, `P₃`, and Chen-type `P₂` in every sufficiently large Andrica window**). Read `STRATEGY.md` for the authoritative plan and gates; grep `WHITEBOARD.md` for the OSC Ledger and historical archive.
+Updated November 28, 2026 after the unconditional Richert support count (A2_05). See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
 `AndricaConjecture` (`∀ n, √p_{n+1} - √p_n < 1`) remains **open**.
-- **Canonical `Andrica` (`202` modules, `1,066` proved, `0` stubs, `0` `native_decide`, `0` violations, `852` locked hashes, GRH interface `PASS`)**:
-  - **Wave 4 newly promoted (`+3` modules, `+5` proved theorems, all `[propext, Classical.choice, Quot.sound]`, unconditional — zero RH/GRH, zero exceptional set)**:
+- **Canonical `Andrica` (`203` modules, `1,070` proved, `0` stubs, `0` `native_decide`, `0` violations, `856` locked hashes, GRH interface `PASS`)**:
+  - **A2_05.** For every fixed $0<c<e^{-\gamma}/4000$, every sufficiently large integer-start or prime-start window contains more than $cH/\log X$ distinct rough primes or semiprimes of positive Richert weight. The proof gives an eventual bound. A prime-free window would have to supply the entire count with semiprimes. [Theorems](../Andrica/UnconditionalP2AndricaWindow.lean)
+  - **Wave 4 promoted (`+3` modules, `+5` proved theorems, all `[propext, Classical.choice, Quot.sound]`, unconditional — zero RH/GRH, zero exceptional set)**:
     - `Andrica.BoxRoughMainTermAsymptotics` (`A2_04c3`, 1 thm): `[z₀, z)`-rough box-majorized Rosser–Iwaniec linear-sieve main-term barrier theorem (`riBoxRoughMain_asymptotic_barrier_bounds`, two-step cutoff induction + `0.96^N` contraction).
     - `Andrica.VaughanPrimeDiscrepancyAssembly` (`A2_04b3`, 2 thms): unconditional level `D = X^{0.585}` product-sieve (`eventually_product_sieve_discrepancy_level_point585`) and dyadic-blocked Richert Vaughan prime-twisted (`eventually_richert_prime_twisted_discrepancy_level_point585`) discrepancy bounds `≤ H / (log X)^2`.
     - **`Andrica.UnconditionalP2AndricaWindow`** (`A2_04c`, 2 thms): **unconditional Chen-type `P₂`** (`m.primeFactorsList.length ≤ 2`, a prime or semiprime) in every sufficiently large square-root interval `(X, X + ⌊2√X⌋₊ + 1]` (`eventually_exists_P2_in_sqrt_interval`) and every sufficiently large Andrica window `counterexampleInterval n` (`eventually_exists_P2_in_counterexampleInterval`).
@@ -34,4 +35,4 @@ Updated November 28, 2026 (Carbon Coordinator — Wave 4 promoted: **Uncondition
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `E_01`, `B1_01..02`, `B2_01..02`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B2_01..02`). Refresh counts via `scripts/check.sh` before every commit.

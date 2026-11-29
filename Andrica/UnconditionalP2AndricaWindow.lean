@@ -2,7 +2,7 @@ import Andrica.Counterexample
 import Andrica.RosserIwaniecMainTerms
 import Andrica.BoxRoughMainTermAsymptotics
 import Andrica.VaughanPrimeDiscrepancyAssembly
-import Andrica.RichertWeightedSieveIdentity
+import Andrica.RichertSupport
 
 /-!
 # Task `A2_04c` — Unconditional `P₂` Almost-Prime (Chen-Type) in Every Sufficiently Large Andrica Window
@@ -35,11 +35,10 @@ Uses Gate 0 verified Option A parameters (`α = 585 / 1000`, `v = 4`, `u = 137 /
    (`A2_03a.4`, Option A bracket `≥ 8 / 1000`) + `riM_and_riDeltaL_bounds` (`A2_01e1.1`), obtaining
    Richert sum `≥ H * mertensProd z * (riM / 1000) ≫ H / log X`.
 8. Since `card_Ioc_exists_prime_sq_dvd_le` (`A2_03a.3`) bounds the `p²`-bad count by `2 * H / z + ⌊y⌋₊ = O(X^{0.428}) ≪ H / log X`,
-   `exists_mem_primeFactorsList_length_le_of_richert_sum` (`A2_03a.2`) produces `m ∈ A` with `m.primeFactorsList.length ≤ 2`!
+   the remaining positive Richert weights give a lower bound for the cardinality of the rough `P₂` support.
 9. Specialize to `X = nthPrime n` via `counterexampleUpper_eq` and `Nat.add_two_le_nth_prime`.
 
-Do NOT edit any other file. Keep every `theorem` signature below byte-for-byte identical.
-No `sorry`, no `axiom`, no `native_decide`.
+Task `A2_05` retains the eligible positive support in the integer and prime-start windows.
 -/
 
 namespace Andrica
@@ -1456,13 +1455,34 @@ private lemma eventually_p2_error_lt_margin {c_M : ℝ} (hc_M : 0 < c_M) :
 
 /-! ### Section 4: Unconditional `P₂` in Every Large Square-Root & Andrica Window -/
 
-/-- **A2_04c.1 (Unconditional `P₂` in Every Sufficiently Large Square-Root Interval `(X, X + ⌊2√X⌋₊ + 1]`)**:
-For all sufficiently large `X : ℕ`, there exists `m ∈ Finset.Ioc X (X + ⌊2 * Real.sqrt (X : ℝ)⌋₊ + 1)`
-with `m.primeFactorsList.length ≤ 2` (a prime or semiprime). -/
-theorem eventually_exists_P2_in_sqrt_interval :
+/-- The eligible positive Richert support at the parameters used for square-root windows.
+The sieve level is `X^(585/1000)`, with roughness cutoff `⌊X^(117/800)⌋₊`. -/
+noncomputable def richertP2WindowSupport (X : ℕ) (A : Finset ℕ) : Finset ℕ :=
+  let D : ℝ := (X : ℝ) ^ (585 / 1000 : ℝ)
+  richertSupport A 2 ⌊D ^ (1 / 4 : ℝ)⌋₊ (645 / 1000) (D ^ (100 / 137 : ℝ))
+
+/-- Membership spells out the prime cutoff, square exclusions, weight and factor count. -/
+theorem mem_richertP2WindowSupport_iff {X m : ℕ} {A : Finset ℕ} :
+    let z := ⌊(X : ℝ) ^ (117 / 800 : ℝ)⌋₊
+    let y := (X : ℝ) ^ (117 / 274 : ℝ)
+    m ∈ richertP2WindowSupport X A ↔ m ∈ A ∧
+      (∀ p ∈ z.primesBelow, ¬ p ∣ m) ∧
+      (∀ p ∈ (Nat.floor y + 1).primesBelow \ z.primesBelow, ¬ p ^ 2 ∣ m) ∧
+      0 < richertWeight (645 / 1000) y z m ∧ m.primeFactorsList.length ≤ 2 := by
+  classical
+  simp only [richertP2WindowSupport, richertSupport, Finset.mem_filter,
+    ← Real.rpow_mul (Nat.cast_nonneg X),
+    show (585 / 1000 : ℝ) * (1 / 4) = 117 / 800 by norm_num,
+    show (585 / 1000 : ℝ) * (100 / 137) = 117 / 274 by norm_num]
+
+/-- For each positive coefficient below `exp(-γ)/4000`, the square-root window
+eventually contains more than `c H / log X` distinct eligible rough primes or semiprimes. -/
+theorem eventually_lt_card_richertP2Support_in_sqrt_interval {c : ℝ}
+    (hc : c < Real.exp (-Real.eulerMascheroniConstant) / 4000) :
     ∀ᶠ X : ℕ in Filter.atTop,
-      ∃ m ∈ Finset.Ioc X (X + ⌊2 * Real.sqrt (X : ℝ)⌋₊ + 1),
-        m.primeFactorsList.length ≤ 2 := by
+      let H := ⌊2 * Real.sqrt (X : ℝ)⌋₊ + 1
+      c * ((H : ℝ) / Real.log (X : ℝ)) <
+        ((richertP2WindowSupport X (Finset.Ioc X (X + H))).card : ℝ) := by
   obtain ⟨η₀, S₀, Z₀_hi, hη₀_pos, hS₀_20, hZ₀_hi2, h_box_bar⟩ :=
     riBoxRoughMain_asymptotic_barrier_bounds (ε := (1 / 10000 : ℝ)) (by norm_num)
   obtain ⟨Z₀_lo, hZ₀_lo2, h_main_bar⟩ :=
@@ -1481,7 +1501,6 @@ theorem eventually_exists_P2_in_sqrt_interval :
     calc S₀ * c_z ≤ S₀ * (1 / (4000 * S₀)) := mul_le_mul_of_nonneg_left (min_le_right _ _) hS₀_pos.le
       _ = 1 / 4000 := by field_simp [hS₀_pos.ne']
   let c_M : ℝ := (1 / 2 : ℝ) * Real.exp (-Real.eulerMascheroniConstant)
-  have hc_M_pos : 0 < c_M := by dsimp [c_M]; positivity
   have h_mert_ev : ∀ᶠ N : ℕ in Filter.atTop,
       c_M ≤ Real.log (N : ℝ) * mertensProd N := by
     have h_lt : c_M < Real.exp (-Real.eulerMascheroniConstant) := by
@@ -1498,7 +1517,8 @@ theorem eventually_exists_P2_in_sqrt_interval :
             (8 * Real.log ((Z_z_req + 2 : ℕ) : ℝ))))))
   have h_ev_disc := eventually_product_sieve_discrepancy_level_point585 hη_pos hη_100 hcz_pos hcz_le
   have h_ev_rich := eventually_richert_prime_twisted_discrepancy_level_point585 hη_pos hη_100 hcz_pos hcz_le
-  have h_ev_err := eventually_p2_error_lt_margin hc_M_pos
+  have h_reserve : 0 < c_M - 2000 * c := by dsimp [c_M]; linarith only [hc]
+  have h_ev_err := eventually_p2_error_lt_margin h_reserve
   have h_ev_X : ∀ᶠ X : ℕ in Filter.atTop, 1000000 ≤ X := Filter.eventually_ge_atTop _
   have h_ev_L : ∀ᶠ X : ℕ in Filter.atTop, L_req ≤ Real.log (X : ℝ) :=
     (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop L_req
@@ -2103,13 +2123,17 @@ theorem eventually_exists_P2_in_sqrt_interval :
     card_Ioc_exists_prime_sq_dvd_le X H (y_nat := y_nat) hz_2
   have h_err' :
       5 * ((H : ℝ) / (Real.log (X : ℝ)) ^ 2) + (2 * (H : ℝ) / (z : ℝ) + (y_nat : ℝ)) <
-        (c_M / 2000 : ℝ) * ((H : ℝ) / Real.log (X : ℝ)) := h_err
+        ((c_M - 2000 * c) / 2000) * ((H : ℝ) / Real.log (X : ℝ)) := h_err
   have h_gt_bad :
-      ((A.filter (fun m ↦ ∃ p ∈ (y_nat + 1).primesBelow \ z.primesBelow, p ^ 2 ∣ m)).card : ℝ) <
+      ((A.filter (fun m ↦ ∃ p ∈ (y_nat + 1).primesBelow \ z.primesBelow, p ^ 2 ∣ m)).card : ℝ) +
+        c * ((H : ℝ) / Real.log (X : ℝ)) <
         ((A.filter (fun m ↦ ∀ p ∈ z.primesBelow, ¬ p ∣ m)).card : ℝ) -
           (1 / (645 / 1000 : ℝ)) * ∑ p ∈ (y_nat + 1).primesBelow \ z.primesBelow,
             (1 - Real.log (p : ℝ) / Real.log y) *
               (((A.filter (p ∣ ·)).filter (fun m ↦ ∀ q ∈ z.primesBelow, ¬ q ∣ m)).card : ℝ) := by
+    have h_split : ((c_M - 2000 * c) / 2000) * ((H : ℝ) / Real.log (X : ℝ)) =
+        (c_M / 2000) * ((H : ℝ) / Real.log (X : ℝ)) - c * ((H : ℝ) / Real.log (X : ℝ)) := by ring
+    rw [h_split] at h_err'
     linarith only [h_bad, h_err', h_main_H_lb, h_richert_lb]
   have hy_gt1 : 1 < y := Real.one_lt_rpow hD_hi_gt1 (by norm_num)
   have hlog_m : ∀ m ∈ A, Real.log (m : ℝ) < (((2 + 1 : ℕ) : ℝ) - (645 / 1000 : ℝ)) * Real.log y := by
@@ -2133,7 +2157,42 @@ theorem eventually_exists_P2_in_sqrt_interval :
       _ < (1005 / 1000 : ℝ) * Real.log (X : ℝ) := by linarith only [h_l2]
       _ ≤ (((2 + 1 : ℕ) : ℝ) - (645 / 1000 : ℝ)) * Real.log y := by
         rw [hlogy_eq, hlogDhi_eq]; norm_num; linarith only [hlogX_pos]
-  exact exists_mem_primeFactorsList_length_le_of_richert_sum A hA_ge1 hz_2 (by norm_num) hy_gt1 hlog_m |>.2 h_gt_bad
+  have h_sum := (exists_mem_primeFactorsList_length_le_of_richert_sum A hA_ge1 hz_2
+    (by norm_num) hy_gt1 hlog_m).1
+  have h_count := richert_sum_le_card_sq_dvd_add_card_support A hA_ge1 hz_2
+    (by norm_num) hy_gt1 hlog_m
+  rw [h_sum] at h_count
+  change c * ((H : ℝ) / Real.log (X : ℝ)) < ((richertSupport A 2 z (645 / 1000) y).card : ℝ)
+  exact lt_of_add_lt_add_left (h_gt_bad.trans_le h_count)
+
+/-- **A2_04c.1 (Unconditional `P₂` in Every Sufficiently Large Square-Root Interval `(X, X + ⌊2√X⌋₊ + 1]`)**:
+For all sufficiently large `X : ℕ`, there exists `m ∈ Finset.Ioc X (X + ⌊2 * Real.sqrt (X : ℝ)⌋₊ + 1)`
+with `m.primeFactorsList.length ≤ 2` (a prime or semiprime). -/
+theorem eventually_exists_P2_in_sqrt_interval :
+    ∀ᶠ X : ℕ in Filter.atTop,
+      ∃ m ∈ Finset.Ioc X (X + ⌊2 * Real.sqrt (X : ℝ)⌋₊ + 1),
+        m.primeFactorsList.length ≤ 2 := by
+  have hc : 0 < Real.exp (-Real.eulerMascheroniConstant) / 4000 := by positivity
+  filter_upwards [eventually_lt_card_richertP2Support_in_sqrt_interval hc] with X hcard
+  let H := ⌊2 * Real.sqrt (X : ℝ)⌋₊ + 1
+  let A := Finset.Ioc X (X + H)
+  have hpos : (0 : ℝ) < ((richertP2WindowSupport X A).card : ℝ) := by
+    simpa only [zero_mul] using hcard
+  obtain ⟨m, hm⟩ := Finset.card_pos.mp (Nat.cast_pos.mp hpos)
+  have hm := mem_richertP2WindowSupport_iff.mp hm
+  exact ⟨m, by simpa only [A, H, Nat.add_assoc] using hm.1, hm.2.2.2.2⟩
+
+/-- The same unconditional support count in every sufficiently large prime-start Andrica window. -/
+theorem eventually_lt_card_richertP2Support_in_counterexampleInterval {c : ℝ}
+    (hc : c < Real.exp (-Real.eulerMascheroniConstant) / 4000) :
+    ∀ᶠ n : ℕ in Filter.atTop,
+      c * (((counterexampleInterval n).card : ℝ) / Real.log (nthPrime n : ℝ)) <
+        ((richertP2WindowSupport (nthPrime n) (counterexampleInterval n)).card : ℝ) := by
+  have ht : Filter.Tendsto nthPrime Filter.atTop Filter.atTop :=
+    (Nat.nth_strictMono Nat.infinite_setOfPred_prime).tendsto_atTop
+  filter_upwards [ht.eventually (eventually_lt_card_richertP2Support_in_sqrt_interval hc)] with n hn
+  rw [card_counterexampleInterval, counterexampleInterval, counterexampleUpper_eq]
+  simpa only [Nat.add_assoc, Nat.add_comm 1] using hn
 
 /-- **A2_04c.2 (Unconditional `P₂` in Every Sufficiently Large Andrica Window)**:
 For all sufficiently large `n : ℕ`, the Andrica window `counterexampleInterval n` contains an

@@ -892,3 +892,9 @@ Historical decision. The scope of the model tests and the allocation of future w
 - **Honest Mathematical Boundary**:
   - Track A2's full worst-window ladder `P₄ → P₃ → P₂` is now kernel-verified with zero exceptional set and zero unproved hypotheses.
   - `AndricaConjecture` (`P₁` in every Andrica window) remains open; eliminating the semiprime (`p₁ p₂`) component of `P₂` hits the parity barrier (`1 + λ` model), and all Track B scratch attempts (`B2_01`, `B1_01`, `B1_02`, `B2_02`) were cleanly audited and logged without OSC Lean churn.
+
+## November 28, 2026 — A2_05 quantitative Richert support
+
+- Proved the support membership equivalence `mem_richertP2WindowSupport_iff`, the finite count `richert_sum_le_card_sq_dvd_add_card_support`, and the two unconditional window theorems `eventually_lt_card_richertP2Support_in_sqrt_interval` and `eventually_lt_card_richertP2Support_in_counterexampleInterval`. With $H=1+\lfloor2\sqrt X\rfloor$, their strict lower bound is $cH/\log X$ for each fixed $c<e^{-\gamma}/4000$ and every sufficiently large start.
+- The margin $e^{-\gamma}/2-2000c>0$ absorbs the $5H/\log^2 X$ discrepancy and the $2H/z+\lfloor y\rfloor$ square-divisor allowance. The count retains distinct integers of positive weight on the specified rough support. A prime-free window could realize the full count with semiprimes.
+- Lean reported only `propext`, `Classical.choice` and `Quot.sound` for the new theorems. The fresh canonical audit verified 1,070 proved declarations, 856 statement hashes, zero stubs, zero low-trust declarations and zero violations. The GRH interface check passed.
