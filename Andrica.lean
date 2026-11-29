@@ -188,6 +188,7 @@ import Andrica.NearProductMeanSquare
 import Andrica.SparseProductSquareRecurrence
 import Andrica.SparseDirichletMeanSquare
 import Andrica.PairedPerronKernel
+import Andrica.DampedPerronInterval
 import Andrica.ExternalProofBridges
 import Andrica.MertensProductAsymptotics
 import Andrica.BuchstabAndBrunPureSieve

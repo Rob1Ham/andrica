@@ -1,11 +1,11 @@
 # Current research state
 
-Updated November 28, 2026 after the A1_06 paired-kernel proof and B3_02 cover test. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 28, 2026 after the A1_07 finite inversion and B1_34 signed divisor estimates. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
 `AndricaConjecture` (`∀ n, √p_{n+1} - √p_n < 1`) remains **open**.
-- **Canonical `Andrica` (`208` modules, `1,112` proved, `0` stubs, `0` `native_decide`, `0` violations, `898` locked hashes, GRH interface `PASS`)**:
+- **Canonical `Andrica` (`209` modules, `1,117` proved, `0` stubs, `0` `native_decide`, `0` violations, `903` locked hashes, GRH interface `PASS`)**:
   - **A2_05.** For every fixed $0<c<e^{-\gamma}/4000$, every sufficiently large integer-start or prime-start window contains more than $cH/\log X$ distinct rough primes or semiprimes of positive Richert weight. The proof gives an eventual bound. A prime-free window would have to supply the entire count with semiprimes. [Theorems](../Andrica/UnconditionalP2AndricaWindow.lean)
   - **Wave 4 promoted (`+3` modules, `+5` proved theorems, all `[propext, Classical.choice, Quot.sound]`, unconditional — zero RH/GRH, zero exceptional set)**:
     - `Andrica.BoxRoughMainTermAsymptotics` (`A2_04c3`, 1 thm): `[z₀, z)`-rough box-majorized Rosser–Iwaniec linear-sieve main-term barrier theorem (`riBoxRoughMain_asymptotic_barrier_bounds`, two-step cutoff induction + `0.96^N` contraction).
@@ -25,24 +25,24 @@ Updated November 28, 2026 after the A1_06 paired-kernel proof and B3_02 cover te
 
 ## Frontier & open gap
 
-B1_24–26 give an eventual paper lower bound $(P+W_m)/N>0.24338026$, where $H=1+\lfloor2\sqrt p\rfloor$, $N=H/\log p$, $P$ counts window primes and $W_m$ weights middle semiprimes. The open target is $(W_m-3P)/N\le0.23$ in the limsup on $P/N<0.803$. The logarithmic divisor balance forces $(1-P/N+o(1))H$ excess on rough proper cofactors. [Divisor identity and definitions](scratch/b1_26_divisor_balance.md)
+B1_30 raises the unconditional paper lower bound for $(P+W_m)/N$ from $0.24338$ to $0.48621$, where $N=H/\log p$, $P$ counts primes, and $W_m$ weights middle semiprimes. The relaxed signed target $(W_m-3P)/N\le0.48$ remains open on $P/N<0.73948$. Earlier row data permit a reweighting that violates it. [Richert bound and model](scratch/b1_30_factorable_richert.md)
 
-B1_27–28 bound the total prime-partner log weight for $j=st\le\sqrt p$, $s,t>p^{1/6}$ prime, by $(0.981189+o(1))H$. At least $(0.166533-o(1))H$ of centered excess must occur elsewhere at an empty start. All 1,420 tested full windows passed the raw and centered caps. Reserving the full centered allowance for distinct pairs left too little room for the complement at 322 of 351 low-density starts. [Derivation, model and tests](scratch/b1_27_semiprime_carriers.md)
+B1_27–28 bound log weight on proper cofactors that are products of two primes above $p^{1/6}$ and at most $\sqrt p$ in product by $(0.981189+o(1))H$. [Pair estimate](scratch/b1_27_semiprime_carriers.md)
 
-B1_29 can delete terminal prime weight at ordinary starts while preserving the tested divisor balances. The receiving rows cap the specified family through $p^{0.4}$ below $0.971H$. Reopen for larger receiving indices or more divisor classes. [Signed-transfer model](scratch/b1_29_signed_model.md)
+B1_31 detects large transfers supported below $p^u$ for fixed $u<1/2$. At $p=2,010,733$, 709 frozen divisor rows and the specified factor data allow less than 5.244% of terminal prime weight to move in the B1_33 model. B1_34 shows on paper that dropping the negative terms from the Möbius sum fails on a positive proportion of genuine prime starts. Test which negative terms offset the excess on the same prime-deficient starts. [Row estimates](scratch/b1_31_visible_cofactor_rows.md) · [Finite certificate](scratch/b1_33_joint_label_rank.md) · [Signed identity](scratch/b1_34_mobius_tail.md)
 
-A1_05 proves the sparse mean square. A1_06 proves the paired low-frequency kernel bound for all real frequencies, including zero. A1_07 passed 585 half-open interval tests. The high-frequency arithmetic saving remains open. [Lean kernel](../Andrica/PairedPerronKernel.lean) · [Truncation and endpoints](scratch/a1_07_damped_perron.md)
+A1_05–07 prove the sparse mean square, paired kernel and finite half-open Perron inversion, including exact endpoint hits. A1_08 bounds the weighted endpoint errors on paper. The high-frequency arithmetic saving remains open. [Finite inversion](../Andrica/DampedPerronInterval.lean) · [Divisor argument](scratch/a1_08_divisor_endpoint.md)
 
-B3_01’s CRT witness gives gap 104 against a required 68,511,066. B3_02 rules out covers using only primes through $p^{117/800}$ and factor pairs with smaller factor at least $p^{19/40}$ at all sufficiently large starts, on paper. At $p=2,010,733$, 412 composites escape both. [CRT heights](scratch/b3_01_cover_height.md) · [Factor cover and exact tests](scratch/b3_02_fermat_centers.md)
+B3_04 shows on paper that any sequence of full proper-prime covers at $p\to\infty$ needs a squarefree period $M$ with $\liminf\log\log M/\log p\ge5/16$. With sieve cutoff $p^{0.30}$, at least $(0.25613666-o(1))H/\log p$ sites survive. These can be composite. [Height and finite tests](scratch/b3_04_factorable_sieve.md)
 
 | Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
 | **A2 (Worst-Window `P₄ → P₃ → P₂`)** | **COMPLETE** (`P₄`, `P₃`, and Chen-type `P₂` proved, promoted, and locked in every sufficiently large `counterexampleInterval n`). | Eliminating the semiprime case `p₁ p₂` (`P₂ → P₁`) hits the classical parity barrier (`1 + λ` model); unconditional short-interval prime existence at length `√X` remains open. |
-| **A1 (exception count)** | Full sparse mean square proved. | Prove the interval transfer and its high-frequency arithmetic premise. An isolated failure remains possible. |
+| **A1 (exception count)** | Finite inversion proved. | Formalize the weighted endpoint bound and control high frequencies for the prime-detecting polynomials. An isolated failure remains possible. |
 | **B (Direct Worst-Gap Search)** | All 4 scratch probes cleanly evaluated; `M_surg(x₀)` added to permanent Gate −1 suite. Zero OSC churn. | Any future direct proposal must beat `1 + λ`, `B6`, `J_CRT`, and `M_surg(x₀)` simultaneously in `research/scratch/` before any Lean promotion. |
 
 ## Trust, audit & governance
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..07`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..26`, `B2_01..02`, `B3_01..02`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..08`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..34`, `B2_01..02`, `B3_01..04`). Refresh counts via `scripts/check.sh` before every commit.

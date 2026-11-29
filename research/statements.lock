@@ -977,3 +977,8 @@ Andrica.perronWidthKernel_of_ne_zero 3818472321
 Andrica.perronWidthDensity_continuousOn 1077413137
 Andrica.perronWidthDensity_sub_le 3667021385
 Andrica.perronWidthKernel_paired_le 1085991092
+Andrica.perronDampedCosine_error 4247798025
+Andrica.perronStep_sub_cauchy_le 2274824478
+Andrica.perronCauchy_interval 789355169
+Andrica.dampedPerronInterval_error 281064622
+Andrica.perronWidthKernel_log_interval 366514334
