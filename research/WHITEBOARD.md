@@ -15,6 +15,14 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | *(No open canonical stubs in the audit at `77ca32e`.)* | | | | | | |
 
+## A1_09–13 and B1_39 — an isolated gap and the distribution of its semiprimes
+
+For $0<d\le1$, $b\ge16d$, $0\le\eta\le d/4$ and $40N\le1/d$, the integral of the damped paired kernel modulus against $|D(it)|^2$ on $[1/d,2/d]$ captures at least $1/32$ of the coefficient energy of every complex Dirichlet polynomial of length $N$. The six new unconditional declarations include the shifted two-sided mean-square error and a pointwise lower bound for the kernel modulus on the same band. A localized ordered triple of genuine primes supplies an arithmetic obstruction to the single-interval argument that takes absolute values inside the integral. [Mean square](../Andrica/DirichletPolyMVT.lean) · [Paired kernel](../Andrica/PerronSquareBand.lean) · [Prime-product obstruction](scratch/a1_11_single_label_square.md)
+
+The many-interval high-frequency estimates cover two unbalanced cases and a balanced prime-cofactor case with a fifth moment. Direct counting removes narrow factor ranges at each start, with fixed divisor multiplicities and the explicit weight restrictions of A1_13. Wide ranges can contribute at prime-counting scale at ordinary starts. [Two factor ranges](scratch/a1_09_two_factor_strips.md) · [Fifth-moment estimate](scratch/a1_10_balanced_moments.md) · [Direct interval counts](scratch/a1_12_physical_square.md) · [Narrow factor ranges](scratch/a1_13_rough_truncation.md)
+
+A sufficiently large failed prime window would have more than $0.05579(H/\log p)^2$ ordered coprime pairs of marked semiprimes whose smaller prime factors differ by a ratio of at least $p^{1/512}$. In every fixed interval of relative lags strictly inside $(0,1)$, a positive proportion of even shifts each support $\gg H/\log^2p$ such pairs, with constants allowed to depend on that interval. The same shift pattern holds at a relative-density-one set of ordinary prime starts. No violating prime pair follows. [Separated semiprime pairs](scratch/b1_39_separated_semiprimes.md)
+
 ## A1_08 divisor-weighted endpoint and B3_05 factor ranges
 
 The library proves the closed-interval divisor moment, the dyadic endpoint sum and its uniform real-exponent specialization for every $x\ge2$. Arbitrary complex coefficients are allowed in the half-open finite inversion. No RH or GRH hypothesis enters. The endpoint estimate controls one analytic error in the exception-count argument. High-frequency bounds and the subsequent sieve are still required. [Kernel theorem](../Andrica/DivisorWeightedPerronEndpoint.lean) · [Interval moment](../Andrica/ShortIntervalDivisorMoment.lean) · [Proof and finite tests](scratch/a1_08_divisor_endpoint.md)

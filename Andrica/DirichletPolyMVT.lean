@@ -89,13 +89,13 @@ private lemma cpow_neg_ofReal_mul_I {n : ℕ} (hn : 1 ≤ n) (t : ℝ) :
   congr 1
   ring
 
-/-- **A1_01.2 (Weighted Montgomery–Vaughan Mean Value Theorem for Dirichlet Polynomials)**:
-For `0 ≤ T`, `N : ℕ`, and arbitrary complex coefficients `a : ℕ → ℂ`,
-`∫_0^T ‖∑_{n=1}^N a_n n^{-it}‖^2 dt ≤ ∑_{n=1}^N (T + 3π(n + 1)) ‖a_n‖^2`. -/
-theorem dirichletPoly_integral_norm_sq_le_weighted {T : ℝ} (hT : 0 ≤ T) (N : ℕ) (a : ℕ → ℂ) :
-    ∫ t in (0 : ℝ)..T,
-        ‖∑ n ∈ Finset.Icc 1 N, a n * (n : ℂ) ^ (-(t : ℂ) * Complex.I)‖ ^ 2 ≤
-      ∑ n ∈ Finset.Icc 1 N, (T + 3 * Real.pi * ((n : ℝ) + 1)) * ‖a n‖ ^ 2 := by
+/-- Weighted absolute error about the diagonal in the Montgomery–Vaughan mean value theorem. -/
+theorem dirichletPoly_integral_norm_sq_abs_sub_le_weighted {T : ℝ} (hT : 0 ≤ T)
+    (N : ℕ) (a : ℕ → ℂ) :
+    |(∫ t in (0 : ℝ)..T,
+        ‖∑ n ∈ Finset.Icc 1 N, a n * (n : ℂ) ^ (-(t : ℂ) * Complex.I)‖ ^ 2) -
+      ∑ n ∈ Finset.Icc 1 N, T * ‖a n‖ ^ 2| ≤
+      ∑ n ∈ Finset.Icc 1 N, 3 * Real.pi * ((n : ℝ) + 1) * ‖a n‖ ^ 2 := by
   classical
   have _ := hT
   let I : Finset ℕ := Finset.Icc 1 N
@@ -411,10 +411,10 @@ theorem dirichletPoly_integral_norm_sq_le_weighted {T : ℝ} (hT : 0 ≤ T) (N :
     dsimp [w0_nat]
     rw [hδn, div_eq_mul_inv, one_div, inv_inv, mul_comm]
   have hoff_bound :
-      (∑ n ∈ I, ∑ m ∈ I, if n = m then 0 else J n m).re ≤
+      |(∑ n ∈ I, ∑ m ∈ I, if n = m then 0 else J n m).re| ≤
         ∑ n ∈ I, (3 * Real.pi * ((n : ℝ) + 1)) * ‖a n‖ ^ 2 := by
-    have hre : (∑ n ∈ I, ∑ m ∈ I, if n = m then 0 else J n m).re ≤
-        ‖∑ n ∈ I, ∑ m ∈ I, if n = m then 0 else J n m‖ := Complex.re_le_norm _
+    have hre : |(∑ n ∈ I, ∑ m ∈ I, if n = m then 0 else J n m).re| ≤
+        ‖∑ n ∈ I, ∑ m ∈ I, if n = m then 0 else J n m‖ := Complex.abs_re_le_norm _
     have hnorm : ‖∑ n ∈ I, ∑ m ∈ I, if n = m then 0 else J n m‖ ≤
         9.32 * ∑ n ∈ I, ((n : ℝ) + 1) * ‖a n‖ ^ 2 := by
       rw [hoff_eq, norm_mul, norm_neg, Complex.norm_I, one_mul]
@@ -429,30 +429,35 @@ theorem dirichletPoly_integral_norm_sq_le_weighted {T : ℝ} (hT : 0 ≤ T) (N :
     have hpi : (9.32 : ℝ) ≤ 3 * Real.pi := by linarith [Real.pi_gt_d4]
     have hsum_nonneg : 0 ≤ ∑ n ∈ I, ((n : ℝ) + 1) * ‖a n‖ ^ 2 :=
       Finset.sum_nonneg fun n _ ↦ mul_nonneg (by positivity) (sq_nonneg _)
-    calc (∑ n ∈ I, ∑ m ∈ I, if n = m then 0 else J n m).re
+    calc |(∑ n ∈ I, ∑ m ∈ I, if n = m then 0 else J n m).re|
         ≤ 9.32 * ∑ n ∈ I, ((n : ℝ) + 1) * ‖a n‖ ^ 2 := hre.trans hnorm
       _ ≤ (3 * Real.pi) * ∑ n ∈ I, ((n : ℝ) + 1) * ‖a n‖ ^ 2 :=
           mul_le_mul_of_nonneg_right hpi hsum_nonneg
       _ = ∑ n ∈ I, (3 * Real.pi * ((n : ℝ) + 1)) * ‖a n‖ ^ 2 := by
           rw [Finset.mul_sum]
           refine Finset.sum_congr rfl fun n _ ↦ by ring
-  rw [hint_eq, hsplit_sum, Complex.add_re, hdiag]
-  calc (∑ n ∈ I, T * ‖a n‖ ^ 2) + (∑ n ∈ I, ∑ m ∈ I, if n = m then 0 else J n m).re
-      ≤ (∑ n ∈ I, T * ‖a n‖ ^ 2) + ∑ n ∈ I, (3 * Real.pi * ((n : ℝ) + 1)) * ‖a n‖ ^ 2 :=
-        add_le_add le_rfl hoff_bound
-    _ = ∑ n ∈ I, (T + 3 * Real.pi * ((n : ℝ) + 1)) * ‖a n‖ ^ 2 := by
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl fun n _ ↦ by ring
+  rw [hint_eq, hsplit_sum, Complex.add_re, hdiag, add_sub_cancel_left]
+  exact hoff_bound
 
-/-- **A1_01.3 (Uniform Montgomery–Vaughan Mean Value Theorem for Dirichlet Polynomials)**:
-For `0 ≤ T`, `N : ℕ`, and `a : ℕ → ℂ`,
-`∫_0^T ‖∑_{n=1}^N a_n n^{-it}‖^2 dt ≤ (T + 20 N) ∑_{n=1}^N ‖a_n‖^2`. -/
-theorem dirichletPoly_integral_norm_sq_le {T : ℝ} (hT : 0 ≤ T) (N : ℕ) (a : ℕ → ℂ) :
+/-- **A1_01.2 (Weighted Montgomery–Vaughan Mean Value Theorem for Dirichlet Polynomials)**:
+For `0 ≤ T`, `N : ℕ`, and arbitrary complex coefficients `a : ℕ → ℂ`,
+`∫_0^T ‖∑_{n=1}^N a_n n^{-it}‖^2 dt ≤ ∑_{n=1}^N (T + 3π(n + 1)) ‖a_n‖^2`. -/
+theorem dirichletPoly_integral_norm_sq_le_weighted {T : ℝ} (hT : 0 ≤ T) (N : ℕ) (a : ℕ → ℂ) :
     ∫ t in (0 : ℝ)..T,
         ‖∑ n ∈ Finset.Icc 1 N, a n * (n : ℂ) ^ (-(t : ℂ) * Complex.I)‖ ^ 2 ≤
-      (T + 20 * (N : ℝ)) * ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ^ 2 := by
-  refine (dirichletPoly_integral_norm_sq_le_weighted hT N a).trans ?_
-  rw [Finset.mul_sum]
+      ∑ n ∈ Finset.Icc 1 N, (T + 3 * Real.pi * ((n : ℝ) + 1)) * ‖a n‖ ^ 2 := by
+  have h := (abs_le.mp (dirichletPoly_integral_norm_sq_abs_sub_le_weighted hT N a)).2
+  simpa only [add_mul, Finset.sum_add_distrib] using (sub_le_iff_le_add'.mp h)
+
+/-- Uniform absolute mean-square error for a polynomial of length at most `N`. -/
+theorem dirichletPoly_integral_norm_sq_abs_sub_le {T : ℝ} (hT : 0 ≤ T) (N : ℕ)
+    (a : ℕ → ℂ) :
+    |(∫ t in (0 : ℝ)..T,
+        ‖∑ n ∈ Finset.Icc 1 N, a n * (n : ℂ) ^ (-(t : ℂ) * Complex.I)‖ ^ 2) -
+      T * ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ^ 2| ≤
+      20 * (N : ℝ) * ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ^ 2 := by
+  rw [Finset.mul_sum, Finset.mul_sum]
+  refine (dirichletPoly_integral_norm_sq_abs_sub_le_weighted hT N a).trans ?_
   refine Finset.sum_le_sum fun n hn ↦ ?_
   have hn1 : 1 ≤ n := (Finset.mem_Icc.mp hn).1
   have hnN : n ≤ N := (Finset.mem_Icc.mp hn).2
@@ -468,16 +473,25 @@ theorem dirichletPoly_integral_norm_sq_le {T : ℝ} (hT : 0 ≤ T) (N : ℕ) (a 
           gcongr
       _ = 18.8496 * (N : ℝ) := by ring
       _ ≤ 20 * (N : ℝ) := by linarith
-  exact mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _)
+  exact mul_le_mul_of_nonneg_right hpi (sq_nonneg _)
 
-/-- **A1_01.4 (Shifted-Interval Montgomery–Vaughan Mean Value Theorem)**:
-For any `t₀ : ℝ`, `0 ≤ T`, `N : ℕ`, and `a : ℕ → ℂ`,
-`∫_{t₀}^{t₀ + T} ‖∑_{n=1}^N a_n n^{-it}‖^2 dt ≤ (T + 20 N) ∑_{n=1}^N ‖a_n‖^2`. -/
-theorem dirichletPoly_integral_shift_norm_sq_le (t₀ : ℝ) {T : ℝ} (hT : 0 ≤ T) (N : ℕ)
-    (a : ℕ → ℂ) :
-    ∫ t in t₀..(t₀ + T),
+/-- **A1_01.3 (Uniform Montgomery–Vaughan Mean Value Theorem for Dirichlet Polynomials)**:
+For `0 ≤ T`, `N : ℕ`, and `a : ℕ → ℂ`,
+`∫_0^T ‖∑_{n=1}^N a_n n^{-it}‖^2 dt ≤ (T + 20 N) ∑_{n=1}^N ‖a_n‖^2`. -/
+theorem dirichletPoly_integral_norm_sq_le {T : ℝ} (hT : 0 ≤ T) (N : ℕ) (a : ℕ → ℂ) :
+    ∫ t in (0 : ℝ)..T,
         ‖∑ n ∈ Finset.Icc 1 N, a n * (n : ℂ) ^ (-(t : ℂ) * Complex.I)‖ ^ 2 ≤
       (T + 20 * (N : ℝ)) * ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ^ 2 := by
+  have h := (abs_le.mp (dirichletPoly_integral_norm_sq_abs_sub_le hT N a)).2
+  simpa only [add_mul] using (sub_le_iff_le_add'.mp h)
+
+/-- The absolute mean-square error is uniform over translations of the integration interval. -/
+theorem dirichletPoly_integral_shift_norm_sq_abs_sub_le (t₀ : ℝ) {T : ℝ} (hT : 0 ≤ T)
+    (N : ℕ) (a : ℕ → ℂ) :
+    |(∫ t in t₀..(t₀ + T),
+        ‖∑ n ∈ Finset.Icc 1 N, a n * (n : ℂ) ^ (-(t : ℂ) * Complex.I)‖ ^ 2) -
+      T * ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ^ 2| ≤
+      20 * (N : ℝ) * ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ^ 2 := by
   let b : ℕ → ℂ := fun n ↦ a n * (n : ℂ) ^ (-(t₀ : ℂ) * Complex.I)
   have hcomp :
       (∫ t in t₀..(t₀ + T),
@@ -517,6 +531,27 @@ theorem dirichletPoly_integral_shift_norm_sq_le (t₀ : ℝ) {T : ℝ} (hT : 0 �
         ((-t₀ * Real.log (n : ℝ) : ℝ) : ℂ) * Complex.I by push_cast; ring,
       Complex.norm_exp_ofReal_mul_I, mul_one]
   rw [hcomp, hshift, ← hb_norm]
-  exact dirichletPoly_integral_norm_sq_le hT N b
+  exact dirichletPoly_integral_norm_sq_abs_sub_le hT N b
+
+/-- **A1_01.4 (Shifted-Interval Montgomery–Vaughan Mean Value Theorem)**:
+For any `t₀ : ℝ`, `0 ≤ T`, `N : ℕ`, and `a : ℕ → ℂ`,
+`∫_{t₀}^{t₀ + T} ‖∑_{n=1}^N a_n n^{-it}‖^2 dt ≤ (T + 20 N) ∑_{n=1}^N ‖a_n‖^2`. -/
+theorem dirichletPoly_integral_shift_norm_sq_le (t₀ : ℝ) {T : ℝ} (hT : 0 ≤ T) (N : ℕ)
+    (a : ℕ → ℂ) :
+    ∫ t in t₀..(t₀ + T),
+        ‖∑ n ∈ Finset.Icc 1 N, a n * (n : ℂ) ^ (-(t : ℂ) * Complex.I)‖ ^ 2 ≤
+      (T + 20 * (N : ℝ)) * ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ^ 2 := by
+  have h := (abs_le.mp (dirichletPoly_integral_shift_norm_sq_abs_sub_le t₀ hT N a)).2
+  simpa only [add_mul] using (sub_le_iff_le_add'.mp h)
+
+/-- Lower mean-square bound on an arbitrary translated interval of nonnegative length. -/
+theorem dirichletPoly_integral_shift_norm_sq_ge (t₀ : ℝ) {T : ℝ} (hT : 0 ≤ T)
+    (N : ℕ) (a : ℕ → ℂ) :
+    (T - 20 * (N : ℝ)) * ∑ n ∈ Finset.Icc 1 N, ‖a n‖ ^ 2 ≤
+      ∫ t in t₀..(t₀ + T),
+        ‖∑ n ∈ Finset.Icc 1 N, a n * (n : ℂ) ^ (-(t : ℂ) * Complex.I)‖ ^ 2 := by
+  have h := (abs_le.mp (dirichletPoly_integral_shift_norm_sq_abs_sub_le t₀ hT N a)).1
+  rw [sub_mul]
+  linarith
 
 end Andrica
