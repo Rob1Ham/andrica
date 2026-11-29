@@ -1,0 +1,21 @@
+# B1_49. What the inverse residue determines in a pair of cells
+
+Let \(I,I'\) be disjoint integer cells of length \(L\asymp\sqrt p\), and use the B1_47 proper rough indices and signed site weights \(u_j\). An index pair in the test has \((j,k)=1\), \(jk>L\), and at least one composite index. Orient a pair with the composite index on the left when using \(j=dm\); its least prime factor specifies the split uniquely. For fixed \(h\), the observed pair must satisfy
+\[
+       kr-dmq=h,\qquad q\equiv -h\overline{dm}\pmod k.
+\]
+The other primality condition is on \((dmq+h)/k\). It still depends on \(h\) and \(q\). We tested whether introducing this inverse residue and averaging over factors or differences can reduce the signed mass by itself. The term being bounded contains the observed product, both mixed products and the harmonic reference. [Exact weights and four terms](b1_47_pair_regimes.md)
+
+## Summing the actual differences
+
+For any class \(\mathcal J\) of index pairs fixed before summing the sites, put \(C(h)=\sum_{m-n=h}\sum_{(j,k)\in\mathcal J}u_j(n)u_k(m)\), with \((n,m)\in I\times I'\). Then, for every frequency \(\beta\),
+\[
+  \sum_h e(\beta h) C(h)=\sum_{(j,k)\in\mathcal J}
+   \left(\sum_{n\in I}u_j(n)e(-\beta n)\right)
+   \left(\sum_{m\in I'}u_k(m)e(\beta m)\right).
+\]
+Here \(e(x)=\exp(2\pi i x)\). The identity follows by interchanging finite sums. At zero frequency the right side depends only on the two sets of true row totals. Each observed pair already obeys the inverse congruence at its own difference. Summing \(h\) before using information about the primes therefore recreates the original two-cell problem exactly. The same factorization applies separately to the complementary classes. Inserting the inverse at one frozen value of \(h\) counts a different set of observations. A comparison for a single nonzero Fourier coefficient has no implication for the zero coefficient in general. The gate includes an actual counterexample to one proposed finite threshold. [Adversarial controls and measurements](b1_49_lag_gate.md)
+
+There is a related bound for a range of differences. Partition each physical cell into subintervals of lengths between \(t\) and \(2t\), where \(p^\epsilon\le t\ll L\) with fixed \(\epsilon>0\). Replace each signed row by its true mean on each subinterval. The aggregate over \(h\) in any interval of width \(D\) changes by \(O_{\nu,\epsilon}(Lt)\), uniformly in the start and in the cofactor class, with the uniform or parity-adjusted harmonic reference. Every whole Cartesian rectangle inside the strip agrees exactly by the zero-frequency identity. At most \(O(L/t+1)\) rectangles cross either boundary line. On a subinterval \(U\), the sum of absolute site weights over all proper rows is \(O_{\nu,\epsilon}(|U|)\). Each observed site has a unique large prime partner and is free of primes up to \(p^\nu\). The dimension-one upper sieve for an interval of length at least \(t\), with cutoff \(\min(p^\nu,t^{1/10})\) and level \(t^{1/2}\), bounds the observed sites by \(O_{\nu,\epsilon}(t/\log p)\). Each has weight at most \(O(\log p)\); the harmonic weight per site is bounded by the rough-index Euler product. Taking a tile mean preserves this absolute upper bound by the triangle inequality. Each boundary rectangle therefore costs at most \(O_{\nu,\epsilon}(t^2)\) in either calculation. The resulting error is \(o(LD)\) for \(t=o(D)\). The unknown arithmetic is in the true row totals on these smaller intervals.
+
+Across the 12 genuine starts all 12,058 selected observed pairs passed the modular test at their own lag. A single frozen residue accepted 520, and only 86 of these pairs had the exact frozen lag. At the 9-billion start, two ordinary 32-site cells with six terminal primes gave selected signed mass 1.21306825 and first cosine score 0.34693739 under the uniform reference. The proposed bound of 0.8 on the mass from a cosine score of magnitude at most 0.8 fails there. This retires that inference and a congruence-only summation; it leaves open joint estimates with the actual prime weights. The next test keeps the lag constrained to one class modulo a growing product of small primes, and tracks both mixed terms. [Reproducible lag gate](b1_49_lag_modes.py) · [Lag classes and their signs](b1_50_residue_profile.md)

@@ -997,3 +997,8 @@ Andrica.dirichletPoly_integral_shift_norm_sq_abs_sub_le 3487044845
 Andrica.dirichletPoly_integral_shift_norm_sq_ge 4287666667
 Andrica.damped_paired_perron_band_lower 152282346
 Andrica.damped_paired_perron_weighted_square_band_lower 1683217623
+
+# Richert support at equal residues and nonzero short shifts
+Andrica.richertP2Support_residue_pair_bound 231828558
+Andrica.eventually_richertP2_residue_pair_bound 2289007071
+Andrica.exists_richertP2_short_shift 1836017390
