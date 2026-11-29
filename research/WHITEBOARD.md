@@ -27,6 +27,10 @@ Keeping the Richert weights and removing the two ends of the factor range gives 
 
 Paper bounds give $0.2417<\liminf (P+W_m)\log p/H$ and $\limsup (P+W_m)\log p/H<3.438$. They use the canonical fixed-level rough count, a linear sieve on pooled prime cofactors and a separate lower estimate by least prime for the upper bound. The $0.23$ signed comparison follows at prime density at least $0.803$ eventually. An exact composite-weight identity gives a computable reference for the remaining starts. The signed test passed all 726,352 starts. The direct composite-weight test passed all 1,190 starts in its specified smaller samples. Every tested window contained primes. These are scratch results. [Derivation, model and finite checks](scratch/b1_24_prime_deficit.md)
 
+## B1_25 unique partners at deficient prime starts
+
+The fixed slab $1/4<\log_p q\le3/10$ exceeded three quarters of its long mean in 284 of 351 low-prime-count windows. Every one of its 3,833 semiprimes had the unique floor partner. At arbitrarily large true starts a bounded full-window redistribution preserves the marked positions, rough count and local mass while producing zero weighted prime count and normalized middle semiprime mass above $0.2878$. An explicit whole-window transfer preserves the original rough background at $p=1{,}300{,}000{,}003$. Each underlying full window used in these witnesses contains primes. The ordinary worst-window inequality remains open. [Paper argument, preserved hypotheses and finite evidence](scratch/b1_25_candidate_positions.md)
+
 ## Proved declarations itemized through Wave 38B
 
 > [!NOTE]
