@@ -15,6 +15,12 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | *(No open canonical stubs in the audit at `77ca32e`.)* | | | | | | |
 
+## A1_08 divisor-weighted endpoint and B3_05 factor ranges
+
+The library proves the closed-interval divisor moment, the dyadic endpoint sum and its uniform real-exponent specialization for every $x\ge2$. Arbitrary complex coefficients are allowed in the half-open finite inversion. No RH or GRH hypothesis enters. The endpoint estimate controls one analytic error in the exception-count argument. High-frequency bounds and the subsequent sieve are still required. [Kernel theorem](../Andrica/DivisorWeightedPerronEndpoint.lean) · [Interval moment](../Andrica/ShortIntervalDivisorMoment.lean) · [Proof and finite tests](scratch/a1_08_divisor_endpoint.md)
+
+Along any unbounded sequence of failed windows, the marked semiprimes must occupy more than $0.00548009\log p$ dyadic smaller-factor bins eventually. This paper deduction combines the B1_30 lower weight with a crop-uniform upper sieve on both factors. The 466 cubic and tetrahedral starts yielded no failed full window. [Factor ranges and gate](scratch/b3_05_cubic_scales.md)
+
 ## A2_05 quantitative Richert support
 
 The kernel-checked finite estimate bounds total rough Richert weight by the square-divisor count plus the cardinality of the positive eligible support. At $z=\lfloor X^{117/800}\rfloor$, the support excludes divisors $p<z$ for prime $p$ and excludes $p^2\mid m$ for primes $z\le p\le\lfloor y\rfloor$, with $y=(X^{585/1000})^{100/137}$. Each retained integer has at most two prime factors counted with multiplicity. For each fixed $0<c<e^{-\gamma}/4000$, both window theorems give cardinality greater than $cH/\log X$ for all sufficiently large starts. [Finite estimate](../Andrica/RichertSupport.lean) · [Window theorems](../Andrica/UnconditionalP2AndricaWindow.lean)
