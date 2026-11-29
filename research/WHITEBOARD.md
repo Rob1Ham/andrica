@@ -47,7 +47,11 @@ A bounded reweighting of actual prime labels at ordinary prime starts preserves 
 
 ## A1_02 near-equal products for the sparse mean square
 
-For every finite set of $R$ positive natural multipliers, $T>0$, $N\ge0$ and $N_0\ge1$, `nearProductCount_length_reduction` bounds the ordered logarithmic-strip count by $32N^2R^2/T+(N/N_0)(R^2+J_{N_0})$. Seven unconditional theorems cover the slope multiplicities, packing and actual strip. The finite gate passed 206,704 cases. The time-integral comparison and exceptional-gap count remain open in the library. [Lean proofs](../Andrica/NearProductCounting.lean) · [Finite gate and derivation](scratch/a1_02_sparse_pairs.md)
+For every finite set of $R$ positive natural multipliers, $T>0$, $N\ge0$ and $N_0\ge1$, `nearProductCount_length_reduction` bounds the ordered logarithmic-strip count by $32N^2R^2/T+(N/N_0)(R^2+J_{N_0})$. Seven unconditional theorems cover the slope multiplicities, packing and actual strip. The finite gate passed 206,704 cases. A1_03 supplies the time-integral comparison. The exceptional-gap count remains open in the library. [Lean proofs](../Andrica/NearProductCounting.lean) · [Finite gate and derivation](scratch/a1_02_sparse_pairs.md)
+
+## A1_03 time integration and nearby frequencies
+
+For finite exponential sums with real frequencies, Lean proves $I\le13TJ$ for complex coefficients and $TJ\le\pi^2I$ for nonnegative real coefficients. With the A1_02 strip count this gives an unconditional mean-square estimate by the positive model at any comparison length. All 1,373 forward and 74 eligible reverse numerical cases passed. Opposite coefficients on two consecutive integers refute a uniform reverse constant for arbitrary signs. The next dependency is the divisor multiplicity in Heath-Brown’s square-root recurrence. [Canonical proofs](../Andrica/NearProductMeanSquare.lean) · [Gate, hypotheses and constants](scratch/a1_03_product_energy.md)
 
 ## Proved declarations itemized through Wave 38B
 
