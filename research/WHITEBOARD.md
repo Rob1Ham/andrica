@@ -31,6 +31,10 @@ Paper bounds give $0.2417<\liminf (P+W_m)\log p/H$ and $\limsup (P+W_m)\log p/H<
 
 The fixed slab $1/4<\log_p q\le3/10$ exceeded three quarters of its long mean in 284 of 351 low-prime-count windows. Every one of its 3,833 semiprimes had the unique floor partner. At arbitrarily large true starts a bounded full-window redistribution preserves the marked positions, rough count and local mass while producing zero weighted prime count and normalized middle semiprime mass above $0.2878$. An explicit whole-window transfer preserves the original rough background at $p=1{,}300{,}000{,}003$. Each underlying full window used in these witnesses contains primes. The ordinary worst-window inequality remains open. [Paper argument, preserved hypotheses and finite evidence](scratch/b1_25_candidate_positions.md)
 
+## B1_26 small-prime divisor counts and the cofactor balance
+
+Clipping individual Richert debits and crediting pairs of distinct small divisors gives $\liminf(P+W_m)\log p/H>0.24338026$ on paper. The log divisor identity gives $H^{-1}\sum E_j=1-P\log p/H+o(1)$ for the centered prime counts at all proper cofactors through $p/\lfloor p^{1/3}\rfloor$. Rows with prime index in $(p^{0.147},p^{0.150}]$ carry at most $0.060608122+o(1)$ of this normalized excess. Sums of absolute errors over divisors of the cofactor index through level $p^{1/10}$ are $o(H)$, including index one. Sieving these sums localizes the compensating excess to rough indices. The signed estimate for the marked rows at an isolated empty window remains open. [Proof, hypotheses and finite checks](scratch/b1_26_divisor_balance.md)
+
 ## Proved declarations itemized through Wave 38B
 
 > [!NOTE]

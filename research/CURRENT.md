@@ -1,6 +1,6 @@
 # Current research state
 
-Updated November 28, 2026 after the B1_25 unique-partner test. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 28, 2026 after the B1_26 divisor and cofactor estimates. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
@@ -29,6 +29,8 @@ B1_24 gives an unconditional paper bound $0.2417H/\log p<P+W_m<3.438H/\log p$ fo
 
 B1_25 tested whether the unique smaller partner of each large prime factor detects a shortage of primes in the window. All 3,833 products on the tested slab obeyed the floor formula. The proposed 25% reduction failed at 284 of the 351 low-density starts. At full width, a reweighting can preserve every marked product and the rough-count reference while exceeding the slab and complementary budgets together. Deprioritize this argument until a pointwise estimate links the actual prime deficit to the cofactor counts. [Proof, finite witness and decision](scratch/b1_25_candidate_positions.md)
 
+B1_26 raises the unconditional paper lower bound for $(P+W_m)/N$ to **0.24338026**, where $N=H/\log p$. The logarithmic divisor identity forces a cofactor excess of $(1-P/N+o(1))H$. The small-prime rows changed by the B1_25 model can carry at most $(0.060608122+o(1))H$ of it. An empty window therefore forces at least $(0.93939187-o(1))H$ outside that band. The excess persists on cofactors with no prime divisor below a growing subpower cutoff. Its division between rough primes and rough composites is unresolved. [Proof, finite checks and remaining estimate](scratch/b1_26_divisor_balance.md)
+
 | Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
 | **A2 (Worst-Window `P₄ → P₃ → P₂`)** | **COMPLETE** (`P₄`, `P₃`, and Chen-type `P₂` proved, promoted, and locked in every sufficiently large `counterexampleInterval n`). | Eliminating the semiprime case `p₁ p₂` (`P₂ → P₁`) hits the classical parity barrier (`1 + λ` model); unconditional short-interval prime existence at length `√X` remains open. |
@@ -39,4 +41,4 @@ B1_25 tested whether the unique smaller partner of each large prime factor detec
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..25`, `B2_01..02`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..26`, `B2_01..02`). Refresh counts via `scripts/check.sh` before every commit.
