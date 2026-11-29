@@ -1,6 +1,6 @@
 # Current research state
 
-Updated November 29, 2026 after the mixed-pair census and cofactor estimates. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 29, 2026 after the connected divisor cutoff and tests at fixed differences. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
@@ -33,9 +33,9 @@ Lean gives every prime partner of a fourth-root-rough composite an even neighbor
 
 A1_08 and A1_11 bound the paired Perron integral. A single-gap estimate still needs signs across wide factor ranges. [Kernel](../Andrica/PerronSquareBand.lean) · [Obstruction](scratch/a1_11_single_label_square.md) · [Narrow ranges](scratch/a1_13_rough_truncation.md)
 
-B1_40 found $A-3M\le0$ at 664,414 starts. B1_41 reduces the prime-partner error to cofactors $\le p^{2/5+\varepsilon}$. B1_43 controls one band at exponent $0.4$. The next test sums adjacent bands. [Mixed pairs and finite census](scratch/b1_40_mixed_pairs.md) · [Divisor cutoff](scratch/b1_41_prime_divisor_cutoff.md) · [Boundary cofactor estimate](scratch/b1_43_boundary_cofactors.md)
+B1_44–48 reduce the signed proper-cofactor sum on paper to $j\le p^{2/5}\exp(-\lfloor(\log p)^\alpha\rfloor)(1+o(1))$ for fixed $0<\alpha<1/2$. A failed start would force positive excess at many differences between adjacent cells. Test the terms with a composite cofactor and $jk>L$ at their actual differences. [Connected divisor cutoff](scratch/b1_48_connected_cutoff.md) · [Pairs at fixed differences](scratch/b1_47_pair_regimes.md)
 
-B3_06 forces $>0.01181H$ adjacent pairs of composites with prime factors in $(p^{0.54},p^{0.995}]$ eventually at every start. [Adjacent composite pairs](scratch/b3_06_large_prime_neighbors.md)
+B3_07 forces a cofactor graph of growing minimum degree in every sufficiently large window. A certified four-cycle at $2^{61}-1$ coexists with a prime at offset 16. [Adjacent cofactor graph](scratch/b3_07_cofactor_graph.md)
 
 | Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
@@ -47,4 +47,4 @@ B3_06 forces $>0.01181H$ adjacent pairs of composites with prime factors in $(p^
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..13`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..43`, `B2_01..02`, `B3_01..06`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..13`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..48`, `B2_01..02`, `B3_01..07`). Refresh counts via `scripts/check.sh` before every commit.

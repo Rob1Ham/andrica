@@ -15,6 +15,14 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | *(No open canonical stubs in the audit at `77ca32e`.)* | | | | | | |
 
+## B1_44–48 and B3_07 — the smaller residual at a single prime start
+
+For every fixed $0<\alpha<1/2$, put $K=\lfloor(\log p)^\alpha\rfloor$ and $Z=\lfloor p^{3/5}e^K\rfloor$. The B1_41 weighted prime-partner formula on paper now has upper cofactor index $J=\lfloor p/Z\rfloor$. B1_44 controls the sum of the absolute discrepancies of the $K$ consecutive boundary bands, uniformly on each partner semicircle. B1_48 connects their lower endpoint to the original small-divisor range. Its parameter proof tracks logarithmic losses in Baker’s trilinear estimate and uses Liu–Wu Type I on the remaining narrow shells. The terminal deficit would still require normalized signed excess $1/2+o(1)$ in $2\le j\le J$. [Growing cofactor bands](scratch/b1_44_cofactor_bands.md) · [Connected divisor cutoff](scratch/b1_48_connected_cutoff.md)
+
+At almost all separated starts the sum of the errors over $j\le p^v$, with interval and sign chosen separately for every row, is small for each fixed $v<11/26$. B1_46 instead retains the worst start. On any polynomially long crop of length at least $p^{1/2-\eta}$ with its stated parameters, missing terminal mass transfers to rough proper cofactor rows. B1_47 uses the actual difference of integers, and shows that at a failed full window, for every *fixed* even $Q$ and each ordered pair of reduced classes $a,b$, a positive proportion of the admissible differences between adjacent cells must carry positive signed excess of order their length. No estimate rules this out yet. [Exceptional starts](scratch/b1_45_exceptional_rows.md) · [Rough cofactor excess](scratch/b1_46_rough_excess.md) · [Pairs at fixed differences](scratch/b1_47_pair_regimes.md)
+
+On the construction side, actual neighboring products in every sufficiently large window force a cofactor graph with minimum distinct-neighbor degree exceeding $p^{0.017057}/\log^2p$ and growing numbers of vertex-disjoint cycles of length at most 58. Four certified assignments at $p=2^{61}-1$ realize one cycle, and $p+16$ is prime. No violating consecutive pair was found. These are unconditional scratch results. [Adjacent cofactor graph](scratch/b3_07_cofactor_graph.md)
+
 ## B1_40–43 and B3_06 — prime partners and the remaining cofactors
 
 For $H=1+\lfloor2\sqrt p\rfloor$ and $N=H/\log p$, let $A$ count weighted, factor-separated coprime semiprime pairs and $M$ the weighted pairs with one prime partner, both with distance between $H/4$ and $3H/4$. A sufficiently large failed window would have $A>0.01394879N^2$ and $M=0$ on paper. The ceiling $(A-3M)/N^2\le0.01394$ would rule it out. The ceiling holds on a relative-density-one set of starts. Deleting prime labels defeats it in the model preserving the earlier mark incidences. [Mixed pairs and finite census](scratch/b1_40_mixed_pairs.md)
