@@ -15,6 +15,14 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | *(No open canonical stubs in the audit at `77ca32e`.)* | | | | | | |
 
+## B1_75–78 and B3_11 — Semiprime concentrations and quadratic certificates
+
+The complete scan through $10^7$ found 3,644 full windows with $J_{.19}>2.796N$ and 2,415 with $J_{.19}+T>2.826N$, each containing primes. The maximum complementary score was $3.02592N$ rounded up at 287,347. The marked peak at 637,883 and nearby pass at 638,159 differ mainly in semiprime weight. [B1_75](scratch/b1_75_upper_scan.md)
+
+For every fixed exponent strip of width $w$ in $[.475,.5]$, the eventual upper limiting coefficient for pairs with both coordinates $p^{117/800}$-rough is $(6050/49)w$ by a reciprocal-phase lattice estimate and a two-coordinate Selberg square. This rules out concentrating all typical prime mass on semiprimes with smaller exponent in $(.485,.494]$ while retaining the genuine background. The wider strip $(.480,.494]$ still accommodates a bounded weighted transfer. It can conserve every raw large-label count individually and the truncated logarithmic sums. Its joint raw counts with small cofactor divisors expose the reassignment. These are paper results about genuine unit measure and explicitly specified weighted controls. [B1_76](scratch/b1_76_balanced_transfer.md) · [B1_77](scratch/b1_77_balanced_pair_bound.md) · [B1_78](scratch/b1_78_label_repair.md)
+
+For a family of fifteen real quadratic fields, every sufficiently large rough composite with least prime above $p^{.30}$ has two nonconjugate ideals of its norm in at least one field. Requiring a principal norm leaves explicit congruence obstructions. At 437 two roots of 26 recover both factors inside an actual gap. The existence theorem still requires compositeness as input. [B3_11](scratch/b3_11_real_norms.md)
+
 ## B1_69–74 and B3_10 — Complementary divisors and quadratic norm certificates
 
 The genuine large-prime-power sum over indices $j\ge p^{2/5+\epsilon}$ agrees with its harmonic reference up to $o(N)$ at every start, for $0<\epsilon<.1$ and $N=H/\log p$. On paper only $2\le j<p^{.403}$ with $P^-(j)>p^{.0001}$ can affect the limiting excess beyond $1.53\cdot10^{-7}N$. Lean verifies the divisor-set identity on $m\mid c/d$ and the exact von Mangoldt sum after the divisor cutoff. The asymptotic estimates remain paper results. [Large-index estimate](scratch/b1_70_large_indices.md) · [Rough complementary indices](scratch/b1_71_rough_complements.md) · [Lean identity](../Andrica/ComplementaryDivisorSum.lean)

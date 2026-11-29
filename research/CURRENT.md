@@ -1,6 +1,6 @@
 # Current research state
 
-Updated November 29, 2026 after the complementary-divisor proof and norm tests. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 29, 2026 after the exhaustive semiprime and quadratic-form tests. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
@@ -33,9 +33,9 @@ Lean gives every prime partner of a fourth-root-rough composite an even neighbor
 
 A1_08 and A1_11 bound the paired Perron integral. A single-gap estimate still needs signs across wide factor ranges. [Kernel](../Andrica/PerronSquareBand.lean) · [Obstruction](scratch/a1_11_single_label_square.md) · [Narrow ranges](scratch/a1_13_rough_truncation.md)
 
-B1_69–74 localize the triple-credit deficit to small rough cofactors. No tested full window required the full credit once the other terms were measured. On paper unmarked triples with all factors above $p^{.271}$ contribute fewer than $.861N$ sites eventually. Test how much of the complementary upper sum these and the other unmarked composites can supply at a prime-deficient start. [Rough complementary indices](scratch/b1_71_rough_complements.md) · [Unmarked triple supply](scratch/b1_74_unmarked_triples.md)
+Among all 664,579 prime starts through $10^7$, 2,415 exceeded the proposed complementary upper bound. The sharper rough-pair coefficient $6050/49$ rules out narrow semiprime concentration. A wider model survives even after matching individual divisor counts. Test the joint counts of a large prime divisor and a small divisor of its cofactor. [B1_75](scratch/b1_75_upper_scan.md) · [B1_77](scratch/b1_77_balanced_pair_bound.md) · [B1_78](scratch/b1_78_label_repair.md)
 
-B3_10 bounds coverage by imaginary quadratic norms at a fixed conductor limit. The gap from 139 to 149 has a norm collision at 145 and an uncovered composite at 143. [Quadratic norm certificates](scratch/b3_10_norm_collisions.md)
+Fifteen real quadratic fields give ideal certificates for every sufficiently large $p^{.30}$-rough composite in the window. Finding the certificates at every successor of a single height remains open. [B3_11](scratch/b3_11_real_norms.md)
 
 | Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
@@ -47,4 +47,4 @@ B3_10 bounds coverage by imaginary quadratic norms at a fixed conductor limit. T
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..13`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..74`, `B2_01..02`, `B3_01..10`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..13`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..78`, `B2_01..02`, `B3_01..11`). Refresh counts via `scripts/check.sh` before every commit.
