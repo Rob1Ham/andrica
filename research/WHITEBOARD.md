@@ -19,6 +19,10 @@
 
 The kernel-checked finite estimate bounds total rough Richert weight by the square-divisor count plus the cardinality of the positive eligible support. At $z=\lfloor X^{117/800}\rfloor$, the support excludes divisors $p<z$ for prime $p$ and excludes $p^2\mid m$ for primes $z\le p\le\lfloor y\rfloor$, with $y=(X^{585/1000})^{100/137}$. Each retained integer has at most two prime factors counted with multiplicity. For each fixed $0<c<e^{-\gamma}/4000$, both window theorems give cardinality greater than $cH/\log X$ for all sufficiently large starts. [Finite estimate](../Andrica/RichertSupport.lean) · [Window theorems](../Andrica/UnconditionalP2AndricaWindow.lean)
 
+## B1_23 semiprimes in a hypothetical empty window
+
+Keeping the Richert weights and removing the two ends of the factor range gives an unconditional paper lower bound $P+W_m>0.0044H/\log p$ eventually, where $W_m$ counts weighted semiprimes with smaller factor in $(p^{1/6},p^{0.499999}]$. The comparison $(W_m-3P)\log p/H\le0.002$ holds for sufficiently large starts with $P\ge0.984H/\log p$ on paper and passed the finite checks at 664,414 primary and 61,938 holdout prime starts. Each tested full window contained primes. A one-sided bilinear estimate for the remaining prime-deficient starts is open. [Derivation and reproducible tests](scratch/b1_23_richert_semiprime.md)
+
 ## Proved declarations itemized through Wave 38B
 
 > [!NOTE]

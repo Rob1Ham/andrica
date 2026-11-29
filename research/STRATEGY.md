@@ -27,6 +27,8 @@ Unlike almost-all results, Track A2 proves a **uniform worst-case existence theo
 
 5. **`A2_05` (proved).** For every fixed $0<c<e^{-\gamma}/4000$, the eligible positive Richert support has cardinality greater than $cH/\log X$ in every sufficiently large square-root window, including each prime-start window. In a hypothetical prime-free window, every counted integer would have to be a semiprime $qr$ with $q\le r$ and $q>X^{8307/54800}$. With $y=X^{117/274}$, this last cutoff follows on paper from $r>\sqrt X>y$ and the positive-weight condition $q>y^{1-645/1000}$. [Lean statements](../Andrica/UnconditionalP2AndricaWindow.lean)
 
+**B1_23 follow-up.** Work on the signed Vaughan Type II sum for the middle semiprimes and primes in the same window. The Type I terms have an $o(H/\log p)$ bound on paper. The remaining comparison must cover prime starts with $P<0.984H/\log p$, including $P=0$. Taking absolute values separately already exceeds the available budget in an empty window. [Derivation and reproducible tests](scratch/b1_23_richert_semiprime.md)
+
 ### Track B — Direct worst-gap proof search toward `AndricaConjecture` (Primary Research Track, Scratch-First)
 Strict **Anti-Churn Rule**: **zero new OSC / "Endgame Gateway" Lean files** unless the unresolved worst-gap analytic estimate first survives both Gate −1 and Gate 0 in `research/scratch/` and carries a concrete, non-circular proof mechanism.
 1. **`B2_01` (Immediate)**: Quantitative Gate −1 / Gate 0 audit (`research/scratch/wave43_t191_twist_audit.py`) resolving `T191`'s `c_d ≤ 0` twist family against Parseval, Landau–Gonek, and the `B₁ p^{3/4} log p` threshold. Close `T191` cleanly if confirmed non-viable.

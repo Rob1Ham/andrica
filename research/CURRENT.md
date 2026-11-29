@@ -1,6 +1,6 @@
 # Current research state
 
-Updated November 28, 2026 after the unconditional Richert support count (A2_05). See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 28, 2026 after the B1_23 semiprime estimates. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
@@ -25,6 +25,8 @@ Updated November 28, 2026 after the unconditional Richert support count (A2_05).
 
 ## Frontier & open gap
 
+On paper, B1_23 shows that every sufficiently large prime-free window would need more than $0.0044H/\log p$ distinct semiprimes $qr$ with $p^{1/6}<q\le p^{0.499999}$ and $q\le r$. For their total Richert weight $W_m$ and the window prime count $P$, the comparison $(W_m-3P)\log p/H\le0.002$ passed all 726,352 tested starts. It holds on paper when $P\ge0.984H/\log p$ eventually. A uniform one-sided Type II bound at low-prime starts remains open. [Derivation and reproducible tests](scratch/b1_23_richert_semiprime.md)
+
 | Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
 | **A2 (Worst-Window `P₄ → P₃ → P₂`)** | **COMPLETE** (`P₄`, `P₃`, and Chen-type `P₂` proved, promoted, and locked in every sufficiently large `counterexampleInterval n`). | Eliminating the semiprime case `p₁ p₂` (`P₂ → P₁`) hits the classical parity barrier (`1 + λ` model); unconditional short-interval prime existence at length `√X` remains open. |
@@ -35,4 +37,4 @@ Updated November 28, 2026 after the unconditional Richert support count (A2_05).
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B2_01..02`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23`, `B2_01..02`). Refresh counts via `scripts/check.sh` before every commit.
