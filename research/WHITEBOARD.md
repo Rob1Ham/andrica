@@ -41,6 +41,14 @@ An unconditional scratch sieve bounds the raw weight on semiprime indices $j\le\
 
 A proper-factor cover of an entire failed window requires a squarefree modulus $Q>4p$. No wheel using only factors through 251 can certify a failure, by the published Jacobsthal radius and all 16,636 eligible starts. The former 85-site CRT example begins at a genuine prime, covers 89 sites with its wheel and has an actual gap of 104. [Proof and exact arithmetic](scratch/b3_01_cover_height.md)
 
+## B1_29 signed changes on composite cofactor indices
+
+A bounded reweighting of actual prime labels at ordinary prime starts preserves the tested divisor balances and the full B1_28 rough-pair capacities. In the specified squarefree family each decrease at an index with two visible divisors needs a receipt at each corresponding singleton class. Upper-sieving those receipts caps the transfer through $p^{0.4}$ below $0.971H$ on paper. The worst-window signed estimate stays open. The finite verifier evaluated all nine required record prime starts and the additional prime 9,000,000,001. [Model, sharper constraint and finite tests](scratch/b1_29_signed_model.md)
+
+## A1_02 near-equal products for the sparse mean square
+
+An elementary slope calculation gives Heath-Brown’s length recurrence with coefficient 32 on the rank-two term and 1 on the shorter-length term. The finite gate passed 206,704 cases. The proof is on paper. The strip recurrence, sparse mean square and exceptional-gap count still need formalization. [Proof and finite gate](scratch/a1_02_sparse_pairs.md)
+
 ## Proved declarations itemized through Wave 38B
 
 > [!NOTE]
