@@ -1,11 +1,11 @@
 # Current research state
 
-Updated November 28, 2026 after the A1_04 square-root recurrence. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
+Updated November 28, 2026 after the A1_05 sparse mean-square theorem. See `STRATEGY.md` for the plan and `WHITEBOARD.md` for the proof ledger.
 
 ## What is established
 
 `AndricaConjecture` (`∀ n, √p_{n+1} - √p_n < 1`) remains **open**.
-- **Canonical `Andrica` (`206` modules, `1,099` proved, `0` stubs, `0` `native_decide`, `0` violations, `885` locked hashes, GRH interface `PASS`)**:
+- **Canonical `Andrica` (`207` modules, `1,107` proved, `0` stubs, `0` `native_decide`, `0` violations, `893` locked hashes, GRH interface `PASS`)**:
   - **A2_05.** For every fixed $0<c<e^{-\gamma}/4000$, every sufficiently large integer-start or prime-start window contains more than $cH/\log X$ distinct rough primes or semiprimes of positive Richert weight. The proof gives an eventual bound. A prime-free window would have to supply the entire count with semiprimes. [Theorems](../Andrica/UnconditionalP2AndricaWindow.lean)
   - **Wave 4 promoted (`+3` modules, `+5` proved theorems, all `[propext, Classical.choice, Quot.sound]`, unconditional — zero RH/GRH, zero exceptional set)**:
     - `Andrica.BoxRoughMainTermAsymptotics` (`A2_04c3`, 1 thm): `[z₀, z)`-rough box-majorized Rosser–Iwaniec linear-sieve main-term barrier theorem (`riBoxRoughMain_asymptotic_barrier_bounds`, two-step cutoff induction + `0.96^N` contraction).
@@ -31,18 +31,18 @@ B1_27–28 bound the total prime-partner log weight for $j=st\le\sqrt p$, $s,t>p
 
 B1_29 can delete terminal prime weight at ordinary starts while preserving the tested divisor balances. The receiving rows cap the specified family through $p^{0.4}$ below $0.971H$. Reopen for larger receiving indices or more divisor classes. [Signed-transfer model](scratch/b1_29_signed_model.md)
 
-A1_02–04 prove Heath-Brown’s square-root recurrence (15). A divisor count bounds the coefficients of the squared shorter polynomial. A1_05 now targets the full sparse mean square by choosing the intermediate length to be an exact square. [Kernel-checked recurrence](../Andrica/SparseProductSquareRecurrence.lean) · [Two-length argument and gates](scratch/a1_05_two_lengths.md)
+A1_05 proves Heath-Brown’s sparse Dirichlet-product mean-square estimate for all lengths and complex coefficients. Järviniemi’s high-frequency saving still requires arithmetic information. Even 0/1 coefficients can align on a short time interval. A1_06 tested the paired low-frequency kernel in 654 cases. [Lean theorem](../Andrica/SparseDirichletMeanSquare.lean) · [Next input and obstruction](scratch/a1_06_interval_transfer.md)
 
 B3_01 checked the actual CRT witness. Its prime gap is 104 against a minimum violating gap of 68,511,066. The Jacobsthal table and an exhaustive scan at 16,636 eligible prime starts rule out a complete cover using primes through 251. For any complete proper-factor cover its squarefree period must exceed $4p$. Reopen with a construction controlling its least starting representative or the sites escaping its wheel. [Height bound and certificates](scratch/b3_01_cover_height.md)
 
 | Track | Status | Remaining Mathematical Barrier |
 | --- | --- | --- |
 | **A2 (Worst-Window `P₄ → P₃ → P₂`)** | **COMPLETE** (`P₄`, `P₃`, and Chen-type `P₂` proved, promoted, and locked in every sufficiently large `counterexampleInterval n`). | Eliminating the semiprime case `p₁ p₂` (`P₂ → P₁`) hits the classical parity barrier (`1 + λ` model); unconditional short-interval prime existence at length `√X` remains open. |
-| **A1 (exception count)** | Divisor-weighted square-root recurrence proved. | Prove the sparse product mean square, then connect it to the dyadic exceptional-gap estimate. An isolated failure remains possible. |
+| **A1 (exception count)** | Full sparse mean square proved. | Prove the interval transfer and its high-frequency arithmetic premise. An isolated failure remains possible. |
 | **B (Direct Worst-Gap Search)** | All 4 scratch probes cleanly evaluated; `M_surg(x₀)` added to permanent Gate −1 suite. Zero OSC churn. | Any future direct proposal must beat `1 + λ`, `B6`, `J_CRT`, and `M_surg(x₀)` simultaneously in `research/scratch/` before any Lean promotion. |
 
 ## Trust, audit & governance
 
 - **Anti-Churn Rule**: Zero new OSC Lean files without passing Gate −1 + Gate 0 and having a non-circular proof plan.
 - **License hygiene**: Never vendor GPL-3.0 (`cramer-rh`, `erdos-233`) or unlicensed (`riemann-hypothesis`) code into canonical `Andrica/`.
-- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..05`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..26`, `B2_01..02`, `B3_01`). Refresh counts via `scripts/check.sh` before every commit.
+- **Task IDs**: Globally unique track-prefixed IDs (`A1_01..06`, `A2_01a..e2`, `A2_02`, `A2_03`, `A2_04a..c3`, `A2_05`, `E_01`, `B1_01..02`, `B1_23..26`, `B2_01..02`, `B3_01`). Refresh counts via `scripts/check.sh` before every commit.

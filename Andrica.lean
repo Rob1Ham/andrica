@@ -186,6 +186,7 @@ import Andrica.DirichletPolyMVT
 import Andrica.NearProductCounting
 import Andrica.NearProductMeanSquare
 import Andrica.SparseProductSquareRecurrence
+import Andrica.SparseDirichletMeanSquare
 import Andrica.ExternalProofBridges
 import Andrica.MertensProductAsymptotics
 import Andrica.BuchstabAndBrunPureSieve

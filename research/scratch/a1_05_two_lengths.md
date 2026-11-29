@@ -24,7 +24,7 @@ Here the chosen $u$ can exceed $n$ because A1_02 holds in either order. The seco
 
 Given $\epsilon>0$, apply the existing divisor theorem at exponent $\epsilon/2$. For its constant $C_{\epsilon/2}\ge1$ one has $D_u^2\le C_{\epsilon/2}^2(4T)^\epsilon$. Since $n\ge1$ and $D_u\ge1$, the final bound is $416n^2R^2+O_\epsilon((nT)^\epsilon(U+V))$. When $R^3\le T$, $V\le U$. Empty support and an empty coefficient interval have integral zero. [Canonical subpower divisor estimate](../../Andrica/OptimalSeventeenThirtiethsWeylGateway.lean)
 
-This is a derivation on paper. The formal targets are the estimate at an exact square and the general estimate at the rounded maximum. The separate rounded square-root proof of (16) can use the fixed-factor cutoff comparison when a bound is wanted at every long length. The next prime-gap dependency would be the large-value and sieve argument that turns this mean square into an exception count.
+Lean now verifies the exact-square estimate, the cutoff inequalities, divisor loss, the combined inequality and its coefficient-scaled and small-support forms. The normalized bound also allows $N=0$. The published application to exceptional prime gaps still requires its interval comparison, high-frequency estimates and sieve. [Canonical theorems](../../Andrica/SparseDirichletMeanSquare.lean) · [Next input](a1_06_interval_transfer.md)
 
 ## Tests of the two cutoffs
 
